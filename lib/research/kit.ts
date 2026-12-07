@@ -2,7 +2,7 @@ import "server-only";
 import { Output, generateText } from "ai";
 import { type SiteBrand, scrapeSiteBrand } from "@/lib/adapters/firecrawl";
 import { type ShopifyStore, detectShopifyStore } from "@/lib/adapters/shopify";
-import { type Asset, storeRemoteImage } from "@/lib/adapters/storage";
+import { type Asset, storeDataUrlImage, storeRemoteImage } from "@/lib/adapters/storage";
 import { gatewayCostUsd, gatewayGenerationId } from "@/lib/ai/cost";
 import { models } from "@/lib/ai/models";
 import { runJob } from "@/lib/jobs";
@@ -45,7 +45,16 @@ export async function scrapeBrandSite(brand: Pick<Brand, "id" | "store_url">, de
   );
 }
 
+/** Error text for warnings: Supabase errors are plain objects, not Error instances. */
+function describeError(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
+  return String(e);
+}
+
 async function storeLogo(brandId: string, logoUrl: string, deps: ResearchDeps): Promise<Asset> {
+  // Inline SVG logos arrive as data: URLs; store their bytes directly.
+  if (logoUrl.startsWith("data:")) return storeDataUrlImage({ brandId, kind: "logo", dataUrl: logoUrl }, { db: deps.db });
   const opts = { db: deps.db, fetch: deps.fetch, sleep: deps.sleep };
   const full = fullSizeImageUrl(logoUrl);
   try {
@@ -118,7 +127,7 @@ export async function extractBrandKit(
     ),
     siteBrand.logo_url
       ? storeLogo(brandId, siteBrand.logo_url, { ...deps, db }).catch((e: unknown) => {
-          warnings.push(`logo not stored: ${e instanceof Error ? e.message : String(e)}`);
+          warnings.push(`logo not stored: ${describeError(e)}`);
           return null;
         })
       : (warnings.push("no logo found on the site"), Promise.resolve(null)),
@@ -127,7 +136,11 @@ export async function extractBrandKit(
   const corpus = quotableText(material);
   const scrapedByFirecrawl = (evidence: string) => ({ source: "scraped" as const, evidence, confidence: siteBrand.confidence });
   const fieldMeta: KitFieldMeta = {
-    ...(logo && { logo: scrapedByFirecrawl(logo.source_url ?? siteBrand.logo_url!) }),
+    ...(logo && {
+      logo: scrapedByFirecrawl(
+        siteBrand.logo_url?.startsWith("data:") ? "Inline SVG logo on the homepage" : (logo.source_url ?? siteBrand.logo_url!),
+      ),
+    }),
     ...(siteBrand.colors.length > 0 && { colors: scrapedByFirecrawl("Firecrawl branding: site CSS colors") }),
     ...(siteBrand.fonts.length > 0 && { fonts: scrapedByFirecrawl("Firecrawl branding: site CSS fonts") }),
     voice: verifyProvenance(draft.voice, corpus),

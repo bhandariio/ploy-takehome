@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { imageSize } from "image-size";
 import { type FetchOptions, HttpError, assertOk, fetchWithRetry } from "@/lib/http";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
@@ -103,6 +104,33 @@ export async function storeRemoteImage(
 
   const bytes = await download(input.sourceUrl, fetchOpts);
   return insertAsset(db, input, bytes, input.sourceUrl);
+}
+
+/** Bytes of a `data:` URL (base64 or percent-encoded). */
+export function decodeDataUrl(url: string): Uint8Array {
+  const match = /^data:([^,]*),([\s\S]*)$/.exec(url);
+  if (!match) throw new Error("not a data: URL");
+  const bytes = /;base64$/i.test(match[1])
+    ? Buffer.from(match[2], "base64")
+    : Buffer.from(decodeURIComponent(match[2]), "utf8");
+  if (bytes.byteLength > MAX_IMAGE_BYTES) throw new Error(`inline image is larger than ${MAX_IMAGE_BYTES} bytes`);
+  return new Uint8Array(bytes);
+}
+
+/**
+ * Images embedded in a page as `data:` URLs, e.g. an inline SVG logo. The URL
+ * itself can be tens of kilobytes, too long to be a lookup key, so the copy is
+ * keyed by a hash of its bytes: storing the same image again reuses it.
+ */
+export async function storeDataUrlImage(
+  input: StoreInput & { dataUrl: string },
+  { db = supabaseAdmin() }: Deps = {},
+): Promise<Asset> {
+  const bytes = decodeDataUrl(input.dataUrl);
+  const sourceKey = `data:sha256,${createHash("sha256").update(bytes).digest("hex")}`;
+  const existing = await findBySource(db, input.brandId, sourceKey);
+  if (existing) return existing;
+  return insertAsset(db, input, bytes, sourceKey);
 }
 
 /** Stores bytes we produced (generated scenes, renders, uploads). */

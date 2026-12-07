@@ -1,0 +1,224 @@
+import "server-only";
+import { publicAssetUrl } from "@/lib/adapters/storage";
+import type { AgentState } from "@/lib/agent/prompt";
+import type { ProductImage, ProductVariant } from "@/lib/catalog";
+import { kitValues } from "@/lib/kit/confirm";
+import type { KitFieldMeta, KitValues } from "@/lib/kit/model";
+import type { CatalogSummary } from "@/lib/research/kit-draft";
+import type { BrandStatus } from "@/lib/research/types";
+import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
+
+/**
+ * Read models for pages and the agent. Plain, serializable objects: they are
+ * passed from Server Components to Client Components as props.
+ */
+
+export type BrandSummary = {
+  id: string;
+  name: string | null;
+  domain: string;
+  status: BrandStatus;
+  logoUrl: string | null;
+  updatedAt: string;
+};
+
+export type KitView = {
+  id: string;
+  version: number;
+  createdBy: string;
+  createdAt: string;
+  values: KitValues;
+  fieldMeta: KitFieldMeta;
+  logoUrl: string | null;
+  logoSource: string | null;
+};
+
+export type ProductCard = {
+  id: string;
+  title: string;
+  imageUrl: string | null;
+  priceCents: number | null;
+  compareAtCents: number | null;
+  currency: string | null;
+};
+
+export type BrandView = {
+  brand: { id: string; name: string | null; domain: string; storeUrl: string; status: BrandStatus };
+  kit: KitView | null;
+  catalog: CatalogSummary | null;
+  currency: string | null;
+  products: ProductCard[];
+};
+
+const PRODUCT_STRIP = 12;
+
+async function logoInfo(db: Db, assetId: string | null) {
+  if (!assetId) return { logoUrl: null, logoSource: null };
+  const { data, error } = await db.from("assets").select("storage_path, source_url").eq("id", assetId).maybeSingle();
+  if (error) throw error;
+  return data
+    ? { logoUrl: publicAssetUrl(data.storage_path, { db }), logoSource: data.source_url }
+    : { logoUrl: null, logoSource: null };
+}
+
+function toProductCard(p: {
+  id: string;
+  title: string;
+  images: unknown;
+  variants: unknown;
+  price_min_cents: number | null;
+  currency: string | null;
+}): ProductCard {
+  const images = p.images as ProductImage[];
+  const variants = p.variants as ProductVariant[];
+  const cheapest = [...variants].sort((a, b) => a.price_cents - b.price_cents)[0];
+  return {
+    id: p.id,
+    title: p.title,
+    imageUrl: images[0]?.src ?? null,
+    priceCents: p.price_min_cents,
+    compareAtCents: cheapest?.compare_at_cents ?? null,
+    currency: p.currency,
+  };
+}
+
+/**
+ * The newest in-stock products, like the storefront's default order. Shopify
+ * ids grow over time but are stored as text, so they are compared as numbers
+ * on a light id-only query before the full rows are fetched.
+ */
+async function newestProducts(db: Db, brandId: string, limit: number) {
+  const { data: ids, error } = await db
+    .from("products")
+    .select("id, external_id")
+    .eq("brand_id", brandId)
+    .is("archived_at", null)
+    .eq("available", true);
+  if (error) throw error;
+  const newest = ids
+    .sort((a, b) => Number(b.external_id) - Number(a.external_id) || b.external_id.localeCompare(a.external_id))
+    .slice(0, limit)
+    .map((p) => p.id);
+  if (newest.length === 0) return [];
+
+  const { data, error: rowsError } = await db
+    .from("products")
+    .select("id, title, images, variants, price_min_cents, currency")
+    .in("id", newest);
+  if (rowsError) throw rowsError;
+  return newest.map((id) => data.find((p) => p.id === id)).filter((p) => p !== undefined);
+}
+
+export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { db?: Db } = {}): Promise<BrandView | null> {
+  const { data: brand, error } = await db
+    .from("brands")
+    .select("id, name, domain, store_url, status, current_kit_id")
+    .eq("id", brandId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!brand) return null;
+
+  const [kitRow, products] = await Promise.all([
+    brand.current_kit_id
+      ? db
+          .from("brand_kits")
+          .select("*")
+          .eq("id", brand.current_kit_id)
+          .single()
+          .then(({ data, error: e }) => {
+            if (e) throw e;
+            return data;
+          })
+      : Promise.resolve(null),
+    newestProducts(db, brandId, PRODUCT_STRIP),
+  ]);
+
+  let kit: KitView | null = null;
+  let catalog: CatalogSummary | null = null;
+  let currency: string | null = products[0]?.currency ?? null;
+  if (kitRow) {
+    const raw = (kitRow.research_raw ?? {}) as { catalog?: CatalogSummary; shop?: { currency?: string | null } };
+    catalog = raw.catalog ?? null;
+    currency = raw.shop?.currency ?? currency;
+    kit = {
+      id: kitRow.id,
+      version: kitRow.version,
+      createdBy: kitRow.created_by,
+      createdAt: kitRow.created_at,
+      values: kitValues(kitRow),
+      fieldMeta: kitRow.field_meta as KitFieldMeta,
+      ...(await logoInfo(db, kitRow.logo_asset_id)),
+    };
+  }
+
+  return {
+    brand: {
+      id: brand.id,
+      name: brand.name,
+      domain: brand.domain,
+      storeUrl: brand.store_url,
+      status: brand.status as BrandStatus,
+    },
+    kit,
+    catalog,
+    currency,
+    products: products.map(toProductCard),
+  };
+}
+
+export function toAgentState(view: BrandView): AgentState {
+  return {
+    brand: {
+      name: view.brand.name,
+      domain: view.brand.domain,
+      storeUrl: view.brand.storeUrl,
+      status: view.brand.status,
+    },
+    kit: view.kit && {
+      version: view.kit.version,
+      createdBy: view.kit.createdBy,
+      values: view.kit.values,
+      fieldMeta: view.kit.fieldMeta,
+      logoSource: view.kit.logoSource,
+    },
+    catalog: view.catalog,
+  };
+}
+
+/** Brands for the landing page, most recently touched first. */
+export async function listBrands({ db = supabaseAdmin(), limit = 8 }: { db?: Db; limit?: number } = {}): Promise<BrandSummary[]> {
+  const { data: brands, error } = await db
+    .from("brands")
+    .select("id, name, domain, status, current_kit_id, updated_at")
+    .order("updated_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+
+  const kitIds = brands.map((b) => b.current_kit_id).filter((id): id is string => !!id);
+  const { data: kits, error: kitError } = kitIds.length
+    ? await db.from("brand_kits").select("id, logo_asset_id").in("id", kitIds)
+    : { data: [], error: null };
+  if (kitError) throw kitError;
+
+  const assetIds = (kits ?? []).map((k) => k.logo_asset_id).filter((id): id is string => !!id);
+  const { data: assets, error: assetError } = assetIds.length
+    ? await db.from("assets").select("id, storage_path").in("id", assetIds)
+    : { data: [], error: null };
+  if (assetError) throw assetError;
+
+  const logoByKit = new Map(
+    (kits ?? []).map((k) => {
+      const asset = (assets ?? []).find((a) => a.id === k.logo_asset_id);
+      return [k.id, asset ? publicAssetUrl(asset.storage_path, { db }) : null] as const;
+    }),
+  );
+
+  return brands.map((b) => ({
+    id: b.id,
+    name: b.name,
+    domain: b.domain,
+    status: b.status as BrandStatus,
+    logoUrl: b.current_kit_id ? (logoByKit.get(b.current_kit_id) ?? null) : null,
+    updatedAt: b.updated_at,
+  }));
+}

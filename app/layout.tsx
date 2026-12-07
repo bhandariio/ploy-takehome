@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ploy Ads",
-  description: "Turn an ecommerce store into portrait ads you would actually run.",
+  title: "Ploy",
+  description: "Turn a store into portrait ads you would actually run.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

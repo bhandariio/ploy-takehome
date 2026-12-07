@@ -1,0 +1,194 @@
+"use client";
+
+import { useChat } from "@ai-sdk/react";
+import { RotateCcwIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
+import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
+import {
+  PromptInput,
+  PromptInputBody,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/components/ai-elements/prompt-input";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { useBrand } from "@/components/brand/brand-context";
+import { KitReviewCard } from "@/components/brand/kit-review-card";
+import { ResearchProgress } from "@/components/brand/research-progress";
+import { Button } from "@/components/ui/button";
+import type { AgentUIMessage } from "@/lib/agent/tools";
+import { cn } from "@/lib/utils";
+
+function AssistantParts({ message, domain, isLatest }: { message: AgentUIMessage; domain: string; isLatest: boolean }) {
+  return message.parts.map((part, i) => {
+    const key = `${message.id}-${i}`;
+    switch (part.type) {
+      case "text":
+        return part.text.trim() ? <MessageResponse key={key}>{part.text}</MessageResponse> : null;
+      case "tool-researchStore":
+        if (part.state === "output-error") {
+          return (
+            <p key={key} className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+              Research stopped: {part.errorText}
+            </p>
+          );
+        }
+        return <ResearchProgress key={key} domain={domain} output={part.state === "output-available" ? part.output : undefined} />;
+      case "tool-reviewBrandKit":
+        if (part.state === "output-available") return <KitReviewCard key={key} state={part.state} output={part.output} />;
+        if (part.state === "output-error") return <KitReviewCard key={key} state={part.state} errorText={part.errorText} />;
+        if (part.state === "input-streaming" || part.state === "input-available") {
+          return (
+            <KitReviewCard
+              key={key}
+              state={part.state}
+              toolCallId={part.toolCallId}
+              input={part.input}
+              superseded={!isLatest}
+            />
+          );
+        }
+        return null;
+      default:
+        return null;
+    }
+  });
+}
+
+/** True when the agent is working but nothing visible has arrived yet. */
+function isThinking(status: string, messages: AgentUIMessage[]): boolean {
+  if (status === "submitted") return true;
+  if (status !== "streaming") return false;
+  const last = messages.at(-1);
+  return last?.role === "assistant" && !last.parts.some((p) => (p.type === "text" ? p.text.trim() : p.type.startsWith("tool-")));
+}
+
+const REPLY_POLL_MS = 2500;
+const REPLY_WAIT_MS = 120_000;
+
+/**
+ * A reply that was still being written when the page loaded (a reload during
+ * research, a closed tab). The server finishes the turn regardless, so poll
+ * the saved conversation until the reply appears, then show it.
+ */
+function useInterruptedReply(chatId: string, active: boolean, onReply: (messages: AgentUIMessage[]) => void) {
+  const [gaveUp, setGaveUp] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let cancelled = false;
+    const started = Date.now();
+    const tick = async () => {
+      if (cancelled) return;
+      try {
+        const res = await fetch(`/api/chat?id=${chatId}`, { cache: "no-store" });
+        if (res.ok) {
+          const { messages } = (await res.json()) as { messages: AgentUIMessage[] };
+          if (!cancelled && messages.at(-1)?.role === "assistant") return onReply(messages);
+        }
+      } catch {
+        // offline for a moment: keep waiting
+      }
+      if (Date.now() - started > REPLY_WAIT_MS) return void (cancelled || setGaveUp(true));
+      setTimeout(tick, REPLY_POLL_MS);
+    };
+    void tick();
+    return () => {
+      cancelled = true;
+    };
+  }, [chatId, active, onReply]);
+  return active && gaveUp;
+}
+
+export function ChatPanel() {
+  const { chat, view, pendingReview, chatFocused } = useBrand();
+  const { messages, sendMessage, setMessages, status, error, regenerate, stop } = useChat({ chat });
+  const domain = view.brand.domain.replace(/^www\./, "");
+
+  // Opened on a user message with no reply and nothing in flight: the reply is
+  // still being written on the server (or was lost).
+  const [loadedUnanswered] = useState(() => messages.at(-1)?.role === "user");
+  const awaitingReply = loadedUnanswered && status === "ready" && !error && messages.at(-1)?.role === "user";
+  const replyLost = useInterruptedReply(chat.id, awaitingReply, setMessages);
+
+  // A brand opened for the first time starts researching right away.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || messages.length > 0) return;
+    started.current = true;
+    void sendMessage({ text: `Research ${domain}` });
+  }, [messages.length, sendMessage, domain]);
+
+  const busy = status === "submitted" || status === "streaming";
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <Conversation className="min-h-0">
+        <ConversationContent className={cn("gap-6 px-5 py-6", chatFocused && "mx-auto w-full max-w-[720px]")}>
+          {messages.map((message) =>
+            message.role === "user" ? (
+              <Message key={message.id} from="user">
+                <MessageContent className="text-[14px]">
+                  {message.parts.map((p, i) => (p.type === "text" ? <p key={i}>{p.text}</p> : null))}
+                </MessageContent>
+              </Message>
+            ) : (
+              <Message key={message.id} from="assistant" className="max-w-full">
+                <MessageContent className="w-full gap-3 text-[14px] leading-relaxed">
+                  <AssistantParts message={message} domain={domain} isLatest={message.id === messages.at(-1)?.id} />
+                </MessageContent>
+              </Message>
+            ),
+          )}
+
+          {(isThinking(status, messages) || (awaitingReply && !replyLost)) && (
+            <Shimmer className="text-[13px]" duration={1.6}>
+              {awaitingReply ? "Ploy is still working on this" : "Thinking"}
+            </Shimmer>
+          )}
+
+          {replyLost && (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-2.5 text-[13px] text-muted-foreground">
+              <span>That reply never arrived.</span>
+              <Button variant="ghost" size="sm" onClick={() => void regenerate()}>
+                <RotateCcwIcon />
+                Try again
+              </Button>
+            </div>
+          )}
+
+          {error && !busy && (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-red-700">
+              <span>Ploy couldn&apos;t finish that reply.</span>
+              <Button variant="ghost" size="sm" className="text-red-700 hover:bg-red-100" onClick={() => void regenerate()}>
+                <RotateCcwIcon />
+                Try again
+              </Button>
+            </div>
+          )}
+        </ConversationContent>
+        <ConversationScrollButton />
+      </Conversation>
+
+      <div className={cn("shrink-0 px-4 pb-4", chatFocused && "mx-auto w-full max-w-[720px]")}>
+        <PromptInput
+          onSubmit={({ text }) => {
+            if (!text.trim() || busy) return;
+            void sendMessage({ text: text.trim() });
+          }}
+          className="rounded-xl bg-background shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+        >
+          <PromptInputBody>
+            <PromptInputTextarea
+              placeholder={pendingReview ? "Ask about the brand kit, or confirm it above" : "Message Ploy"}
+              className="min-h-11 text-[14px]"
+            />
+          </PromptInputBody>
+          <PromptInputFooter className="justify-end">
+            <PromptInputSubmit status={status} onStop={() => void stop()} />
+          </PromptInputFooter>
+        </PromptInput>
+      </div>
+    </div>
+  );
+}

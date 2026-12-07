@@ -12,9 +12,14 @@ import { type Brand, type BrandStatus, type ResearchDeps, UnsupportedStoreError 
  */
 export async function createBrand(
   url: string,
-  { db = supabaseAdmin(), workspaceId = DEMO_WORKSPACE_ID, ...deps }: ResearchDeps & { workspaceId?: string } = {},
+  {
+    db = supabaseAdmin(),
+    workspaceId = DEMO_WORKSPACE_ID,
+    store: detected,
+    ...deps
+  }: ResearchDeps & { workspaceId?: string; store?: ShopifyStore } = {},
 ): Promise<{ brand: Brand; store: ShopifyStore }> {
-  const store = await detectShopifyStore(url, deps);
+  const store = detected ?? (await detectShopifyStore(url, deps));
   if (!store) throw new UnsupportedStoreError(url);
 
   const { data: brand, error } = await db
@@ -23,7 +28,7 @@ export async function createBrand(
       {
         workspace_id: workspaceId,
         store_url: store.origin,
-        domain: new URL(store.origin).hostname.toLowerCase(),
+        domain: brandDomain(store),
         name: store.name,
         platform: "shopify",
         status: "ingesting",
@@ -34,6 +39,26 @@ export async function createBrand(
     .single();
   if (error) throw error;
   return { brand, store };
+}
+
+/** The key a store is saved under: its primary hostname, e.g. "www.loopycases.com". */
+export function brandDomain(store: Pick<ShopifyStore, "origin">): string {
+  return new URL(store.origin).hostname.toLowerCase();
+}
+
+/** The brand already saved for this store, if any. */
+export async function findBrandByStore(
+  store: Pick<ShopifyStore, "origin">,
+  { db = supabaseAdmin(), workspaceId = DEMO_WORKSPACE_ID }: ResearchDeps & { workspaceId?: string } = {},
+): Promise<Brand | null> {
+  const { data, error } = await db
+    .from("brands")
+    .select("*")
+    .eq("workspace_id", workspaceId)
+    .eq("domain", brandDomain(store))
+    .maybeSingle();
+  if (error) throw error;
+  return data;
 }
 
 export async function setBrandStatus(

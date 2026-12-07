@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { inspectImage, publicAssetUrl, storeImageBytes, storeRemoteImage } from "@/lib/adapters/storage";
+import { inspectImage, publicAssetUrl, storeDataUrlImage, storeImageBytes, storeRemoteImage } from "@/lib/adapters/storage";
 import { createTestBrand, localDb } from "@/test/db";
 import { fakeFetch, html } from "@/test/fake-fetch";
 import { loopyProductImage } from "@/test/fixtures/loopy";
@@ -74,6 +74,30 @@ describe("storeRemoteImage", () => {
         { db, fetch: fakeFetch(() => undefined) },
       ),
     ).rejects.toThrow(/HTTP 404/);
+  });
+});
+
+describe("storeDataUrlImage", () => {
+  // Shaped like the inline SVG logo Firecrawl reported for allbirds.com: ~15 KB
+  // of percent-encoded SVG, far too long to be an index key.
+  const path = `M0 0h1${"l1 1".repeat(3500)}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="74" height="24" viewBox="0 0 74 24"><path d="${path}"/></svg>`;
+  const dataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+
+  it("stores a large inline SVG once, keyed by a hash of its bytes", async () => {
+    expect(dataUrl.length).toBeGreaterThan(14_000);
+    const first = await storeDataUrlImage({ brandId, kind: "logo", dataUrl }, { db });
+    expect(first).toMatchObject({ kind: "logo", mime: "image/svg+xml", width: 74, height: 24 });
+    expect(first.source_url).toMatch(/^data:sha256,[0-9a-f]{64}$/);
+
+    const again = await storeDataUrlImage({ brandId, kind: "logo", dataUrl }, { db });
+    expect(again.id).toBe(first.id);
+  });
+
+  it("decodes base64 data URLs", async () => {
+    const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const asset = await storeDataUrlImage({ brandId, kind: "logo", dataUrl: `data:image/png;base64,${png}` }, { db });
+    expect(asset).toMatchObject({ mime: "image/png", width: 1, height: 1 });
   });
 });
 
