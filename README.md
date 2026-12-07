@@ -30,10 +30,12 @@ See `.env.example`. The same values go in Vercel > Project > Settings > Environm
 
 ### Supabase
 
-Migrations live in `supabase/migrations`. Link once, then push:
+Migrations live in `supabase/migrations`. Link once, then push to the hosted project:
 
 ```bash
 npx supabase login
 npx supabase link --project-ref <ref>
-npx supabase db push
+npx supabase db push --remote   # without --remote, CLI 3.x targets the local stack
 ```
+
+For a local database (Docker): `npx supabase start` applies all migrations, `npx supabase db reset` re-applies them from scratch.
