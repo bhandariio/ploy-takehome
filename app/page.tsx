@@ -49,7 +49,7 @@ async function RecentBrands() {
               href={`/brands/${b.id}`}
               className="flex items-center gap-4 px-4 py-3.5 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50"
             >
-              <span className="flex h-8 w-20 shrink-0 items-center">
+              <span className="flex h-8 w-16 shrink-0 items-center sm:w-20">
                 {b.logoUrl ? (
                   <Image src={b.logoUrl} alt="" width={80} height={32} unoptimized className="max-h-7 w-auto object-contain" />
                 ) : (
@@ -61,8 +61,10 @@ async function RecentBrands() {
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-medium">{b.name ?? b.domain}</span>
                 <span className="block truncate text-[12px] text-muted-foreground">{b.domain.replace(/^www\./, "")}</span>
+                {/* On narrow screens the status sits under the domain so the name keeps its width. */}
+                <StatusPill status={b.status} className="mt-1.5 sm:hidden" />
               </span>
-              <StatusPill status={b.status} />
+              <StatusPill status={b.status} className="hidden sm:inline-flex" />
             </Link>
           </li>
         ))}

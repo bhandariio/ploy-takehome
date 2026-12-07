@@ -98,7 +98,7 @@ function AdCard({ ad, onOpen, onRetried }: { ad: AdView; onOpen: () => void; onR
 
   return (
     <figure className="space-y-2.5">
-      <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-border bg-muted">
+      <div className="relative aspect-9/16 overflow-hidden rounded-xl border border-border bg-muted">
         {shown?.finalUrl ? (
           <button type="button" onClick={onOpen} className="group block size-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
             <Image
@@ -324,11 +324,11 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
         }
       }}
     >
-      <DialogContent className="max-h-[92dvh] max-w-[min(94vw,880px)] gap-0 overflow-hidden p-0 sm:max-w-[880px]">
+      <DialogContent className="max-h-[92dvh] max-w-[min(94vw,880px)] gap-0 overflow-hidden p-0 sm:max-w-220">
         {ad && shown?.finalUrl && (
           <div className="grid max-h-[92dvh] md:grid-cols-[minmax(0,360px)_1fr]">
             <div className="flex flex-col bg-muted">
-              <div className="relative aspect-[9/16] w-full">
+              <div className="relative aspect-9/16 w-full">
                 <Image src={shown.finalUrl} alt={shown.headline} fill unoptimized sizes="360px" className="object-cover" />
                 {ad.approvedVersionId === shown.id && (
                   <div className="absolute top-3 left-3">
@@ -447,7 +447,7 @@ export function AdsPanel() {
   const approved = data ? data.ads.filter((a) => a.version && a.approvedVersionId === a.version.id).length : 0;
 
   return (
-    <div className="mx-auto w-full max-w-[880px] px-4 py-6 sm:px-8 sm:py-8">
+    <div className="mx-auto w-full max-w-220 px-4 py-6 sm:px-8 sm:py-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <h2 className="truncate text-xl font-semibold tracking-tight">{data?.name ?? view.campaigns.find((c) => c.id === campaignId)?.name ?? "Campaign"}</h2>
@@ -495,7 +495,7 @@ export function AdsPanel() {
             <AdCard key={ad.id} ad={ad} onOpen={() => setOpenAdId(ad.id)} onRetried={refresh} />
           ))}
           {!data &&
-            [0, 1, 2].map((i) => <div key={i} className="aspect-[9/16] animate-pulse rounded-xl border border-border bg-muted" />)}
+            [0, 1, 2].map((i) => <div key={i} className="aspect-9/16 animate-pulse rounded-xl border border-border bg-muted" />)}
         </div>
       )}
 

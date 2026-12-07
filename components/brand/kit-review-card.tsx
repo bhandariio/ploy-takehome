@@ -110,7 +110,7 @@ export function KitReviewCard(props: Props) {
             <ul className="space-y-1.5">
               {checkItems.map((item) => (
                 <li key={item} className="flex gap-2.5 text-[13px] leading-snug">
-                  <span className="mt-[6px] size-1.5 shrink-0 rounded-full bg-amber-500" />
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-amber-500" />
                   <span className="text-pretty">{item}</span>
                 </li>
               ))}

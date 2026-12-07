@@ -50,7 +50,7 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
       <span
         className={cn(
           "inline-block size-4 rounded-full bg-background shadow-sm transition-transform",
-          checked ? "translate-x-[18px]" : "translate-x-0.5",
+          checked ? "translate-x-4.5" : "translate-x-0.5",
         )}
       />
     </button>
@@ -169,7 +169,7 @@ export function MemoryPanel() {
   const active = rules.filter((r) => r.active).length;
 
   return (
-    <div className="mx-auto w-full max-w-[720px] space-y-6 px-4 py-6 sm:px-8 sm:py-8">
+    <div className="mx-auto w-full max-w-180 space-y-6 px-4 py-6 sm:px-8 sm:py-8">
       <div className="space-y-1">
         <h2 className="text-xl font-semibold tracking-tight">Brand memory</h2>
         <p className="text-[13px] leading-relaxed text-muted-foreground">

@@ -34,7 +34,7 @@ function TopBar({ mobilePane, setMobilePane }: { mobilePane: "chat" | "workspace
       </span>
       <div className="flex min-w-0 items-center gap-2.5">
         {view.kit?.logoUrl ? (
-          <Image src={view.kit.logoUrl} alt={name} width={120} height={20} unoptimized className="h-5 w-auto max-w-[120px] object-contain" />
+          <Image src={view.kit.logoUrl} alt={name} width={120} height={20} unoptimized className="h-5 w-auto max-w-30 object-contain" />
         ) : (
           <span className="truncate text-[13px] font-medium">{name}</span>
         )}
@@ -132,7 +132,7 @@ export function BrandShell() {
         <aside
           className={cn(
             "min-h-0 min-w-0 flex-col border-border bg-background",
-            chatFocused ? "flex flex-1" : "lg:flex lg:w-[420px] lg:shrink-0 lg:border-r",
+            chatFocused ? "flex flex-1" : "lg:flex lg:w-105 lg:shrink-0 lg:border-r",
             !chatFocused && (mobilePane === "chat" ? "flex flex-1 lg:flex-none" : "hidden"),
           )}
         >

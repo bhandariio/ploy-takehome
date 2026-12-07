@@ -106,7 +106,7 @@ function RevisionCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[13px] transition-colors hover:bg-muted/50"
       >
         <span>
-          <span className="font-medium">Making v{output.version}</span>
+          <span className="font-medium">Ad updated to v{output.version}</span>
           <span className="text-muted-foreground">{output.mode === "edit_copy" ? " · new text, same picture" : " · new picture"}</span>
         </span>
         <ArrowRightIcon className="size-3.5 text-muted-foreground" />
@@ -243,7 +243,7 @@ export function ChatPanel() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Conversation className="min-h-0">
-        <ConversationContent className={cn("gap-6 px-5 py-6", chatFocused && "mx-auto w-full max-w-[720px]")}>
+        <ConversationContent className={cn("gap-6 px-5 py-6", chatFocused && "mx-auto w-full max-w-180")}>
           {messages.map((message) =>
             message.role === "user" ? (
               <Message key={message.id} from="user">
@@ -289,7 +289,7 @@ export function ChatPanel() {
         <ConversationScrollButton />
       </Conversation>
 
-      <div className={cn("shrink-0 px-4 pb-4", chatFocused && "mx-auto w-full max-w-[720px]")}>
+      <div className={cn("shrink-0 px-4 pb-4", chatFocused && "mx-auto w-full max-w-180")}>
         <PromptInput
           onSubmit={({ text }) => {
             if (!text.trim() || busy) return;

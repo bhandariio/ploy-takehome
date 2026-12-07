@@ -72,7 +72,7 @@ function LogoField({ brandId, logoUrl, onChange }: { brandId: string; logoUrl: s
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-      <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-lg sm:w-56 border border-border bg-[repeating-conic-gradient(#f4f4f5_0_25%,#fff_0_50%)] bg-[length:16px_16px] p-4">
+      <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-lg sm:w-56 border border-border bg-[repeating-conic-gradient(#f4f4f5_0_25%,#fff_0_50%)] bg-size-[16px_16px] p-4">
         {logoUrl ? (
           <Image src={logoUrl} alt="Brand logo" width={224} height={96} unoptimized className="max-h-16 w-auto object-contain" />
         ) : (
@@ -281,10 +281,10 @@ function CatalogStrip({ catalog, products, currency }: { catalog: CatalogSummary
           </p>
         )}
       </div>
-      <div className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:thin]">
+      <div className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 scrollbar-thin">
         {products.map((p) => (
           <figure key={p.id} className="w-32 shrink-0 snap-start space-y-2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+            <div className="relative aspect-4/5 overflow-hidden rounded-lg bg-muted">
               {p.imageUrl && (
                 <Image src={p.imageUrl} alt={p.title} fill sizes="128px" loader={shopifyImageLoader} className="object-cover" />
               )}
@@ -355,7 +355,7 @@ export function KitEditor() {
 
   if (!kit || !draft) {
     return (
-      <div className="mx-auto w-full max-w-[880px] px-4 py-6 sm:px-8 sm:py-8">
+      <div className="mx-auto w-full max-w-220 px-4 py-6 sm:px-8 sm:py-8">
         <Header title="Brand kit" subtitle="Logo, colors, fonts and voice, researched from the store." />
         <KitPlaceholder status={view.brand.status} />
       </div>
@@ -371,7 +371,7 @@ export function KitEditor() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="mx-auto w-full max-w-[880px] flex-1 space-y-4 px-4 pt-6 pb-28 sm:px-8 sm:pt-8">
+      <div className="mx-auto w-full max-w-220 flex-1 space-y-4 px-4 pt-6 pb-28 sm:px-8 sm:pt-8">
         <Header
           title="Brand kit"
           subtitle={`Version ${kit.version} · ${kit.createdBy === "user" ? "edited by you" : "from research"} · ${new Date(kit.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
@@ -424,8 +424,8 @@ export function KitEditor() {
         <CatalogStrip catalog={view.catalog} products={view.products} currency={view.currency} />
       </div>
 
-      <div className="sticky bottom-0 border-t border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex w-full max-w-[880px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
+      <div className="sticky bottom-0 border-t border-border bg-background/85 backdrop-blur supports-backdrop-filter:bg-background/70">
+        <div className="mx-auto flex w-full max-w-220 items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <p className={cn("text-[13px]", confirmError ? "text-red-600" : "text-muted-foreground")}>
             {confirmError ??
               (dirty

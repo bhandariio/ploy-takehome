@@ -43,7 +43,7 @@ function BrandSkeleton() {
         <div className="h-4 w-28 animate-pulse rounded bg-muted" />
       </div>
       <div className="flex flex-1">
-        <div className="hidden w-[420px] border-r border-border lg:block" />
+        <div className="hidden w-105 border-r border-border lg:block" />
         <div className="flex-1 bg-zinc-50/70" />
       </div>
     </div>
