@@ -16,6 +16,28 @@ export function localPublicDb() {
   return createClient<Database>(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
+const ASSET_KINDS = ["logo", "product_image", "site_image", "background", "render", "upload"];
+
+async function removeBrandFiles(db: Db, brandId: string) {
+  for (const kind of ASSET_KINDS) {
+    const { data: files } = await db.storage.from("assets").list(`${brandId}/${kind}`);
+    if (files?.length) await db.storage.from("assets").remove(files.map((f) => `${brandId}/${kind}/${f.name}`));
+  }
+}
+
+/** An isolated workspace, so brand domains (e.g. www.loopycases.com) never collide across tests. */
+export async function createTestWorkspace(db: Db) {
+  const { data, error } = await db.from("workspaces").insert({ name: "test" }).select().single();
+  if (error) throw error;
+  const cleanup = async () => {
+    const { data: brands } = await db.from("brands").select("id").eq("workspace_id", data.id);
+    for (const b of brands ?? []) await removeBrandFiles(db, b.id);
+    const { error: delError } = await db.from("workspaces").delete().eq("id", data.id);
+    if (delError) throw delError;
+  };
+  return { workspaceId: data.id, cleanup };
+}
+
 /** A throwaway brand in the demo workspace; `cleanup` deletes it and its files. */
 export async function createTestBrand(db: Db) {
   const domain = `test-${crypto.randomUUID()}.example`;
@@ -27,10 +49,7 @@ export async function createTestBrand(db: Db) {
   if (error) throw error;
 
   const cleanup = async () => {
-    for (const kind of ["logo", "product_image", "site_image", "background", "render", "upload"]) {
-      const { data: files } = await db.storage.from("assets").list(`${data.id}/${kind}`);
-      if (files?.length) await db.storage.from("assets").remove(files.map((f) => `${data.id}/${kind}/${f.name}`));
-    }
+    await removeBrandFiles(db, data.id);
     const { error: delError } = await db.from("brands").delete().eq("id", data.id);
     if (delError) throw delError;
   };
