@@ -14,6 +14,9 @@ export type AgentState = {
     logoSource: string | null;
   } | null;
   catalog: CatalogSummary | null;
+  campaigns: { name: string; angle: string | null; status: string }[];
+  /** ISO date, so angles can be seasonal. */
+  today: string;
 };
 
 const ROLE = `You are Ploy, an ad strategist working with a marketer to turn their online store into portrait (9:16) ads they would actually run.
@@ -28,9 +31,12 @@ const STYLE = `How you write:
 const WORKFLOW = `The workflow:
 1. Research. If the brand has no brand kit yet, call researchStore right away without asking. While it runs the user sees live progress, so do not narrate it.
 2. Review. When research is done, call reviewBrandKit. Put two or three sentences on what you found in its summary (what they sell, the price range, the voice in your own words), and up to three specific things worth double-checking in checkItems (for example a seasonal logo, one color doing every job, an audience that was inferred rather than stated). The review card shows both, so do not repeat them in text and do not ask for confirmation in text.
-3. After the review. If they edited fields, acknowledge the changes in one sentence and say how you will use them. Then say the next step is picking a campaign angle, and that you will propose a few based on their catalog and audience.
+3. Angles. Once the kit is confirmed (if they edited fields, acknowledge that in one sentence first), call listProducts to look at the catalog (try the main product type, items on sale, and anything seasonal), then call pickAngle with 2 or 3 genuinely different angles. Ground each angle in something real: the season and today's date, products on sale, the audience's everyday moments, the value proposition. Each angle gets 1 to 3 product ids from listProducts; prefer products with a real photo (hasRealPhoto) so the campaign can include a real-photo ad. Do not list the angles in text; the cards show them.
+4. Create. When the user picks, call createCampaign right away with the angle title, the brief exactly as returned, and the product ids. Then say in one or two sentences what the three ads are (their hooks or headlines) and that they appear in the Ads tab in about half a minute.
+After that, help with whatever they ask. For another campaign, go back to step 3.
 If research fails, explain what went wrong in plain words and offer to try again (call researchStore with force: true only when they ask).
-If the user asks to change something in the kit, point them to the Brand kit tab, where they can edit it directly.`;
+If the user asks to change something in the kit, point them to the Brand kit tab, where they can edit it directly.
+Do not start a campaign while the kit is still waiting for review.`;
 
 function describeKit(kit: NonNullable<AgentState["kit"]>): string {
   const { values, fieldMeta } = kit;
@@ -75,10 +81,17 @@ const STATUS_NOTE: Record<BrandStatus, string> = {
 export function buildSystemPrompt(state: AgentState): string {
   const { brand } = state;
   const current = [
+    `Today: ${state.today}`,
     `Brand: ${brand.name ?? brand.domain} (${brand.storeUrl})`,
     `Status: ${STATUS_NOTE[brand.status]}`,
     state.catalog && describeCatalog(state.catalog),
     state.kit ? describeKit(state.kit) : "No brand kit yet.",
+    state.campaigns.length
+      ? `Campaigns so far (newest first): ${state.campaigns
+          .slice(0, 5)
+          .map((c) => `"${c.name}" (${c.status})`)
+          .join(", ")}`
+      : "No campaigns yet.",
   ]
     .filter(Boolean)
     .join("\n");

@@ -1,0 +1,49 @@
+/**
+ * Image prompts. Wording here is load-bearing, learned from side-by-side tests:
+ * - never mention empty space for text (models answer with letterboxing);
+ *   legibility comes from gradients drawn in code instead;
+ * - ask for exact reproduction of the product, naming its distinctive parts;
+ * - no text in the image: headline and CTA are drawn in code.
+ */
+
+const NO_TEXT = "No text, captions, watermarks, UI or added logos anywhere in the image.";
+
+export type ScenePromptInput = {
+  brandName: string;
+  productTitle: string;
+  variantTitle: string | null;
+  productType: string | null;
+  scene: string;
+  /** Short style cues from the brand kit (tone tags, audience). */
+  brandCues: string;
+  /** Lasting preferences from the user's feedback, applied to every image. */
+  rules: string[];
+  hasLifestyleReference: boolean;
+};
+
+export function scenePrompt(p: ScenePromptInput): string {
+  const product = `the "${p.productTitle}"${p.productType ? ` ${p.productType.toLowerCase()}` : ""}${
+    p.variantTitle ? ` (${p.variantTitle})` : ""
+  }`;
+  return [
+    `Create a photorealistic vertical social media ad photo for ${p.brandName}.`,
+    `Image 1 is the exact product: ${product}.${p.hasLifestyleReference ? " Image 2 shows how customers use it." : ""}`,
+    `Scene: ${p.scene}`,
+    "Reproduce the product EXACTLY as in image 1: same print, colors, pattern scale, materials, shape and every attached detail. Do not redesign, simplify or recolor it.",
+    // Sized and placed so the code-drawn headline (top) and button (bottom) never cover it.
+    "The product is sharp and in focus, at a natural arm's length so it occupies roughly the middle third of the frame height, centered slightly below the middle of the frame. The photo fills the entire frame edge to edge: no borders, bands, frames, split panels or letterboxing. Natural soft out-of-focus scene above and below the product.",
+    `Brand feel: ${p.brandCues}.`,
+    ...(p.rules.length ? [`The brand asked for: ${p.rules.join("; ")}.`] : []),
+    `Natural light, shallow depth of field, editorial lifestyle photography. ${NO_TEXT}`,
+  ].join("\n");
+}
+
+export function extendPrompt(rules: string[]): string {
+  return [
+    "Extend this photo to a vertical 9:16 frame by adding more of the same scene above and below.",
+    "Keep every part of the original photo exactly unchanged: people, hands, the product, lighting and colors.",
+    "The added areas are calm, natural continuations of the background.",
+    ...(rules.length ? [`The brand asked for: ${rules.join("; ")}.`] : []),
+    NO_TEXT,
+  ].join("\n");
+}

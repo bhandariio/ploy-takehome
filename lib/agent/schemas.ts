@@ -62,5 +62,32 @@ export const reviewBrandKitOutputSchema = z.object({
 export type ReviewBrandKitInput = z.infer<typeof reviewBrandKitInputSchema>;
 export type ReviewBrandKitOutput = z.infer<typeof reviewBrandKitOutputSchema>;
 
+export const pickAngleInputSchema = z.object({
+  angles: z
+    .array(
+      z.object({
+        title: z.string().max(48).describe("Short name for the angle, e.g. 'Holiday gifting'."),
+        pitch: z.string().max(240).describe("One or two sentences: the idea and why it fits this brand and audience now."),
+        productIds: z
+          .array(z.string())
+          .min(1)
+          .max(3)
+          .describe("1 to 3 product ids from listProducts that fit this angle, best first."),
+      }),
+    )
+    .min(2)
+    .max(3),
+});
+
+export const pickAngleOutputSchema = z.object({
+  title: z.string(),
+  /** The angle's pitch, or the user's own wording if they rewrote it. */
+  brief: z.string(),
+  productIds: z.array(z.string()).min(1).max(3),
+});
+
+export type PickAngleInput = z.infer<typeof pickAngleInputSchema>;
+export type PickAngleOutput = z.infer<typeof pickAngleOutputSchema>;
+
 /** Tools that pause the agent until the user answers in the UI. */
-export const PAUSE_TOOLS = ["reviewBrandKit"] as const;
+export const PAUSE_TOOLS = ["reviewBrandKit", "pickAngle"] as const;

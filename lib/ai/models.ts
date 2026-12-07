@@ -13,10 +13,16 @@ export const models = {
   /** Small, fast classification (feedback -> memory rules). */
   classify: "anthropic/claude-haiku-5.5",
   /**
-   * Scene generation. Accepts reference images, so real product photos can be
-   * placed into generated scenes (verified via the gateway).
+   * Scene ads: places the real product (reference photos) into a generated
+   * scene. Chosen over Gemini in a side-by-side on Loopy cases: equal or
+   * better product fidelity, product-forward framing, ~6x cheaper, ~2x faster.
    */
   image: "openai/gpt-image-2",
+  /**
+   * Real-photo ads: extends the store's own lifestyle photo to 9:16. Gemini
+   * outputs 9:16 natively and keeps the original photo intact.
+   */
+  imageExtend: "google/gemini-3-pro-image",
 } as const;
 
 export type ModelRole = keyof typeof models;

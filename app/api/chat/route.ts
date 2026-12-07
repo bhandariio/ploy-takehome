@@ -81,7 +81,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const tools = createTools({ brandId: chat.brand_id });
+  const tools = createTools({ brandId: chat.brand_id, chatId });
   let validated: AgentUIMessage[];
   try {
     validated = await validateUIMessages<AgentUIMessage>({ messages, tools });
@@ -112,6 +112,11 @@ export async function POST(req: Request) {
       originalMessages: validated,
       generateMessageId,
       onError: errorText,
+      // Tool errors reach the UI exactly as the model saw them. Redacting them
+      // would make the saved history differ from what the model received, and
+      // Anthropic models with preserved thinking reject that history on the
+      // next turn. Our tools' errors are written for people anyway.
+      redactToolErrors: false,
       onEnd: async ({ responseMessage }) => {
         try {
           await saveMessages(chatId, [responseMessage]);

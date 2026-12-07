@@ -1,7 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { RotateCcwIcon } from "lucide-react";
+import { ArrowRightIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -13,6 +13,7 @@ import {
   PromptInputTextarea,
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
+import { AnglePicker } from "@/components/brand/angle-picker";
 import { useBrand } from "@/components/brand/brand-context";
 import { KitReviewCard } from "@/components/brand/kit-review-card";
 import { ResearchProgress } from "@/components/brand/research-progress";
@@ -50,10 +51,80 @@ function AssistantParts({ message, domain, isLatest }: { message: AgentUIMessage
           );
         }
         return null;
+      case "tool-listProducts":
+        return (
+          <p key={key} className="flex items-center gap-2 text-[12px] text-muted-foreground">
+            <SearchIcon className="size-3.5" />
+            {part.state === "output-available"
+              ? `Looked through ${part.output.total} ${part.input.query ? `"${part.input.query}" ` : ""}products`
+              : "Looking through the catalog"}
+          </p>
+        );
+      case "tool-pickAngle":
+        if (part.state === "output-available") return <AnglePicker key={key} state={part.state} output={part.output} />;
+        if (part.state === "output-error") return <AnglePicker key={key} state={part.state} errorText={part.errorText} />;
+        if (part.state === "input-streaming" || part.state === "input-available") {
+          return <AnglePicker key={key} state={part.state} toolCallId={part.toolCallId} input={part.input} superseded={!isLatest} />;
+        }
+        return null;
+      case "tool-createCampaign":
+        return <CampaignCard key={key} part={part} />;
       default:
         return null;
     }
   });
+}
+
+function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number], { type: "tool-createCampaign" }> }) {
+  const { setTab, setCampaignId } = useBrand();
+  if (part.state === "output-error") {
+    return (
+      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+        Couldn&apos;t create the campaign: {part.errorText}
+      </p>
+    );
+  }
+  if (part.state !== "output-available") {
+    return (
+      <div className="rounded-xl border border-border bg-background px-4 py-3">
+        <Shimmer as="span" className="text-[13px]" duration={1.6}>
+          Planning 3 ads
+        </Shimmer>
+      </div>
+    );
+  }
+  const { output } = part;
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
+        <p className="truncate text-[13px] font-medium">{output.name}</p>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setCampaignId(output.campaignId);
+            setTab("ads");
+          }}
+        >
+          View ads
+          <ArrowRightIcon />
+        </Button>
+      </div>
+      <ol className="space-y-2 px-4 py-3">
+        {output.ads.map((ad, i) => (
+          <li key={ad.adId} className="flex gap-3 text-[13px]">
+            <span className="w-4 shrink-0 font-mono text-[11px] leading-5 text-muted-foreground">{i + 1}</span>
+            <span className="min-w-0">
+              <span className="block font-medium">{ad.headline}</span>
+              <span className="block text-[12px] text-muted-foreground">
+                {ad.productTitle} · {ad.approach === "photo" ? "Real photo" : "Scene"}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
 /** True when the agent is working but nothing visible has arrived yet. */

@@ -2,6 +2,7 @@ import "server-only";
 import { publicAssetUrl } from "@/lib/adapters/storage";
 import type { AgentState } from "@/lib/agent/prompt";
 import type { ProductImage, ProductVariant } from "@/lib/catalog";
+import { type CampaignSummary, listCampaigns } from "@/lib/campaigns/view";
 import { kitValues } from "@/lib/kit/confirm";
 import type { KitFieldMeta, KitValues } from "@/lib/kit/model";
 import type { CatalogSummary } from "@/lib/research/kit-draft";
@@ -48,6 +49,7 @@ export type BrandView = {
   catalog: CatalogSummary | null;
   currency: string | null;
   products: ProductCard[];
+  campaigns: CampaignSummary[];
 };
 
 const PRODUCT_STRIP = 12;
@@ -118,7 +120,7 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
   if (error) throw error;
   if (!brand) return null;
 
-  const [kitRow, products] = await Promise.all([
+  const [kitRow, products, campaigns] = await Promise.all([
     brand.current_kit_id
       ? db
           .from("brand_kits")
@@ -131,6 +133,7 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
           })
       : Promise.resolve(null),
     newestProducts(db, brandId, PRODUCT_STRIP),
+    listCampaigns(brandId, { db }),
   ]);
 
   let kit: KitView | null = null;
@@ -163,6 +166,7 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
     catalog,
     currency,
     products: products.map(toProductCard),
+    campaigns,
   };
 }
 
@@ -182,6 +186,8 @@ export function toAgentState(view: BrandView): AgentState {
       logoSource: view.kit.logoSource,
     },
     catalog: view.catalog,
+    campaigns: view.campaigns.map((c) => ({ name: c.name, angle: c.angle, status: c.status })),
+    today: new Date().toISOString().slice(0, 10),
   };
 }
 

@@ -106,6 +106,13 @@ export async function storeRemoteImage(
   return insertAsset(db, input, bytes, input.sourceUrl);
 }
 
+/** Bytes of a stored file. */
+export async function readAsset(storagePath: string, { db = supabaseAdmin() }: Deps = {}): Promise<Uint8Array> {
+  const { data, error } = await db.storage.from(ASSETS_BUCKET).download(storagePath);
+  if (error) throw error;
+  return new Uint8Array(await data.arrayBuffer());
+}
+
 /** Bytes of a `data:` URL (base64 or percent-encoded). */
 export function decodeDataUrl(url: string): Uint8Array {
   const match = /^data:([^,]*),([\s\S]*)$/.exec(url);

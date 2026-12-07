@@ -5,7 +5,7 @@ import { DefaultChatTransport, isToolUIPart, lastAssistantMessageIsCompleteWithT
 import { useRouter, useSearchParams } from "next/navigation";
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { type ConfirmKitResponse, confirmBrandKit } from "@/app/actions";
-import type { ReviewBrandKitInput } from "@/lib/agent/schemas";
+import type { PickAngleOutput, ReviewBrandKitInput } from "@/lib/agent/schemas";
 import type { AgentUIMessage } from "@/lib/agent/tools";
 import type { BrandView } from "@/lib/brands/view";
 import { type KitChange, type KitValues, diffKit } from "@/lib/kit/model";
@@ -37,6 +37,12 @@ type BrandContextValue = {
   confirmKit: () => void;
   confirming: boolean;
   confirmError: string | null;
+
+  /** Answers the pickAngle pause; the agent then creates the campaign. */
+  answerAngle: (toolCallId: string, output: PickAngleOutput) => void;
+  /** Campaign shown in the Ads tab (?campaign=), defaulting to the newest. */
+  campaignId: string | null;
+  setCampaignId: (id: string) => void;
 };
 
 const BrandContext = createContext<BrandContextValue | null>(null);
@@ -57,6 +63,17 @@ function findPendingReview(messages: AgentUIMessage[]): PendingReview | null {
     }
   }
   return null;
+}
+
+/** Campaign ids created in this chat, oldest first. */
+function createdCampaigns(messages: AgentUIMessage[]): string[] {
+  const ids: string[] = [];
+  for (const m of messages) {
+    for (const p of m.parts) {
+      if (p.type === "tool-createCampaign" && p.state === "output-available") ids.push(p.output.campaignId);
+    }
+  }
+  return ids;
 }
 
 /** Ids of tool calls with a final result; a change means server data moved. */
@@ -118,6 +135,10 @@ export function BrandProvider({
   }, []);
   const setTab = useCallback((next: Tab) => writeUrl({ tab: next === "kit" ? null : next, focus: null }), [writeUrl]);
   const setChatFocused = useCallback((focused: boolean) => writeUrl({ focus: focused ? "chat" : null }), [writeUrl]);
+  const campaignParam = searchParams.get("campaign");
+  // The URL wins even before the refreshed campaign list includes a brand-new campaign.
+  const campaignId = campaignParam ?? view.campaigns[0]?.id ?? null;
+  const setCampaignId = useCallback((id: string) => writeUrl({ campaign: id }), [writeUrl]);
 
   const pendingReview = findPendingReview(messages);
 
@@ -178,6 +199,11 @@ export function BrandProvider({
     });
   }, [savedKit, draft, view.brand.id, pendingReview, addToolOutput, router]);
 
+  const answerAngle = useCallback(
+    (toolCallId: string, output: PickAngleOutput) => void addToolOutput({ tool: "pickAngle", toolCallId, output }),
+    [addToolOutput],
+  );
+
   // When a tool finishes (research wrote a kit, a review was answered), reload
   // the server data the workspace shows.
   const settled = settledToolCalls(messages);
@@ -188,6 +214,17 @@ export function BrandProvider({
       router.refresh();
     }
   }, [settled, router]);
+
+  // A campaign created in this session: show its ads as they render.
+  const campaigns = createdCampaigns(messages);
+  const newestCreated = campaigns.at(-1) ?? null;
+  const lastCreated = useRef(newestCreated);
+  useEffect(() => {
+    if (newestCreated && newestCreated !== lastCreated.current) {
+      lastCreated.current = newestCreated;
+      writeUrl({ tab: "ads", campaign: newestCreated, focus: null });
+    }
+  }, [newestCreated, writeUrl]);
 
   const value: BrandContextValue = {
     view,
@@ -204,6 +241,9 @@ export function BrandProvider({
     confirmKit,
     confirming,
     confirmError,
+    answerAngle,
+    campaignId,
+    setCampaignId,
   };
 
   return <BrandContext value={value}>{children}</BrandContext>;

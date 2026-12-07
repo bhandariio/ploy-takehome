@@ -8,6 +8,10 @@ import type { AgentUIMessage } from "@/lib/agent/tools";
 import { getBrandView } from "@/lib/brands/view";
 import { getOrCreateBrandChat, loadMessages } from "@/lib/chat/store";
 
+// Server Actions on this page (Retry) start renders with after(), which runs
+// within this limit; an image takes 15 to 40 seconds.
+export const maxDuration = 300;
+
 export default function BrandPage({ params }: PageProps<"/brands/[brandId]">) {
   return (
     <Suspense fallback={<BrandSkeleton />}>

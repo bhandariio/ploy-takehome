@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { type Tab, useBrand } from "@/components/brand/brand-context";
+import { AdsPanel } from "@/components/brand/ads-panel";
 import { ChatPanel } from "@/components/brand/chat-panel";
 import { KitEditor } from "@/components/brand/kit-editor";
 import { StatusPill } from "@/components/brand/status-pill";
@@ -126,13 +127,7 @@ function Workspace() {
       {/* No scroll anchoring: when the kit replaces its placeholder, stay at the top. */}
       <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]">
         {tab === "kit" && <KitEditor />}
-        {tab === "ads" && (
-          <EmptyTab
-            icon={ImagesIcon}
-            title="No ads yet"
-            body="Once the brand kit is confirmed, Ploy proposes campaign angles. Pick one and your 9:16 ads appear here."
-          />
-        )}
+        {tab === "ads" && <AdsPanel />}
         {tab === "memory" && (
           <EmptyTab
             icon={BrainIcon}

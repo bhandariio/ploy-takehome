@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { publicAssetUrl } from "@/lib/adapters/storage";
 import { detectShopifyStore, storeOrigin } from "@/lib/adapters/shopify";
+import { type ProductCardView, productCards } from "@/lib/campaigns/products";
+import { startRendersAfterResponse } from "@/lib/campaigns/render";
 import { getOrCreateBrandChat } from "@/lib/chat/store";
 import { HttpError } from "@/lib/http";
 import { KitConflictError, confirmKit, uploadLogo } from "@/lib/kit/confirm";
@@ -58,6 +60,20 @@ export async function confirmBrandKit(input: unknown): Promise<ConfirmKitRespons
     console.error("[confirmBrandKit]", error);
     return { ok: false, error: "Couldn't save the brand kit. Try again." };
   }
+}
+
+/** Product cards for the angle picker (ids come from the agent's pickAngle call). */
+export async function getProductCards(brandId: string, productIds: string[]): Promise<ProductCardView[]> {
+  const parsed = z.object({ brandId: z.uuid(), productIds: z.array(z.uuid()).max(12) }).safeParse({ brandId, productIds });
+  if (!parsed.success) return [];
+  return productCards(parsed.data.brandId, parsed.data.productIds);
+}
+
+/** Re-runs a failed (or timed-out) render in the background. */
+export async function retryAdVersion(versionId: string): Promise<{ ok: boolean }> {
+  if (!z.uuid().safeParse(versionId).success) return { ok: false };
+  startRendersAfterResponse([versionId]);
+  return { ok: true };
 }
 
 export type UploadLogoResponse = { ok: true; assetId: string; url: string } | { ok: false; error: string };

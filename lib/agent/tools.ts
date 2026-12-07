@@ -6,16 +6,21 @@ import {
   type ResearchStepState,
   type ResearchSummary,
   type ResearchToolOutput,
+  pickAngleInputSchema,
+  pickAngleOutputSchema,
   reviewBrandKitInputSchema,
   reviewBrandKitOutputSchema,
 } from "@/lib/agent/schemas";
+import { createCampaign } from "@/lib/campaigns/create";
+import { searchProducts } from "@/lib/campaigns/products";
+import { startRendersAfterResponse } from "@/lib/campaigns/render";
 import { type ResearchProgress, runResearch } from "@/lib/research";
 import { getBrand } from "@/lib/research/brand";
 import type { CatalogSummary } from "@/lib/research/kit-draft";
 import type { BrandKit } from "@/lib/research/types";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
 
-type ToolContext = { brandId: string; db?: Db };
+type ToolContext = { brandId: string; chatId?: string; db?: Db };
 
 function formatMoney(cents: number, currency: string | null): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: currency ?? "USD" }).format(cents / 100);
@@ -48,7 +53,7 @@ function applyProgress(steps: ResearchStepState[], event: ResearchProgress): Res
   );
 }
 
-export function createTools({ brandId, db = supabaseAdmin() }: ToolContext) {
+export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolContext) {
   return {
     researchStore: tool({
       description:
@@ -129,6 +134,44 @@ export function createTools({ brandId, db = supabaseAdmin() }: ToolContext) {
       inputSchema: reviewBrandKitInputSchema,
       outputSchema: reviewBrandKitOutputSchema,
       // No execute: the agent stops here until the user answers in the UI.
+    }),
+
+    listProducts: tool({
+      description:
+        "Browse the store's in-stock catalog to choose products for a campaign. Returns ids, titles, types, prices, " +
+        "sale status and whether each product has a real lifestyle photo (needed for the real-photo ad).",
+      inputSchema: z.object({
+        query: z.string().optional().describe("Words in the product title, e.g. 'floral' or 'tartan'."),
+        productType: z.string().optional().describe("Exact product type from the catalog summary, e.g. 'cases'."),
+        onSale: z.boolean().optional().describe("Only products on sale (true) or full price (false)."),
+        limit: z.number().int().min(1).max(40).optional(),
+      }),
+      execute: (filters) => searchProducts(brandId, filters, { db }),
+    }),
+
+    pickAngle: tool({
+      description:
+        "Pause and let the user choose a campaign angle. Propose 2 or 3 distinct angles, each with 1 to 3 products " +
+        "(ids from listProducts). Shows angle cards with product photos; the user picks one and may rewrite it. " +
+        "Returns the chosen angle, the brief to use and the product ids.",
+      inputSchema: pickAngleInputSchema,
+      outputSchema: pickAngleOutputSchema,
+      // No execute: the agent stops here until the user picks.
+    }),
+
+    createCampaign: tool({
+      description:
+        "Create the campaign from the picked angle: plans 3 portrait ads (2 scene ads + 1 real-photo ad when a product " +
+        "has a lifestyle photo), saves them and starts rendering in the background (about 30 seconds). " +
+        "Returns the ads with their headlines; the ads appear in the Ads tab as they finish.",
+      inputSchema: z.object({
+        name: z.string().max(60).describe("Short campaign name, e.g. 'Holiday gifting'."),
+        angle: z.string().describe("The picked angle's title."),
+        brief: z.string().describe("The brief from pickAngle (the user's wording if they rewrote it)."),
+        productIds: z.array(z.string()).min(1).max(3).describe("The product ids from pickAngle."),
+      }),
+      execute: (input) =>
+        createCampaign({ brandId, chatId, ...input }, { db, startRenders: startRendersAfterResponse }),
     }),
   } satisfies ToolSet;
 }
