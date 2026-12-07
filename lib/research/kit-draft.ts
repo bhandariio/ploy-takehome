@@ -79,7 +79,11 @@ function hasSale(variants: unknown): boolean {
 
 /** Compact catalog overview for the research prompt (not the whole catalog). */
 export function summarizeCatalog(products: ProductSummaryInput[]): CatalogSummary {
-  const prices = products.map((p) => p.price_min_cents).filter((n): n is number => n !== null).sort((a, b) => a - b);
+  // Free items (add-ons, samples, placeholders like Hiut's £0 product) are not what the brand charges.
+  const prices = products
+    .map((p) => p.price_min_cents)
+    .filter((n): n is number => n !== null && n > 0)
+    .sort((a, b) => a - b);
   const available = products.filter((p) => p.available);
   return {
     product_count: products.length,

@@ -39,6 +39,11 @@ describe("summarizeCatalog (Loopy fixtures)", () => {
     expect(s.top_tags.every((t) => t === t.toLowerCase())).toBe(true);
   });
 
+  it("leaves free items out of the price range", () => {
+    const free = { ...products[0], title: "Free repair voucher", price_min_cents: 0 };
+    expect(summarizeCatalog([free, ...products]).price_cents).toEqual({ min: 500, median: 2500, max: 4299 });
+  });
+
   it("handles an empty catalog", () => {
     expect(summarizeCatalog([])).toMatchObject({ product_count: 0, price_cents: null, product_types: [] });
   });

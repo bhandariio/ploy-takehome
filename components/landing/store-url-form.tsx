@@ -68,7 +68,7 @@ export function StoreUrlForm() {
             </button>
           </p>
         )}
-        <p className="hidden text-muted-foreground sm:block">Shopify stores</p>
+        {!state.error && <p className="hidden shrink-0 text-muted-foreground sm:block">Shopify stores</p>}
       </div>
     </div>
   );
