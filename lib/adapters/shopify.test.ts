@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   detectShopifyStore,
   fetchShopifyCatalog,
+  myshopifyDomainIn,
   normalizeShopifyProduct,
   storeOrigin,
 } from "@/lib/adapters/shopify";
@@ -133,6 +134,8 @@ describe("detectShopifyStore", () => {
 
     expect(await detectShopifyStore("loopycases.com/collections/all", { fetch })).toEqual({
       origin: LOOPY_ORIGIN,
+      apiOrigin: LOOPY_ORIGIN,
+      headless: false,
       name: "Loopy®Cases",
       description: expect.stringContaining("Trusted since 2012"),
       currency: "USD",
@@ -165,6 +168,8 @@ describe("detectShopifyStore", () => {
     const fetch = fakeFetch((url) => (url.pathname === "/products.json" ? json({ products: [] }) : undefined));
     expect(await detectShopifyStore("https://shop.test", { fetch })).toEqual({
       origin: "https://shop.test",
+      apiOrigin: "https://shop.test",
+      headless: false,
       name: null,
       description: null,
       currency: null,
@@ -174,6 +179,62 @@ describe("detectShopifyStore", () => {
   it("throws when blocked, so 'blocked' is not mistaken for 'not Shopify'", async () => {
     const fetch = fakeFetch(() => html("challenge", 403));
     await expect(detectShopifyStore("https://shop.test", { fetch, sleep: noSleep })).rejects.toThrow(/bot protection/);
+  });
+});
+
+describe("headless Shopify (custom frontend, e.g. hiutdenim.co.uk)", () => {
+  // Shaped like hiutdenim.co.uk: its own /products.json is a 404 page, its
+  // homepage references hiut.myshopify.com, which serves the catalog.
+  const hiutHomepage = `<html><head><link rel="preconnect" href="https://cdn.shopify.com"></head><body>
+    <img src="https://cdn.shopify.com/s/files/1/0065/4242/files/SUPERZERO_MARI_FRONT.jpg">
+    <script>window.config = { shop: "hiut.myshopify.com", checkout: "https://hiut.myshopify.com/cart" };</script>
+    <a href="https://partner-shop.myshopify.com/x">partner</a></body></html>`;
+  const hiutMeta = { name: "Hiut Denim Co.", currency: "GBP", domain: "hiut.myshopify.com", description: "We make the best jeans." };
+
+  const hiut = (overrides: { apiBlocked?: boolean } = {}) =>
+    fakeFetch((url) => {
+      if (url.hostname === "hiutdenim.co.uk") {
+        if (url.pathname === "/products.json") return html('<div class="route-error"><h1>Oops</h1><h2>404</h2></div>', 404);
+        if (url.pathname === "/") return html(hiutHomepage);
+      }
+      if (url.hostname === "hiut.myshopify.com") {
+        if (overrides.apiBlocked) return new Response("", { status: 401, headers: { "content-type": "text/html" } });
+        if (url.pathname === "/products.json") {
+          const page = Number(url.searchParams.get("page") ?? 1);
+          return json({ products: page === 1 ? loopyProductsPage().products.slice(0, 2) : [] });
+        }
+        if (url.pathname === "/meta.json") return json(hiutMeta);
+      }
+    });
+
+  it("finds the Shopify store behind the public site and keeps the public site as the brand", async () => {
+    expect(await detectShopifyStore("https://hiutdenim.co.uk/", { fetch: hiut() })).toEqual({
+      origin: "https://hiutdenim.co.uk",
+      apiOrigin: "https://hiut.myshopify.com",
+      headless: true,
+      name: "Hiut Denim Co.",
+      description: "We make the best jeans.",
+      currency: "GBP",
+    });
+  });
+
+  it("fetches the catalog from the Shopify store, with product links on the public site", async () => {
+    const fetch = hiut();
+    const store = (await detectShopifyStore("hiutdenim.co.uk", { fetch }))!;
+    const { products } = await fetchShopifyCatalog(store, { fetch, pageSize: 2 });
+    expect(products).toHaveLength(2);
+    expect(products[0].url).toMatch(/^https:\/\/hiutdenim\.co\.uk\/products\//);
+    expect(products[0].currency).toBe("GBP");
+    expect(fetch.mock.calls.filter(([u]) => u.includes("products.json?limit=2")).every(([u]) => u.startsWith("https://hiut.myshopify.com/"))).toBe(true);
+  });
+
+  it("is not Shopify when the referenced store does not serve the catalog", async () => {
+    expect(await detectShopifyStore("hiutdenim.co.uk", { fetch: hiut({ apiBlocked: true }) })).toBeNull();
+  });
+
+  it("picks the store a page references most often", () => {
+    expect(myshopifyDomainIn(hiutHomepage)).toBe("hiut.myshopify.com");
+    expect(myshopifyDomainIn("<html>no shopify here</html>")).toBeNull();
   });
 });
 

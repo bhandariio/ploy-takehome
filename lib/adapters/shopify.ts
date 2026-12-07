@@ -1,3 +1,4 @@
+import { errorMessage } from "@/lib/errors";
 import { z } from "zod";
 import { type CatalogProduct, type ProductImage, type ProductVariant, htmlToText, toCents } from "@/lib/catalog";
 import { type FetchOptions, assertOk, fetchJson, fetchWithRetry } from "@/lib/http";
@@ -10,8 +11,19 @@ import { type FetchOptions, assertOk, fetchJson, fetchWithRetry } from "@/lib/ht
  */
 
 export type ShopifyStore = {
-  /** The store's primary domain, e.g. https://www.loopycases.com for input "loopycases.com". */
+  /**
+   * The public storefront: the brand's identity, what gets scraped, and where
+   * product links point. The store's primary domain, e.g.
+   * https://www.loopycases.com for input "loopycases.com".
+   */
   origin: string;
+  /**
+   * Where the storefront JSON (/products.json, /meta.json) is served. Same as
+   * origin for a regular Shopify theme; for a headless store (custom frontend
+   * such as hiutdenim.co.uk) it is the store's *.myshopify.com domain.
+   */
+  apiOrigin: string;
+  headless: boolean;
   name: string | null;
   description: string | null;
   currency: string | null;
@@ -151,14 +163,13 @@ export function normalizeShopifyProduct(
 }
 
 /**
- * Returns the store if `inputUrl` is a Shopify storefront, null if it is
- * reachable but not Shopify. Throws HttpError if the store blocks us or is
- * down, so callers can tell "not Shopify" from "could not check".
+ * Probes `origin` for Shopify's storefront JSON. Returns the origin that
+ * served it (after redirects), null if it is not there, and throws HttpError
+ * if the site blocks us or is down.
  */
-export async function detectShopifyStore(inputUrl: string, opts: FetchOptions = {}): Promise<ShopifyStore | null> {
-  const probeUrl = `${storeOrigin(inputUrl)}/products.json?limit=1`;
+async function probeCatalog(origin: string, opts: FetchOptions): Promise<string | null> {
+  const probeUrl = `${origin}/products.json?limit=1`;
   const res = await fetchWithRetry(probeUrl, { ...opts, init: { headers: { accept: "application/json" } } });
-
   if (res.status === 404) {
     await res.body?.cancel();
     return null;
@@ -168,19 +179,80 @@ export async function detectShopifyStore(inputUrl: string, opts: FetchOptions = 
     ? await res.json().catch(() => null)
     : (await res.body?.cancel(), null);
   if (!productsPage.safeParse(body).success) return null;
+  return new URL(res.url || probeUrl).origin;
+}
 
-  // Stores answer on several hostnames (loopycases.com and www.loopycases.com,
-  // often without redirecting). The primary domain from meta.json is canonical,
-  // so one store is one brand however the URL was typed.
-  const servedOrigin = new URL(res.url || probeUrl).origin;
-  let meta: z.infer<typeof shopMeta> = {};
+async function readMeta(origin: string, opts: FetchOptions): Promise<z.infer<typeof shopMeta>> {
   try {
-    meta = shopMeta.parse((await fetchJson(`${servedOrigin}/meta.json`, opts)).data);
+    return shopMeta.parse((await fetchJson(`${origin}/meta.json`, opts)).data);
   } catch {
-    // meta.json is a convenience; without it currency is unknown and the served origin is used.
+    return {}; // meta.json is a convenience: without it, name and currency are unknown
   }
+}
+
+const MAX_HOMEPAGE_BYTES = 3 * 1024 * 1024;
+
+/**
+ * The *.myshopify.com store a page references most often (in image URLs,
+ * checkout links and storefront config), or null.
+ */
+export function myshopifyDomainIn(html: string): string | null {
+  const counts = new Map<string, number>();
+  for (const m of html.matchAll(/\b([a-z0-9][a-z0-9-]{0,60})\.myshopify\.com\b/gi)) {
+    const domain = `${m[1].toLowerCase()}.myshopify.com`;
+    counts.set(domain, (counts.get(domain) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/** A headless storefront's homepage: its final origin and the Shopify store behind it. */
+async function findHeadlessStore(origin: string, opts: FetchOptions): Promise<{ publicOrigin: string; apiOrigin: string } | null> {
+  const res = await fetchWithRetry(`${origin}/`, { ...opts, init: { headers: { accept: "text/html" } } });
+  // Blocked or down: say so. Any other failure just means "not a headless Shopify store".
+  if (res.status === 403 || res.status === 429 || res.status >= 500) await assertOk(res, `${origin}/`);
+  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("html")) {
+    await res.body?.cancel();
+    return null;
+  }
+  const html = (await res.text()).slice(0, MAX_HOMEPAGE_BYTES);
+  const domain = myshopifyDomainIn(html);
+  if (!domain) return null;
+  const apiOrigin = await probeCatalog(`https://${domain}`, opts).catch(() => null);
+  if (!apiOrigin) return null;
+  return { publicOrigin: new URL(res.url || origin).origin, apiOrigin };
+}
+
+/**
+ * Returns the store if `inputUrl` is a Shopify store, null if it is
+ * reachable but not Shopify. Throws HttpError if the store blocks us or is
+ * down, so callers can tell "not Shopify" from "could not check".
+ *
+ * Regular stores serve /products.json on their own domain. Headless stores
+ * (a custom frontend in front of Shopify) do not; their homepage still names
+ * the *.myshopify.com store, which serves the same JSON.
+ */
+export async function detectShopifyStore(inputUrl: string, opts: FetchOptions = {}): Promise<ShopifyStore | null> {
+  const inputOrigin = storeOrigin(inputUrl);
+
+  const servedOrigin = await probeCatalog(inputOrigin, opts);
+  if (servedOrigin) {
+    // Stores answer on several hostnames (loopycases.com and www.loopycases.com,
+    // often without redirecting). The primary domain from meta.json is canonical,
+    // so one store is one brand however the URL was typed.
+    const meta = await readMeta(servedOrigin, opts);
+    const origin = primaryOrigin(meta.domain) ?? servedOrigin;
+    return { origin, apiOrigin: origin, headless: false, ...shopDetails(meta) };
+  }
+
+  const headless = await findHeadlessStore(inputOrigin, opts);
+  if (!headless) return null;
+  // meta.json's domain is the myshopify one here; the brand is the public site.
+  const meta = await readMeta(headless.apiOrigin, opts);
+  return { origin: headless.publicOrigin, apiOrigin: headless.apiOrigin, headless: true, ...shopDetails(meta) };
+}
+
+function shopDetails(meta: z.infer<typeof shopMeta>) {
   return {
-    origin: primaryOrigin(meta.domain) ?? servedOrigin,
     name: meta.name?.trim() || null,
     description: meta.description?.trim() || null,
     currency: meta.currency?.toUpperCase() || null,
@@ -189,7 +261,7 @@ export async function detectShopifyStore(inputUrl: string, opts: FetchOptions = 
 
 /** Fetches every product, page by page, until a short page. */
 export async function fetchShopifyCatalog(
-  store: Pick<ShopifyStore, "origin" | "currency">,
+  store: Pick<ShopifyStore, "origin" | "currency"> & { apiOrigin?: string },
   opts: FetchOptions & { pageSize?: number; maxPages?: number } = {},
 ): Promise<ShopifyCatalog> {
   const { pageSize = MAX_PAGE_SIZE, maxPages = 100, ...fetchOpts } = opts;
@@ -198,7 +270,8 @@ export async function fetchShopifyCatalog(
   const seen = new Set<string>();
 
   for (let page = 1; page <= maxPages; page++) {
-    const url = `${store.origin}/products.json?limit=${pageSize}&page=${page}`;
+    // JSON from the API origin; product links (normalize) point at the public site.
+    const url = `${store.apiOrigin ?? store.origin}/products.json?limit=${pageSize}&page=${page}`;
     const { data } = await fetchJson(url, fetchOpts);
     const batch = productsPage.parse(data).products;
 
@@ -210,7 +283,7 @@ export async function fetchShopifyCatalog(
         products.push(product);
       } catch (e) {
         const rawId = (raw as { id?: unknown } | null)?.id;
-        skipped.push({ id: rawId == null ? null : String(rawId), reason: e instanceof Error ? e.message : String(e) });
+        skipped.push({ id: rawId == null ? null : String(rawId), reason: errorMessage(e) });
       }
     }
     if (batch.length < pageSize) return { products, skipped };
