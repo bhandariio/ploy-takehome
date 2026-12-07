@@ -4,45 +4,38 @@ import { serverEnv } from "@/lib/env";
 import { firecrawl } from "@/lib/firecrawl";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-type Check = { ok: true; detail?: unknown } | { ok: false; error: string };
-
-async function check(fn: () => Promise<unknown>): Promise<Check> {
+/**
+ * Public liveness check for every external service, using cheap authenticated
+ * calls that cost no credits. The response only says pass/fail per service;
+ * balances and error details go to the server log, never to the client.
+ */
+async function check(name: string, fn: () => Promise<unknown>): Promise<boolean> {
   try {
-    return { ok: true, detail: await fn() };
+    await fn();
+    return true;
   } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    console.error(`[health] ${name} failed:`, e);
+    return false;
   }
 }
 
-/**
- * Verifies every external service with a cheap authenticated call that costs
- * no credits. Hit /api/health locally and after each Vercel deploy.
- */
 export async function GET() {
   await connection();
 
-  const env = await check(async () => {
-    serverEnv();
-    return "valid";
-  });
-
-  const [aiGateway, supabase, firecrawlCheck] = await Promise.all([
-    check(async () => {
-      const { balance } = await gateway.getCredits();
-      return { balance };
-    }),
-    check(async () => {
-      const { data, error } = await supabaseAdmin().storage.listBuckets();
+  const [env, aiGateway, supabase, firecrawlOk] = await Promise.all([
+    check("env", async () => serverEnv()),
+    check("aiGateway", () => gateway.getCredits()),
+    check("supabase", async () => {
+      const { error } = await supabaseAdmin().storage.listBuckets();
       if (error) throw error;
-      return { buckets: data.map((b) => b.name) };
     }),
-    check(async () => {
-      const { remainingCredits } = await firecrawl().getCreditUsage();
-      return { remainingCredits };
-    }),
+    check("firecrawl", () => firecrawl().getCreditUsage()),
   ]);
 
-  const checks = { env, aiGateway, supabase, firecrawl: firecrawlCheck };
-  const ok = Object.values(checks).every((c) => c.ok);
-  return Response.json({ ok, checks }, { status: ok ? 200 : 503 });
+  const checks = { env, aiGateway, supabase, firecrawl: firecrawlOk };
+  const ok = Object.values(checks).every(Boolean);
+  return Response.json(
+    { ok, checks },
+    { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } },
+  );
 }
