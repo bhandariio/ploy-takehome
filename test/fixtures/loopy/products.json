@@ -1,0 +1,3240 @@
+{
+ "products": [
+  {
+   "id": 15938083422391,
+   "title": "Lace Floral",
+   "handle": "lace-floral",
+   "body_html": "<p><span style=\"color: rgb(128, 128, 128);\"><em>A modern take on a classic floral.</em></span></p>",
+   "published_at": "2026-11-24T05:07:02-06:00",
+   "created_at": "2026-11-06T09:22:24-06:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "LoopyCases®",
+   "product_type": "cases",
+   "tags": [
+    "Contains i13/i12 6.7 UNI",
+    "new"
+   ],
+   "variants": [
+    {
+     "id": 58011323760823,
+     "title": "Apple / iPhone 18 Pro Max & 17 Pro Max (6.9\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 18 Pro Max & 17 Pro Max (6.9\" Screen)",
+     "option3": "Righty",
+     "sku": "i18/i17-CLR-6.9PROMAX-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327636151,
+      "product_id": 15938083422391,
+      "position": 10,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 18 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.9-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011323760823,
+       58011323793591,
+       58011323826359
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323793591,
+     "title": "Apple / iPhone 18 Pro Max & 17 Pro Max (6.9\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 18 Pro Max & 17 Pro Max (6.9\" Screen)",
+     "option3": "Lefty",
+     "sku": "i18/i17-CLR-6.9PROMAX-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327636151,
+      "product_id": 15938083422391,
+      "position": 10,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 18 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.9-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011323760823,
+       58011323793591,
+       58011323826359
+      ]
+     },
+     "available": false,
+     "price": "42.99",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323826359,
+     "title": "Apple / iPhone 18 Pro & 17 Pro (6.3\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 18 Pro & 17 Pro (6.3\" Screen)",
+     "option3": "Righty",
+     "sku": "i18/i17-CLR-6.3PRO-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327636151,
+      "product_id": 15938083422391,
+      "position": 10,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 18 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.9-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011323760823,
+       58011323793591,
+       58011323826359
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323859127,
+     "title": "Apple / iPhone 18 Pro & 17 Pro (6.3\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 18 Pro & 17 Pro (6.3\" Screen)",
+     "option3": "Lefty",
+     "sku": "i18/i17-CLR-6.3PRO-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81311667585207,
+      "product_id": 15938083422391,
+      "position": 30,
+      "created_at": "2026-11-24T05:40:41-06:00",
+      "updated_at": "2026-11-24T05:40:42-06:00",
+      "alt": "The iPhone 18 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.3-Pro-Lace-Floral.gif?v=1795520442",
+      "variant_ids": [
+       58011323859127
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323891895,
+     "title": "Apple / iPhone 17 Air (6.5\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 17 Air (6.5\" Screen)",
+     "option3": "Righty",
+     "sku": "i17-CLR-6.5AIR-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327734455,
+      "product_id": 15938083422391,
+      "position": 11,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 17 Air Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/17-Air-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011323891895
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 5,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323924663,
+     "title": "Apple / iPhone 17 (6.3\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 17 (6.3\" Screen)",
+     "option3": "Righty",
+     "sku": "i17-CLR-6.3-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81284766892215,
+      "product_id": 15938083422391,
+      "position": 9,
+      "created_at": "2026-11-23T08:55:15-06:00",
+      "updated_at": "2026-11-23T08:55:16-06:00",
+      "alt": "The iPhone 17 Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/17-Lace-Floral.gif?v=1795445716",
+      "variant_ids": [
+       58011323924663,
+       58011323957431
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 6,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323957431,
+     "title": "Apple / iPhone 17 (6.3\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 17 (6.3\" Screen)",
+     "option3": "Lefty",
+     "sku": "i17-CLR-6.3-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81284766892215,
+      "product_id": 15938083422391,
+      "position": 9,
+      "created_at": "2026-11-23T08:55:15-06:00",
+      "updated_at": "2026-11-23T08:55:16-06:00",
+      "alt": "The iPhone 17 Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/17-Lace-Floral.gif?v=1795445716",
+      "variant_ids": [
+       58011323924663,
+       58011323957431
+      ]
+     },
+     "available": false,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 7,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011323990199,
+     "title": "Apple / iPhone 17e, 16e, 14, & 13 (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 17e, 16e, 14, & 13 (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i14/i13-CLR-6.1-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327931063,
+      "product_id": 15938083422391,
+      "position": 12,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 14 Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011323990199
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 48,
+     "compare_at_price": null,
+     "position": 8,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324055735,
+     "title": "Apple / iPhone 16 Pro Max (6.9\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 16 Pro Max (6.9\" Screen)",
+     "option3": "Righty",
+     "sku": "i16-CLR-6.9PROMAX-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327799991,
+      "product_id": 15938083422391,
+      "position": 13,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 16 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.9-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011324055735,
+       58011324088503
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 9,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324088503,
+     "title": "Apple / iPhone 16 Pro Max (6.9\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 16 Pro Max (6.9\" Screen)",
+     "option3": "Lefty",
+     "sku": "i16-CLR-6.9PROMAX-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327799991,
+      "product_id": 15938083422391,
+      "position": 13,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 16 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.9-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011324055735,
+       58011324088503
+      ]
+     },
+     "available": false,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 10,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324121271,
+     "title": "Apple / iPhone 16 Pro (6.3\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 16 Pro (6.3\" Screen)",
+     "option3": "Righty",
+     "sku": "i16-CLR-6.3PRO-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81154521825463,
+      "product_id": 15938083422391,
+      "position": 7,
+      "created_at": "2026-11-18T12:46:47-06:00",
+      "updated_at": "2026-11-18T12:46:48-06:00",
+      "alt": "The iPhone 16 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.3-Pro-Lace-Floral.gif?v=1795027608",
+      "variant_ids": [
+       58011324121271,
+       58011324154039
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 51,
+     "compare_at_price": null,
+     "position": 11,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324154039,
+     "title": "Apple / iPhone 16 Pro (6.3\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 16 Pro (6.3\" Screen)",
+     "option3": "Lefty",
+     "sku": "i16-CLR-6.3PRO-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81154521825463,
+      "product_id": 15938083422391,
+      "position": 7,
+      "created_at": "2026-11-18T12:46:47-06:00",
+      "updated_at": "2026-11-18T12:46:48-06:00",
+      "alt": "The iPhone 16 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.3-Pro-Lace-Floral.gif?v=1795027608",
+      "variant_ids": [
+       58011324121271,
+       58011324154039
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 51,
+     "compare_at_price": null,
+     "position": 12,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324186807,
+     "title": "Apple / iPhone 16 Plus (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 16 Plus (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i16-CLR-6.7PLUS-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327996599,
+      "product_id": 15938083422391,
+      "position": 14,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 16 Plus Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.7-Plus-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324186807
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 13,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324219575,
+     "title": "Apple / iPhone 16 (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 16 (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i16-CLR-6.1-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81154521858231,
+      "product_id": 15938083422391,
+      "position": 8,
+      "created_at": "2026-11-18T12:46:47-06:00",
+      "updated_at": "2026-11-18T12:46:48-06:00",
+      "alt": "The iPhone 16 Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.1-Lace-Floral.gif?v=1795027608",
+      "variant_ids": [
+       58011324219575
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 14,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324285111,
+     "title": "Apple / iPhone 15 Pro Max (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Pro Max (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i15-CLR-6.7PROMAX-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327668919,
+      "product_id": 15938083422391,
+      "position": 15,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 15 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011324285111,
+       58011324317879
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 15,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324317879,
+     "title": "Apple / iPhone 15 Pro Max (6.7\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Pro Max (6.7\" Screen)",
+     "option3": "Lefty",
+     "sku": "i15-CLR-6.7PROMAX-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327668919,
+      "product_id": 15938083422391,
+      "position": 15,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 15 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011324285111,
+       58011324317879
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 16,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324350647,
+     "title": "Apple / iPhone 15 Pro (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Pro (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i15-CLR-6.1PRO-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327963831,
+      "product_id": 15938083422391,
+      "position": 16,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 15 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Pro-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324350647,
+       58011324383415
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 48,
+     "compare_at_price": null,
+     "position": 17,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324383415,
+     "title": "Apple / iPhone 15 Pro (6.1\" Screen) / Lefty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Pro (6.1\" Screen)",
+     "option3": "Lefty",
+     "sku": "i15-CLR-6.1PRO-LEFTY-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327963831,
+      "product_id": 15938083422391,
+      "position": 16,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 15 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Pro-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324350647,
+       58011324383415
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 48,
+     "compare_at_price": null,
+     "position": 18,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324416183,
+     "title": "Apple / iPhone 15 Plus (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Plus (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i15-CLR-6.7PLUS-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327767223,
+      "product_id": 15938083422391,
+      "position": 17,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 15 Plus Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Plus-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324416183
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 19,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324448951,
+     "title": "Apple / iPhone 15 (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 15 (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i15-CLR-6.1-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327701687,
+      "product_id": 15938083422391,
+      "position": 18,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 15 Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Lace-Floral-1.gif?v=1795517867",
+      "variant_ids": [
+       58011324448951
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 48,
+     "compare_at_price": null,
+     "position": 20,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324547255,
+     "title": "Apple / iPhone 14 Pro Max (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 14 Pro Max (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i14-CLR-6.7PROMAX-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328062135,
+      "product_id": 15938083422391,
+      "position": 19,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 14 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Pro-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324547255
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 21,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324481719,
+     "title": "Apple / iPhone 14 Pro (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 14 Pro (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i14-CLR-6.1PRO-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328094903,
+      "product_id": 15938083422391,
+      "position": 20,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 14 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Pro-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324481719
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 48,
+     "compare_at_price": null,
+     "position": 22,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324612791,
+     "title": "Apple / iPhone 14 Plus (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 14 Plus (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i14-CLR-6.7PLUS-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328389815,
+      "product_id": 15938083422391,
+      "position": 21,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 14 Plus Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Plus-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324612791
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 23,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324678327,
+     "title": "Apple / iPhone 13 Pro Max & 12 Pro Max (6.7\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 13 Pro Max & 12 Pro Max (6.7\" Screen)",
+     "option3": "Righty",
+     "sku": "i13/i12-CLR-6.7-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328127671,
+      "product_id": 15938083422391,
+      "position": 22,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The iPhone 13 Pro Max Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.7-Pro-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324678327
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 54,
+     "compare_at_price": null,
+     "position": 24,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324743863,
+     "title": "Apple / iPhone 13 Pro (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 13 Pro (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i13-CLR-6.1PRO-R-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327603383,
+      "product_id": 15938083422391,
+      "position": 23,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:47-06:00",
+      "alt": "The iPhone 13 Pro Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.1-Pro-Lace-Floral.gif?v=1795517867",
+      "variant_ids": [
+       58011324743863
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 45,
+     "compare_at_price": null,
+     "position": 25,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324809399,
+     "title": "Samsung / Galaxy S26 Ultra (6.9\" Screen) / Ambidextrous",
+     "option1": "Samsung",
+     "option2": "Galaxy S26 Ultra (6.9\" Screen)",
+     "option3": "Ambidextrous",
+     "sku": "SAM-CLR-S26ULTRA-AMB-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327832759,
+      "product_id": 15938083422391,
+      "position": 24,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The Samsung Galaxy S26 Ultra Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S26-Ultra-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324809399
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 26,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324842167,
+     "title": "Samsung / Galaxy S26 Plus (6.7\" Screen) / Ambidextrous",
+     "option1": "Samsung",
+     "option2": "Galaxy S26 Plus (6.7\" Screen)",
+     "option3": "Ambidextrous",
+     "sku": "SAM-CLR-S26PLUS-AMB-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328029367,
+      "product_id": 15938083422391,
+      "position": 25,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The Samsung Galaxy S26 Ultra Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S26-Plus-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324842167
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 27,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324907703,
+     "title": "Samsung / Galaxy S25 Ultra (6.9\" Screen) / Ambidextrous",
+     "option1": "Samsung",
+     "option2": "Galaxy S25 Ultra (6.9\" Screen)",
+     "option3": "Ambidextrous",
+     "sku": "SAM-CLR-S25ULTRA-AMB-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310327865527,
+      "product_id": 15938083422391,
+      "position": 26,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The Samsung Galaxy S25 Ultra Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S25-Ultra-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324907703
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 28,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 58011324940471,
+     "title": "Samsung / Galaxy S25 Plus (6.7\" Screen) / Ambidextrous",
+     "option1": "Samsung",
+     "option2": "Galaxy S25 Plus (6.7\" Screen)",
+     "option3": "Ambidextrous",
+     "sku": "SAM-CLR-S25PLUS-AMB-LaceFloral",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 81310328160439,
+      "product_id": 15938083422391,
+      "position": 27,
+      "created_at": "2026-11-24T04:57:47-06:00",
+      "updated_at": "2026-11-24T04:57:48-06:00",
+      "alt": "The Samsung Galaxy S25 Plus Lace Floral Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S25-Plus-Lace-Floral.gif?v=1795517868",
+      "variant_ids": [
+       58011324940471
+      ]
+     },
+     "available": true,
+     "price": "42.99",
+     "grams": 57,
+     "compare_at_price": null,
+     "position": 29,
+     "product_id": 15938083422391,
+     "created_at": "2026-11-06T09:22:25-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 81071414083767,
+     "created_at": "2026-11-12T15:35:53-06:00",
+     "position": 1,
+     "updated_at": "2026-11-12T15:35:54-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-floral-1_f58fefc9-3cc3-4860-9c0f-a7ad5742c24d.jpg?v=1794519354",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81079561617591,
+     "created_at": "2026-11-12T23:40:10-06:00",
+     "position": 2,
+     "updated_at": "2026-11-12T23:40:11-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-3.jpg?v=1794548411",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81079561552055,
+     "created_at": "2026-11-12T23:40:10-06:00",
+     "position": 3,
+     "updated_at": "2026-11-12T23:40:11-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-2.jpg?v=1794548411",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81079561388215,
+     "created_at": "2026-11-12T23:40:10-06:00",
+     "position": 4,
+     "updated_at": "2026-11-12T23:40:11-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-4.jpg?v=1794548411",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81090510749879,
+     "created_at": "2026-11-13T12:37:54-06:00",
+     "position": 5,
+     "updated_at": "2026-11-13T12:37:55-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-floral-5.jpg?v=1794595075",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81090530934967,
+     "created_at": "2026-11-13T12:39:53-06:00",
+     "position": 6,
+     "updated_at": "2026-11-13T12:39:54-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-floral-6.jpg?v=1794595194",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81154521825463,
+     "created_at": "2026-11-18T12:46:47-06:00",
+     "position": 7,
+     "updated_at": "2026-11-18T12:46:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324121271,
+      58011324154039
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.3-Pro-Lace-Floral.gif?v=1795027608",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81154521858231,
+     "created_at": "2026-11-18T12:46:47-06:00",
+     "position": 8,
+     "updated_at": "2026-11-18T12:46:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324219575
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.1-Lace-Floral.gif?v=1795027608",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81284766892215,
+     "created_at": "2026-11-23T08:55:15-06:00",
+     "position": 9,
+     "updated_at": "2026-11-23T08:55:16-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011323924663,
+      58011323957431
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/17-Lace-Floral.gif?v=1795445716",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327636151,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 10,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011323760823,
+      58011323793591,
+      58011323826359
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.9-Pro-Lace-Floral.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327734455,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 11,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011323891895
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/17-Air-Lace-Floral.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327931063,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 12,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011323990199
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327799991,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 13,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324055735,
+      58011324088503
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.9-Pro-Lace-Floral.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327996599,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 14,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324186807
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.7-Plus-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327668919,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 15,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324285111,
+      58011324317879
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Pro-Lace-Floral.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327963831,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 16,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324350647,
+      58011324383415
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Pro-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327767223,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 17,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324416183
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Plus-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327701687,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 18,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324448951
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Lace-Floral-1.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328062135,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 19,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324547255
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Pro-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328094903,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 20,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324481719
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Pro-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328389815,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 21,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324612791
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Plus-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328127671,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 22,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324678327
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.7-Pro-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327603383,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 23,
+     "updated_at": "2026-11-24T04:57:47-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324743863
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.1-Pro-Lace-Floral.gif?v=1795517867",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327832759,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 24,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324809399
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S26-Ultra-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328029367,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 25,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324842167
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S26-Plus-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327865527,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 26,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324907703
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S25-Ultra-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310328160439,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 27,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011324940471
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/S25-Plus-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310327898295,
+     "created_at": "2026-11-24T04:57:47-06:00",
+     "position": 28,
+     "updated_at": "2026-11-24T04:57:48-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Lace-Floral.gif?v=1795517868",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81310583095479,
+     "created_at": "2026-11-24T05:05:46-06:00",
+     "position": 29,
+     "updated_at": "2026-11-24T05:05:46-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/lace-floral-now-avail.gif?v=1795518346",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 81311667585207,
+     "created_at": "2026-11-24T05:40:41-06:00",
+     "position": 30,
+     "updated_at": "2026-11-24T05:40:42-06:00",
+     "product_id": 15938083422391,
+     "variant_ids": [
+      58011323859127
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/18-6.3-Pro-Lace-Floral.gif?v=1795520442",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Brand",
+     "position": 1,
+     "values": [
+      "Apple",
+      "Samsung"
+     ]
+    },
+    {
+     "name": "Phone Type",
+     "position": 2,
+     "values": [
+      "iPhone 18 Pro Max & 17 Pro Max (6.9\" Screen)",
+      "iPhone 18 Pro & 17 Pro (6.3\" Screen)",
+      "iPhone 17 Air (6.5\" Screen)",
+      "iPhone 17 (6.3\" Screen)",
+      "iPhone 17e, 16e, 14, & 13 (6.1\" Screen)",
+      "iPhone 16 Pro Max (6.9\" Screen)",
+      "iPhone 16 Pro (6.3\" Screen)",
+      "iPhone 16 Plus (6.7\" Screen)",
+      "iPhone 16 (6.1\" Screen)",
+      "iPhone 15 Pro Max (6.7\" Screen)",
+      "iPhone 15 Pro (6.1\" Screen)",
+      "iPhone 15 Plus (6.7\" Screen)",
+      "iPhone 15 (6.1\" Screen)",
+      "iPhone 14 Pro Max (6.7\" Screen)",
+      "iPhone 14 Pro (6.1\" Screen)",
+      "iPhone 14 Plus (6.7\" Screen)",
+      "iPhone 13 Pro Max & 12 Pro Max (6.7\" Screen)",
+      "iPhone 13 Pro (6.1\" Screen)",
+      "Galaxy S26 Ultra (6.9\" Screen)",
+      "Galaxy S26 Plus (6.7\" Screen)",
+      "Galaxy S25 Ultra (6.9\" Screen)",
+      "Galaxy S25 Plus (6.7\" Screen)"
+     ]
+    },
+    {
+     "name": "Orientation",
+     "position": 3,
+     "values": [
+      "Righty",
+      "Lefty",
+      "Ambidextrous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7825197203639,
+   "title": "Daisies",
+   "handle": "daisies",
+   "body_html": "",
+   "published_at": "2024-08-28T11:36:52-05:00",
+   "created_at": "2024-08-15T09:16:35-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "LoopyCases®",
+   "product_type": "cases",
+   "tags": [
+    "contains i11/i10 6.1 UNI",
+    "last call"
+   ],
+   "variants": [
+    {
+     "id": 43287526015159,
+     "title": "Apple / iPhone 11 Pro Max (6.5\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 11 Pro Max (6.5\" Screen)",
+     "option3": "Righty",
+     "sku": "i11-og-6.5-R-Daisies",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 38036838154423,
+      "product_id": 7825197203639,
+      "position": 8,
+      "created_at": "2024-08-27T11:45:39-05:00",
+      "updated_at": "2024-08-27T11:45:41-05:00",
+      "alt": "The iPhone 11 Pro Max Daisies Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/11-6.5-daisies.jpg?v=1724777141",
+      "variant_ids": [
+       43287526015159
+      ]
+     },
+     "available": true,
+     "price": "35.99",
+     "grams": 51,
+     "compare_at_price": "39.99",
+     "position": 1,
+     "product_id": 7825197203639,
+     "created_at": "2024-08-15T09:16:36-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43287909630135,
+     "title": "Apple / iPhone X/Xs (5.8\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone X/Xs (5.8\" Screen)",
+     "option3": "Righty",
+     "sku": "i10-og-5.8-R-Daisies",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 38036838187191,
+      "product_id": 7825197203639,
+      "position": 9,
+      "created_at": "2024-08-27T11:45:39-05:00",
+      "updated_at": "2024-08-27T11:45:41-05:00",
+      "alt": "The iPhone X/Xs Daisies Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/5.8-daisies.jpg?v=1724777141",
+      "variant_ids": [
+       43287909630135
+      ]
+     },
+     "available": true,
+     "price": "35.99",
+     "grams": 51,
+     "compare_at_price": "39.99",
+     "position": 2,
+     "product_id": 7825197203639,
+     "created_at": "2024-08-15T10:50:25-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38036654489783,
+     "created_at": "2024-08-27T11:38:06-05:00",
+     "position": 1,
+     "updated_at": "2024-08-27T11:38:08-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-daisies-1.jpg?v=1724776688",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036654424247,
+     "created_at": "2024-08-27T11:38:06-05:00",
+     "position": 2,
+     "updated_at": "2024-08-27T11:38:08-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-daisies-2.jpg?v=1724776688",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036654457015,
+     "created_at": "2024-08-27T11:38:06-05:00",
+     "position": 3,
+     "updated_at": "2024-08-27T11:38:08-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-daisies-4.jpg?v=1724776688",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036654588087,
+     "created_at": "2024-08-27T11:38:06-05:00",
+     "position": 4,
+     "updated_at": "2024-08-27T11:38:08-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-daisies-3.jpg?v=1724776688",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036654555319,
+     "created_at": "2024-08-27T11:38:07-05:00",
+     "position": 5,
+     "updated_at": "2024-08-27T11:38:08-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-daisies-5.jpg?v=1724776688",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036838088887,
+     "created_at": "2024-08-27T11:38:54-05:00",
+     "position": 6,
+     "updated_at": "2024-08-27T11:38:56-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/IMG_8217.jpg?v=1724776736",
+     "width": 711,
+     "height": 948
+    },
+    {
+     "id": 38036838121655,
+     "created_at": "2024-08-27T11:45:39-05:00",
+     "position": 7,
+     "updated_at": "2024-08-27T11:45:41-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/11-6.1-daisies.jpg?v=1724777141",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036838154423,
+     "created_at": "2024-08-27T11:45:39-05:00",
+     "position": 8,
+     "updated_at": "2024-08-27T11:45:41-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [
+      43287526015159
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/11-6.5-daisies.jpg?v=1724777141",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38036838187191,
+     "created_at": "2024-08-27T11:45:39-05:00",
+     "position": 9,
+     "updated_at": "2024-08-27T11:45:41-05:00",
+     "product_id": 7825197203639,
+     "variant_ids": [
+      43287909630135
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/5.8-daisies.jpg?v=1724777141",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Brand",
+     "position": 1,
+     "values": [
+      "Apple"
+     ]
+    },
+    {
+     "name": "Phone Type",
+     "position": 2,
+     "values": [
+      "iPhone 11 Pro Max (6.5\" Screen)",
+      "iPhone X/Xs (5.8\" Screen)"
+     ]
+    },
+    {
+     "name": "Orientation",
+     "position": 3,
+     "values": [
+      "Righty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7771890090167,
+   "title": "Loopy Charging Cables - Type C (1.1m / 3.6ft)",
+   "handle": "loopy-charging-cables-type-c-1-1m",
+   "body_html": "<!---->",
+   "published_at": "2024-07-15T11:54:46-05:00",
+   "created_at": "2024-06-27T15:56:42-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "Loopy®",
+   "product_type": "Charging Cables",
+   "tags": [
+    "cables"
+   ],
+   "variants": [
+    {
+     "id": 43070839062711,
+     "title": "Black / Type C to USB-A",
+     "option1": "Black",
+     "option2": "Type C to USB-A",
+     "option3": null,
+     "sku": "CBL-USBA-TypeC-1.1-Black",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37561286754487,
+      "product_id": 7771890090167,
+      "position": 5,
+      "created_at": "2024-08-05T19:31:59-05:00",
+      "updated_at": "2024-08-05T19:32:01-05:00",
+      "alt": "The Loopy Cases Black Type C to USB-A Charging Cable.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-black.jpg?v=1722904321",
+      "variant_ids": [
+       43070839062711
+      ]
+     },
+     "available": true,
+     "price": "9.99",
+     "grams": 40,
+     "compare_at_price": "19.99",
+     "position": 1,
+     "product_id": 7771890090167,
+     "created_at": "2024-06-27T15:56:43-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43070839128247,
+     "title": "Rose Gold / Type C to USB-A",
+     "option1": "Rose Gold",
+     "option2": "Type C to USB-A",
+     "option3": null,
+     "sku": "CBL-USBA-TypeC-1.1-RoseGold",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37561286787255,
+      "product_id": 7771890090167,
+      "position": 6,
+      "created_at": "2024-08-05T19:31:59-05:00",
+      "updated_at": "2024-08-05T19:32:00-05:00",
+      "alt": "The Loopy Cases Rose Gold Type C to USB-A Charging Cable.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-rose-gold.jpg?v=1722904320",
+      "variant_ids": [
+       43070839128247
+      ]
+     },
+     "available": false,
+     "price": "14.99",
+     "grams": 40,
+     "compare_at_price": "19.99",
+     "position": 2,
+     "product_id": 7771890090167,
+     "created_at": "2024-06-27T15:56:43-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43070839193783,
+     "title": "Teal / Type C to USB-A",
+     "option1": "Teal",
+     "option2": "Type C to USB-A",
+     "option3": null,
+     "sku": "CBL-USBA-TypeC-1.1-Teal",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37561286820023,
+      "product_id": 7771890090167,
+      "position": 7,
+      "created_at": "2024-08-05T19:31:59-05:00",
+      "updated_at": "2024-08-05T19:32:01-05:00",
+      "alt": "The Loopy Cases Teal Type C to USB-A Charging Cable.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-teal.jpg?v=1722904321",
+      "variant_ids": [
+       43070839193783
+      ]
+     },
+     "available": false,
+     "price": "14.99",
+     "grams": 40,
+     "compare_at_price": "19.99",
+     "position": 3,
+     "product_id": 7771890090167,
+     "created_at": "2024-06-27T15:56:43-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 36981154349239,
+     "created_at": "2024-07-08T11:10:24-05:00",
+     "position": 1,
+     "updated_at": "2024-07-08T11:10:26-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/USB-to-C-cords-main.jpg?v=1720455026",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38632178745527,
+     "created_at": "2024-10-04T11:00:40-05:00",
+     "position": 2,
+     "updated_at": "2024-10-04T11:00:42-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/cord-types_aabb83e1-fe9b-4334-bd5b-c6e0c1a778cf.jpg?v=1728057642",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 36981472526519,
+     "created_at": "2024-07-08T11:40:19-05:00",
+     "position": 3,
+     "updated_at": "2024-07-08T11:40:20-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/cuffs.jpg?v=1720456820",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 36981472559287,
+     "created_at": "2024-07-08T11:40:19-05:00",
+     "position": 4,
+     "updated_at": "2024-07-08T11:40:20-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/length.jpg?v=1720456820",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37561286754487,
+     "created_at": "2024-08-05T19:31:59-05:00",
+     "position": 5,
+     "updated_at": "2024-08-05T19:32:01-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [
+      43070839062711
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-black.jpg?v=1722904321",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37561286787255,
+     "created_at": "2024-08-05T19:31:59-05:00",
+     "position": 6,
+     "updated_at": "2024-08-05T19:32:00-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [
+      43070839128247
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-rose-gold.jpg?v=1722904320",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37561286820023,
+     "created_at": "2024-08-05T19:31:59-05:00",
+     "position": 7,
+     "updated_at": "2024-08-05T19:32:01-05:00",
+     "product_id": 7771890090167,
+     "variant_ids": [
+      43070839193783
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/usb-to-c-teal.jpg?v=1722904321",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black",
+      "Rose Gold",
+      "Teal"
+     ]
+    },
+    {
+     "name": "Type",
+     "position": 2,
+     "values": [
+      "Type C to USB-A"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7771868856503,
+   "title": "Etched Super Loops",
+   "handle": "etched-super-loops",
+   "body_html": "<p>.</p>",
+   "published_at": "2024-07-15T11:49:33-05:00",
+   "created_at": "2024-06-27T15:21:41-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "Loopy®",
+   "product_type": "Loops",
+   "tags": [
+    "accessories",
+    "LTE",
+    "SpecialEdition",
+    "super loops",
+    "usa"
+   ],
+   "variants": [
+    {
+     "id": 43070742233271,
+     "title": "Black Leopard",
+     "option1": "Black Leopard",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2100-ETCHED-BlackLeopard2",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 40483149775031,
+      "product_id": 7771868856503,
+      "position": 3,
+      "created_at": "2025-03-05T18:10:33-06:00",
+      "updated_at": "2026-01-23T12:41:08-06:00",
+      "alt": "The Loopy Cases Black Etched Leopard Super Loop, with a description of our partnership with Rainforest Trust.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/black-etched-leo-loop.jpg?v=1769193668",
+      "variant_ids": [
+       43070742233271
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 1,
+     "product_id": 7771868856503,
+     "created_at": "2024-06-27T15:21:41-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43070742200503,
+     "title": "Hot Pink Leopard",
+     "option1": "Hot Pink Leopard",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2104-ETCHED-HotPinkLeopard2",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 40483149676727,
+      "product_id": 7771868856503,
+      "position": 4,
+      "created_at": "2025-03-05T18:10:33-06:00",
+      "updated_at": "2026-01-23T12:41:08-06:00",
+      "alt": "The Loopy Cases Etched Pink Leopard Super Loop, with a description of our partnership with Rainforest Trust.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/pink-etched-leo-loop.jpg?v=1769193668",
+      "variant_ids": [
+       43070742200503
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 2,
+     "product_id": 7771868856503,
+     "created_at": "2024-06-27T15:21:41-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43070742134967,
+     "title": "Coral Leopard",
+     "option1": "Coral Leopard",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2105-ETCHED-CoralLeopard2",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 40483149643959,
+      "product_id": 7771868856503,
+      "position": 5,
+      "created_at": "2025-03-05T18:10:33-06:00",
+      "updated_at": "2026-01-23T12:41:08-06:00",
+      "alt": "The Loopy Cases Etched Coral Leopard Super Loop, with a description of our partnership with Rainforest Trust.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/coral-etched-leo-loop.jpg?v=1769193668",
+      "variant_ids": [
+       43070742134967
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 3,
+     "product_id": 7771868856503,
+     "created_at": "2024-06-27T15:21:41-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 44164534075575,
+     "created_at": "2026-01-23T12:40:58-06:00",
+     "position": 1,
+     "updated_at": "2026-01-23T12:41:08-06:00",
+     "product_id": 7771868856503,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/etched-leopard-loops-hero_3e47ccaf-f0fa-4204-9e8d-9bd5c294caa9.jpg?v=1769193668",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 36850759041207,
+     "created_at": "2024-07-02T11:10:34-05:00",
+     "position": 2,
+     "updated_at": "2026-01-23T12:41:08-06:00",
+     "product_id": 7771868856503,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/Loopy-for-a-Cause-etched-leopard-loops.jpg?v=1769193668",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 40483149775031,
+     "created_at": "2025-03-05T18:10:33-06:00",
+     "position": 3,
+     "updated_at": "2026-01-23T12:41:08-06:00",
+     "product_id": 7771868856503,
+     "variant_ids": [
+      43070742233271
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/black-etched-leo-loop.jpg?v=1769193668",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 40483149676727,
+     "created_at": "2025-03-05T18:10:33-06:00",
+     "position": 4,
+     "updated_at": "2026-01-23T12:41:08-06:00",
+     "product_id": 7771868856503,
+     "variant_ids": [
+      43070742200503
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/pink-etched-leo-loop.jpg?v=1769193668",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 40483149643959,
+     "created_at": "2025-03-05T18:10:33-06:00",
+     "position": 5,
+     "updated_at": "2026-01-23T12:41:08-06:00",
+     "product_id": 7771868856503,
+     "variant_ids": [
+      43070742134967
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/coral-etched-leo-loop.jpg?v=1769193668",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black Leopard",
+      "Hot Pink Leopard",
+      "Coral Leopard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8219311603895,
+   "title": "Close the Loop Label",
+   "handle": "close-the-loop-label",
+   "body_html": "",
+   "published_at": "2026-04-17T13:04:08-05:00",
+   "created_at": "2025-08-25T13:50:31-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "LoopyCases®",
+   "product_type": "label",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45202222645431,
+     "title": "1-5 Cases",
+     "option1": "1-5 Cases",
+     "option2": null,
+     "option3": null,
+     "sku": "1Tier-CloseTheLoop",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 45056611025079,
+      "product_id": 8219311603895,
+      "position": 1,
+      "created_at": "2026-04-29T11:22:51-05:00",
+      "updated_at": "2026-04-29T11:22:52-05:00",
+      "alt": "sample shipping label for our Close the  Loop Recycling Program || feature-media",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/close-the-loop-label.jpg?v=1777479772",
+      "variant_ids": [
+       45202222645431,
+       45202222678199,
+       45202222710967
+      ]
+     },
+     "available": true,
+     "price": "5.00",
+     "grams": 6,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8219311603895,
+     "created_at": "2025-08-25T13:50:31-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 45202222678199,
+     "title": "6-9 Cases",
+     "option1": "6-9 Cases",
+     "option2": null,
+     "option3": null,
+     "sku": "2Tier-CloseTheLoop",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 45056611025079,
+      "product_id": 8219311603895,
+      "position": 1,
+      "created_at": "2026-04-29T11:22:51-05:00",
+      "updated_at": "2026-04-29T11:22:52-05:00",
+      "alt": "sample shipping label for our Close the  Loop Recycling Program || feature-media",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/close-the-loop-label.jpg?v=1777479772",
+      "variant_ids": [
+       45202222645431,
+       45202222678199,
+       45202222710967
+      ]
+     },
+     "available": true,
+     "price": "7.00",
+     "grams": 6,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8219311603895,
+     "created_at": "2025-08-25T13:50:31-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 45202222710967,
+     "title": "10+ Cases",
+     "option1": "10+ Cases",
+     "option2": null,
+     "option3": null,
+     "sku": "3Tier-CloseTheLoop",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 45056611025079,
+      "product_id": 8219311603895,
+      "position": 1,
+      "created_at": "2026-04-29T11:22:51-05:00",
+      "updated_at": "2026-04-29T11:22:52-05:00",
+      "alt": "sample shipping label for our Close the  Loop Recycling Program || feature-media",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/close-the-loop-label.jpg?v=1777479772",
+      "variant_ids": [
+       45202222645431,
+       45202222678199,
+       45202222710967
+      ]
+     },
+     "available": true,
+     "price": "9.00",
+     "grams": 6,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8219311603895,
+     "created_at": "2025-08-25T13:50:31-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 45056611025079,
+     "created_at": "2026-04-29T11:22:51-05:00",
+     "position": 1,
+     "updated_at": "2026-04-29T11:22:52-05:00",
+     "product_id": 8219311603895,
+     "variant_ids": [
+      45202222645431,
+      45202222678199,
+      45202222710967
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/close-the-loop-label.jpg?v=1777479772",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Tier",
+     "position": 1,
+     "values": [
+      "1-5 Cases",
+      "6-9 Cases",
+      "10+ Cases"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 174086141,
+   "title": "Loopy® E-Gift Card",
+   "handle": "gift-card",
+   "body_html": "<!---->",
+   "published_at": "2015-12-01T12:37:00-06:00",
+   "created_at": "2013-11-10T22:11:06-06:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "Loopy®",
+   "product_type": "Gift Card",
+   "tags": [
+    "card",
+    "cards",
+    "gift",
+    "gift card",
+    "gift cards",
+    "pc-glbe-giftcard"
+   ],
+   "variants": [
+    {
+     "id": 11878001412,
+     "title": "$25 E-Gift Card",
+     "option1": "$25 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "25.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 174086141,
+     "created_at": "2015-12-01T17:49:50-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 750640761,
+     "title": "$40 E-Gift Card",
+     "option1": "$40 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "40.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 174086141,
+     "created_at": "2014-05-16T13:23:24-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 15852690899018,
+     "title": "$50 E-Gift Card",
+     "option1": "$50 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "50.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 174086141,
+     "created_at": "2018-12-16T14:34:32-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 12084677050442,
+     "title": "$100 E-Gift Card",
+     "option1": "$100 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "100.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 174086141,
+     "created_at": "2018-04-19T12:10:43-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 15860093616202,
+     "title": "$150 E-Gift Card",
+     "option1": "$150 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 5,
+     "product_id": 174086141,
+     "created_at": "2018-12-21T14:28:47-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 15860093648970,
+     "title": "$200 E-Gift Card",
+     "option1": "$200 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "200.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 6,
+     "product_id": 174086141,
+     "created_at": "2018-12-21T14:29:02-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 15860093681738,
+     "title": "$250 E-Gift Card",
+     "option1": "$250 E-Gift Card",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": false,
+     "taxable": false,
+     "featured_image": {
+      "id": 81051346534583,
+      "product_id": 174086141,
+      "position": 1,
+      "created_at": "2026-11-11T13:11:48-06:00",
+      "updated_at": "2026-11-11T13:11:49-06:00",
+      "alt": "Tartan Plaid gift card",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+      "variant_ids": [
+       750640761,
+       11878001412,
+       12084677050442,
+       15852690899018,
+       15860093616202,
+       15860093648970,
+       15860093681738
+      ]
+     },
+     "available": true,
+     "price": "250.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 7,
+     "product_id": 174086141,
+     "created_at": "2018-12-21T14:29:33-06:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 81051346534583,
+     "created_at": "2026-11-11T13:11:48-06:00",
+     "position": 1,
+     "updated_at": "2026-11-11T13:11:49-06:00",
+     "product_id": 174086141,
+     "variant_ids": [
+      750640761,
+      11878001412,
+      12084677050442,
+      15852690899018,
+      15860093616202,
+      15860093648970,
+      15860093681738
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/2026-holiday-gift-card.jpg?v=1794424309",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Amount",
+     "position": 1,
+     "values": [
+      "$25 E-Gift Card",
+      "$40 E-Gift Card",
+      "$50 E-Gift Card",
+      "$100 E-Gift Card",
+      "$150 E-Gift Card",
+      "$200 E-Gift Card",
+      "$250 E-Gift Card"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7857908154551,
+   "title": "Frickin' Bats",
+   "handle": "frickin-bats",
+   "body_html": "",
+   "published_at": "2024-09-26T22:02:45-05:00",
+   "created_at": "2024-09-13T11:19:22-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "LoopyCases®",
+   "product_type": "cases",
+   "tags": [
+    "Contains i13/i12 6.7 UNI",
+    "contains i16",
+    "last call"
+   ],
+   "variants": [
+    {
+     "id": 43537355767991,
+     "title": "Apple / iPhone 15 Pro (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 15 Pro (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i15-og-6.1PRO-R-FrickinBats",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 38558832885943,
+      "product_id": 7857908154551,
+      "position": 7,
+      "created_at": "2024-09-26T21:33:40-05:00",
+      "updated_at": "2024-09-26T21:33:41-05:00",
+      "alt": "The iPhone 15 Pro Frickin' Bats Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Pro-Frickin-Bats-2_1_1.gif?v=1727404421",
+      "variant_ids": [
+       43537355767991
+      ]
+     },
+     "available": true,
+     "price": "36.99",
+     "grams": 48,
+     "compare_at_price": "42.99",
+     "position": 1,
+     "product_id": 7857908154551,
+     "created_at": "2024-09-13T11:19:23-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43537356226743,
+     "title": "Apple / iPhone 13 Pro (6.1\" Screen) / Righty",
+     "option1": "Apple",
+     "option2": "iPhone 13 Pro (6.1\" Screen)",
+     "option3": "Righty",
+     "sku": "i13-og-6.1PRO-R-FrickinBats",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 38596857561271,
+      "product_id": 7857908154551,
+      "position": 9,
+      "created_at": "2024-10-01T08:36:23-05:00",
+      "updated_at": "2024-10-01T08:36:25-05:00",
+      "alt": "The iPhone 13 Pro Frickin' Bats Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.1-Pro-Frickin-Bats.gif?v=1727789785",
+      "variant_ids": [
+       43537356226743
+      ]
+     },
+     "available": false,
+     "price": "36.99",
+     "grams": 45,
+     "compare_at_price": "42.99",
+     "position": 2,
+     "product_id": 7857908154551,
+     "created_at": "2024-09-13T11:19:23-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38465057489079,
+     "created_at": "2024-09-18T10:27:21-05:00",
+     "position": 1,
+     "updated_at": "2024-09-18T10:27:23-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images1_87efebeb-d88c-4be7-a041-b7ed3acd8610.jpg?v=1726673243",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38848697434295,
+     "created_at": "2024-10-28T17:43:47-05:00",
+     "position": 2,
+     "updated_at": "2024-10-28T17:43:48-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-frickin-bats.jpg?v=1730155428",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38465057456311,
+     "created_at": "2024-09-18T10:27:21-05:00",
+     "position": 3,
+     "updated_at": "2024-09-18T10:27:23-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images3_d55346f5-b26d-4d4b-85e2-c72b1dbe26c7.jpg?v=1726673243",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38465057587383,
+     "created_at": "2024-09-18T10:27:21-05:00",
+     "position": 4,
+     "updated_at": "2024-09-18T10:27:23-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images5_89aa5afc-72dd-4afe-a9c6-a08d55b47acd.jpg?v=1726673243",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38465057554615,
+     "created_at": "2024-09-18T10:27:21-05:00",
+     "position": 5,
+     "updated_at": "2024-09-18T10:27:23-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images2_d836dfd5-6d0a-40f2-a59e-1754705b58e0.jpg?v=1726673243",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38465057521847,
+     "created_at": "2024-09-18T10:27:22-05:00",
+     "position": 6,
+     "updated_at": "2024-09-18T10:27:23-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images4_9f19db13-4995-4095-a9da-0fb71980d39e.jpg?v=1726673243",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38558832885943,
+     "created_at": "2024-09-26T21:33:40-05:00",
+     "position": 7,
+     "updated_at": "2024-09-26T21:33:41-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [
+      43537355767991
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Pro-Frickin-Bats-2_1_1.gif?v=1727404421",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38558832918711,
+     "created_at": "2024-09-26T21:33:52-05:00",
+     "position": 8,
+     "updated_at": "2024-09-26T21:33:53-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/frickin-bats-now-avail.gif?v=1727404433",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857561271,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 9,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [
+      43537356226743
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.1-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857594039,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 10,
+     "updated_at": "2024-10-01T08:36:24-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/13-6.7-Pro-Frickin-Bats.gif?v=1727789784",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857626807,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 11,
+     "updated_at": "2024-10-01T08:36:24-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Frickin-Bats.gif?v=1727789784",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857692343,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 12,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.1-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857725111,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 13,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Plus-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857757879,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 14,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/14-6.7-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857790647,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 15,
+     "updated_at": "2024-10-01T08:36:24-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.1-Frickin-Bats.gif?v=1727789784",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857823415,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 16,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Plus-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857856183,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 17,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/15-6.7-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857888951,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 18,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.3-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38596857921719,
+     "created_at": "2024-10-01T08:36:23-05:00",
+     "position": 19,
+     "updated_at": "2024-10-01T08:36:25-05:00",
+     "product_id": 7857908154551,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/16-6.9-Pro-Frickin-Bats.gif?v=1727789785",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Brand",
+     "position": 1,
+     "values": [
+      "Apple"
+     ]
+    },
+    {
+     "name": "Phone Type",
+     "position": 2,
+     "values": [
+      "iPhone 15 Pro (6.1\" Screen)",
+      "iPhone 13 Pro (6.1\" Screen)"
+     ]
+    },
+    {
+     "name": "Orientation",
+     "position": 3,
+     "values": [
+      "Righty"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7784905310391,
+   "title": "UV Color Changing Super Loops",
+   "handle": "uv-color-changing-super-loops",
+   "body_html": "",
+   "published_at": "2024-07-15T11:49:37-05:00",
+   "created_at": "2024-07-09T08:52:40-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "Loopy®",
+   "product_type": "Loops",
+   "tags": [
+    "accessories",
+    "super loops"
+   ],
+   "variants": [
+    {
+     "id": 43120966369463,
+     "title": "UV Yellow/Green",
+     "option1": "UV Yellow/Green",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2200-UV-YellowGreen",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37914914914487,
+      "product_id": 7784905310391,
+      "position": 2,
+      "created_at": "2024-08-21T12:43:33-05:00",
+      "updated_at": "2026-04-09T11:06:59-05:00",
+      "alt": "The Loopy Cases UV Yellow to Green Color Changing Super Loop.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-yellow-loop.gif?v=1775750819",
+      "variant_ids": [
+       43120966369463
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 1,
+     "product_id": 7784905310391,
+     "created_at": "2024-07-09T08:52:40-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43120966467767,
+     "title": "UV Turquoise/Blue",
+     "option1": "UV Turquoise/Blue",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2203-UV-TurquoiseBlue",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37914914947255,
+      "product_id": 7784905310391,
+      "position": 3,
+      "created_at": "2024-08-21T12:43:33-05:00",
+      "updated_at": "2026-04-09T11:06:59-05:00",
+      "alt": "The Loopy Cases UV Turquoise to Blue Color Changing Super Loop.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-TQ-loop.gif?v=1775750819",
+      "variant_ids": [
+       43120966467767
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 2,
+     "product_id": 7784905310391,
+     "created_at": "2024-07-09T08:52:40-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43120966402231,
+     "title": "UV Pink/Dark Purple",
+     "option1": "UV Pink/Dark Purple",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2201-UV-PinkPurple",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37914914848951,
+      "product_id": 7784905310391,
+      "position": 4,
+      "created_at": "2024-08-21T12:43:33-05:00",
+      "updated_at": "2026-04-09T11:06:59-05:00",
+      "alt": "The Loopy Cases UV Pink to Dark Purple Color Changing Super Loop.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-pink-loop.gif?v=1775750819",
+      "variant_ids": [
+       43120966402231
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 3,
+     "product_id": 7784905310391,
+     "created_at": "2024-07-09T08:52:40-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43120966500535,
+     "title": "UV White/Purple",
+     "option1": "UV White/Purple",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2204-UV-WhitePurple",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37914914881719,
+      "product_id": 7784905310391,
+      "position": 5,
+      "created_at": "2024-08-21T12:43:33-05:00",
+      "updated_at": "2026-03-12T13:57:10-05:00",
+      "alt": "The Loopy Cases UV White to Purple Color Changing Super Loop.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-white-loop.gif?v=1773341830",
+      "variant_ids": [
+       43120966500535
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 4,
+     "product_id": 7784905310391,
+     "created_at": "2024-07-09T08:52:40-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    },
+    {
+     "id": 43120966434999,
+     "title": "UV Blue/Purple",
+     "option1": "UV Blue/Purple",
+     "option2": null,
+     "option3": null,
+     "sku": "BNL-2202-UV-BluePurple",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 37914914816183,
+      "product_id": 7784905310391,
+      "position": 6,
+      "created_at": "2024-08-21T12:43:33-05:00",
+      "updated_at": "2026-03-12T13:57:10-05:00",
+      "alt": "The Loopy Cases UV Blue to Purple Color Changing Super Loop.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-blue-loop.gif?v=1773341830",
+      "variant_ids": [
+       43120966434999
+      ]
+     },
+     "available": true,
+     "price": "6.99",
+     "grams": 4,
+     "compare_at_price": "0.00",
+     "position": 5,
+     "product_id": 7784905310391,
+     "created_at": "2024-07-09T08:52:40-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 37914915045559,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 1,
+     "updated_at": "2024-08-21T12:43:35-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-main.jpg?v=1724262215",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37914914914487,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 2,
+     "updated_at": "2026-04-09T11:06:59-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [
+      43120966369463
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-yellow-loop.gif?v=1775750819",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37914914947255,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 3,
+     "updated_at": "2026-04-09T11:06:59-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [
+      43120966467767
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-TQ-loop.gif?v=1775750819",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37914914848951,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 4,
+     "updated_at": "2026-04-09T11:06:59-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [
+      43120966402231
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-pink-loop.gif?v=1775750819",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37914914881719,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 5,
+     "updated_at": "2026-03-12T13:57:10-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [
+      43120966500535
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-white-loop.gif?v=1773341830",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 37914914816183,
+     "created_at": "2024-08-21T12:43:33-05:00",
+     "position": 6,
+     "updated_at": "2026-03-12T13:57:10-05:00",
+     "product_id": 7784905310391,
+     "variant_ids": [
+      43120966434999
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/UV-blue-loop.gif?v=1773341830",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "UV Yellow/Green",
+      "UV Turquoise/Blue",
+      "UV Pink/Dark Purple",
+      "UV White/Purple",
+      "UV Blue/Purple"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7825195761847,
+   "title": "Black Marble",
+   "handle": "black-marble",
+   "body_html": "",
+   "published_at": "2024-08-28T11:35:47-05:00",
+   "created_at": "2024-08-15T09:13:40-05:00",
+   "updated_at": "2026-12-07T11:40:47-06:00",
+   "vendor": "LoopyCases®",
+   "product_type": "cases",
+   "tags": [
+    "last call"
+   ],
+   "variants": [
+    {
+     "id": 43287511466167,
+     "title": "Samsung / Galaxy S8 Plus (6.2\" Screen) / Righty",
+     "option1": "Samsung",
+     "option2": "Galaxy S8 Plus (6.2\" Screen)",
+     "option3": "Righty",
+     "sku": "SAM-og-S8PLUS-R-BlackMarble",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "id": 38035732988087,
+      "product_id": 7825195761847,
+      "position": 9,
+      "created_at": "2024-08-27T10:37:40-05:00",
+      "updated_at": "2024-08-27T10:37:41-05:00",
+      "alt": "The Samsung Galaxy S8 Plus Black Marble Loopy Case.",
+      "width": 720,
+      "height": 960,
+      "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/s8-plus-black-marble.jpg?v=1724773061",
+      "variant_ids": [
+       43287511466167
+      ]
+     },
+     "available": true,
+     "price": "35.99",
+     "grams": 57,
+     "compare_at_price": "39.99",
+     "position": 1,
+     "product_id": 7825195761847,
+     "created_at": "2024-08-15T09:13:42-05:00",
+     "updated_at": "2026-12-07T11:40:47-06:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38035582025911,
+     "created_at": "2024-08-27T10:27:37-05:00",
+     "position": 1,
+     "updated_at": "2024-08-27T10:27:39-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-black-marble-5.jpg?v=1724772459",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035582058679,
+     "created_at": "2024-08-27T10:27:37-05:00",
+     "position": 2,
+     "updated_at": "2024-08-27T10:27:39-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-black-marble-4.jpg?v=1724772459",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035581960375,
+     "created_at": "2024-08-27T10:27:37-05:00",
+     "position": 3,
+     "updated_at": "2024-08-27T10:27:39-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-black-marble-3.jpg?v=1724772459",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035581927607,
+     "created_at": "2024-08-27T10:27:37-05:00",
+     "position": 4,
+     "updated_at": "2024-08-27T10:27:39-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-black-marble-2.jpg?v=1724772459",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035581993143,
+     "created_at": "2024-08-27T10:27:37-05:00",
+     "position": 5,
+     "updated_at": "2024-08-27T10:27:39-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/hero-images-black-marble1.jpg?v=1724772459",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035732889783,
+     "created_at": "2024-08-27T10:28:30-05:00",
+     "position": 6,
+     "updated_at": "2024-08-27T10:28:31-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/3F9A7766.jpg?v=1724772511",
+     "width": 731,
+     "height": 975
+    },
+    {
+     "id": 38035732922551,
+     "created_at": "2024-08-27T10:37:40-05:00",
+     "position": 7,
+     "updated_at": "2024-08-27T10:37:41-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/4.7-black-marble.jpg?v=1724773061",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035732955319,
+     "created_at": "2024-08-27T10:37:40-05:00",
+     "position": 8,
+     "updated_at": "2024-08-27T10:37:41-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/5.8-black-marble.jpg?v=1724773061",
+     "width": 720,
+     "height": 960
+    },
+    {
+     "id": 38035732988087,
+     "created_at": "2024-08-27T10:37:40-05:00",
+     "position": 9,
+     "updated_at": "2024-08-27T10:37:41-05:00",
+     "product_id": 7825195761847,
+     "variant_ids": [
+      43287511466167
+     ],
+     "src": "https://cdn.shopify.com/s/files/1/0199/7596/files/s8-plus-black-marble.jpg?v=1724773061",
+     "width": 720,
+     "height": 960
+    }
+   ],
+   "options": [
+    {
+     "name": "Brand",
+     "position": 1,
+     "values": [
+      "Samsung"
+     ]
+    },
+    {
+     "name": "Phone Type",
+     "position": 2,
+     "values": [
+      "Galaxy S8 Plus (6.2\" Screen)"
+     ]
+    },
+    {
+     "name": "Orientation",
+     "position": 3,
+     "values": [
+      "Righty"
+     ]
+    }
+   ]
+  }
+ ]
+}

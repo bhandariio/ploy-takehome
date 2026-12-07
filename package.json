@@ -9,7 +9,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:int": "vitest run --project integration",
+    "test:live": "vitest run --project live",
+    "db:types": "supabase gen types typescript --linked > lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.196",
@@ -24,6 +29,7 @@
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
     "firecrawl": "^4.58.0",
+    "image-size": "^2.3.0",
     "lucide-react": "^1.88.0",
     "motion": "^15.0.1",
     "nanoid": "^6.0.2",
@@ -48,6 +54,7 @@
     "eslint-config-next": "16.5.0",
     "supabase": "^3.5.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

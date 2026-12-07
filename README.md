@@ -39,3 +39,27 @@ npx supabase db push --remote   # without --remote, CLI 3.x targets the local st
 ```
 
 For a local database (Docker): `npx supabase start` applies all migrations, `npx supabase db reset` re-applies them from scratch.
+
+After a schema change is pushed, regenerate `lib/supabase/database.types.ts` with `npm run db:types`.
+
+## Testing
+
+| Command | What it runs | Needs |
+| --- | --- | --- |
+| `npm test` | Unit tests against saved Loopy data (`test/fixtures/loopy`) | nothing |
+| `npm run test:int` | Database functions, storage and jobs against the local stack | `npx supabase start` |
+| `npm run test:live` | Real calls to loopycases.com, Firecrawl and AI Gateway (~1 credit + ~$0.02) | `.env.local` |
+| `npm run lint` / `npm run typecheck` / `npm run build` | | |
+
+Unit tests are `*.test.ts`, integration `*.int.test.ts`, live `*.live.test.ts`, next to the code they test.
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `lib/adapters/shopify.ts` | Shopify `/products.json` + `/meta.json` -> `CatalogProduct` (`lib/catalog.ts`) |
+| `lib/adapters/firecrawl.ts` | Homepage scrape -> logo, colors, fonts, personality, text |
+| `lib/adapters/image.ts` | Image generation through AI Gateway, with product photos as references |
+| `lib/adapters/storage.ts` | `assets` bucket + rows; remote images are copied once per brand |
+| `lib/jobs.ts` | `runJob`: records every paid call (status, output, cost) in `jobs` |
+| `lib/ai/models.ts` | Every model id, by role |
