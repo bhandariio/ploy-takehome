@@ -8,6 +8,11 @@
 --     browser can read nothing. The server uses the secret key, which bypasses RLS.
 --   * Rows that must belong to the same parent (a brand's current kit, an ad's
 --     approved version, a version's parent) are enforced with composite FKs.
+--   * History is never lost by deleting a dependency: products are archived, not
+--     deleted, and anything an ad version or kit depends on cannot be deleted
+--     while referenced. These FKs are NO ACTION DEFERRABLE INITIALLY DEFERRED:
+--     checked at commit, so a direct delete is still rejected, but deleting a
+--     whole brand or workspace can finish cascading down every path first.
 
 create function public.set_updated_at() returns trigger
 language plpgsql
@@ -39,7 +44,7 @@ create table public.brands (
   platform        text check (platform in ('shopify', 'other')),
   current_kit_id  uuid, -- FK added after brand_kits exists
   status          text not null default 'pending'
-                  check (status in ('pending', 'researching', 'ready', 'failed')),
+                  check (status in ('pending', 'ingesting', 'researching', 'needs_review', 'ready', 'failed')),
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now(),
   unique (workspace_id, domain)
@@ -82,7 +87,7 @@ create index products_brand_active_idx on public.products (brand_id) where archi
 create table public.assets (
   id            uuid primary key default gen_random_uuid(),
   brand_id      uuid not null references public.brands (id) on delete cascade,
-  product_id    uuid references public.products (id) on delete set null,
+  product_id    uuid references public.products (id) on delete no action deferrable initially deferred,
   kind          text not null
                 check (kind in ('logo', 'product_image', 'site_image', 'background', 'render', 'upload')),
   storage_path  text not null unique,
@@ -108,7 +113,7 @@ create table public.brand_kits (
   id             uuid primary key default gen_random_uuid(),
   brand_id       uuid not null references public.brands (id) on delete cascade,
   version        integer not null check (version > 0),
-  logo_asset_id  uuid references public.assets (id) on delete set null,
+  logo_asset_id  uuid references public.assets (id) on delete no action deferrable initially deferred,
   colors         jsonb not null default '[]',
   fonts          jsonb not null default '[]',
   voice          text,
@@ -147,7 +152,7 @@ create index chats_brand_recent_idx on public.chats (brand_id, updated_at desc);
 create table public.messages (
   chat_id     uuid not null references public.chats (id) on delete cascade,
   id          text not null,
-  seq         integer not null check (seq >= 0),
+  seq         bigint generated always as identity,
   role        text not null check (role in ('system', 'user', 'assistant')),
   parts       jsonb not null,
   metadata    jsonb,
@@ -166,7 +171,7 @@ create table public.campaigns (
   brief       text,
   angle       text,
   status      text not null default 'draft'
-              check (status in ('draft', 'generating', 'ready', 'archived')),
+              check (status in ('draft', 'planning', 'generating', 'review', 'ready', 'failed', 'archived')),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
@@ -176,7 +181,7 @@ create index campaigns_chat_idx on public.campaigns (chat_id) where chat_id is n
 
 create table public.campaign_products (
   campaign_id  uuid not null references public.campaigns (id) on delete cascade,
-  product_id   uuid not null references public.products (id) on delete cascade,
+  product_id   uuid not null references public.products (id) on delete no action deferrable initially deferred,
   position     integer not null default 0,
   created_at   timestamptz not null default now(),
   primary key (campaign_id, product_id)
@@ -191,10 +196,10 @@ create index campaign_products_product_idx on public.campaign_products (product_
 create table public.ads (
   id                   uuid primary key default gen_random_uuid(),
   campaign_id          uuid not null references public.campaigns (id) on delete cascade,
-  product_id           uuid references public.products (id) on delete set null,
+  product_id           uuid not null references public.products (id) on delete no action deferrable initially deferred,
   variant_external_id  text,
   position             integer not null default 0,
-  concept              text,
+  concept              jsonb check (jsonb_typeof(concept) = 'object'), -- {hook, scene, angle}
   status               text not null default 'draft'
                        check (status in ('draft', 'in_review', 'approved', 'rejected', 'archived')),
   approved_version_id  uuid, -- FK added after ad_versions exists
@@ -203,7 +208,7 @@ create table public.ads (
 );
 
 create index ads_campaign_position_idx on public.ads (campaign_id, position);
-create index ads_product_idx on public.ads (product_id) where product_id is not null;
+create index ads_product_idx on public.ads (product_id);
 
 create table public.ad_versions (
   id                   uuid primary key default gen_random_uuid(),
@@ -211,8 +216,9 @@ create table public.ad_versions (
   version              integer not null check (version > 0),
   parent_version_id    uuid,
   origin               text not null check (origin in ('generate', 'regenerate', 'edit', 'manual')),
-  kit_id               uuid references public.brand_kits (id) on delete set null,
-  variant              text,
+  kit_id               uuid not null references public.brand_kits (id) on delete no action deferrable initially deferred,
+  -- {id, title, price_cents, compare_at_cents, image_url} as rendered
+  variant              jsonb check (jsonb_typeof(variant) = 'object'),
   format               text not null default '9:16',
   width                integer not null default 1080 check (width > 0),
   height               integer not null default 1920 check (height > 0),
@@ -220,8 +226,8 @@ create table public.ad_versions (
   template_version     integer,
   copy                 jsonb not null default '{}',
   layout               jsonb not null default '{}',
-  background_asset_id  uuid references public.assets (id) on delete set null,
-  final_asset_id       uuid references public.assets (id) on delete set null,
+  background_asset_id  uuid references public.assets (id) on delete no action deferrable initially deferred,
+  final_asset_id       uuid references public.assets (id) on delete no action deferrable initially deferred,
   model                text,
   prompt               text,
   -- Provenance snapshots of what this version was generated from.
@@ -244,7 +250,45 @@ alter table public.ads
   deferrable initially deferred;
 
 create index ads_approved_version_idx on public.ads (approved_version_id) where approved_version_id is not null;
-create index ad_versions_kit_idx on public.ad_versions (kit_id) where kit_id is not null;
+create index ad_versions_kit_idx on public.ad_versions (kit_id);
+
+-- Everything that describes what produced a version is fixed at insert. Only the
+-- generation outputs (status, error, background/final asset) may change, and
+-- only until the version is ready; a ready version is frozen.
+create function public.ad_versions_guard_update() returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (new.id, new.ad_id, new.version, new.parent_version_id, new.origin, new.kit_id,
+      new.variant, new.format, new.width, new.height, new.template_id,
+      new.template_version, new.copy, new.layout, new.model, new.prompt,
+      new.input_asset_ids, new.feedback_ids, new.memory_ids, new.created_at)
+     is distinct from
+     (old.id, old.ad_id, old.version, old.parent_version_id, old.origin, old.kit_id,
+      old.variant, old.format, old.width, old.height, old.template_id,
+      old.template_version, old.copy, old.layout, old.model, old.prompt,
+      old.input_asset_ids, old.feedback_ids, old.memory_ids, old.created_at)
+  then
+    raise exception 'ad_versions % : snapshot columns are immutable; insert a new version instead', old.id
+      using errcode = 'restrict_violation';
+  end if;
+
+  if old.status = 'ready'
+     and (new.status, new.error, new.background_asset_id, new.final_asset_id)
+         is distinct from
+         (old.status, old.error, old.background_asset_id, old.final_asset_id)
+  then
+    raise exception 'ad_versions % is ready and can no longer change', old.id
+      using errcode = 'restrict_violation';
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger ad_versions_guard_update before update on public.ad_versions
+  for each row execute function public.ad_versions_guard_update();
 create index ad_versions_background_asset_idx on public.ad_versions (background_asset_id) where background_asset_id is not null;
 create index ad_versions_final_asset_idx on public.ad_versions (final_asset_id) where final_asset_id is not null;
 
@@ -256,7 +300,7 @@ create table public.feedback (
   campaign_id    uuid references public.campaigns (id) on delete cascade,
   ad_id          uuid references public.ads (id) on delete cascade,
   ad_version_id  uuid references public.ad_versions (id) on delete cascade,
-  source         text not null check (source in ('user', 'chat', 'agent')),
+  source         text not null check (source in ('user', 'chat', 'agent', 'performance')),
   kind           text not null check (kind in ('approve', 'reject', 'comment', 'edit_request')),
   body           text,
   created_at     timestamptz not null default now()
@@ -336,3 +380,10 @@ alter table public.ad_versions       enable row level security;
 alter table public.feedback          enable row level security;
 alter table public.brand_memory      enable row level security;
 alter table public.jobs              enable row level security;
+
+-- storage ------------------------------------------------------------------
+-- Public bucket: ad renders and product images are served by plain URL.
+-- Writes still go through the server secret key (no storage.objects policies).
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('assets', 'assets', true, 52428800, array['image/*']);
