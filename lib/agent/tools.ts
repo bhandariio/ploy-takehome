@@ -1,4 +1,5 @@
 import "server-only";
+import { errorMessage } from "@/lib/errors";
 import { type InferUITools, type ToolSet, type UIMessage, tool } from "ai";
 import { z } from "zod";
 import {
@@ -14,6 +15,7 @@ import {
 import { createCampaign } from "@/lib/campaigns/create";
 import { searchProducts } from "@/lib/campaigns/products";
 import { startRendersAfterResponse } from "@/lib/campaigns/render";
+import { reviseAd } from "@/lib/campaigns/revise";
 import { type ResearchProgress, runResearch } from "@/lib/research";
 import { getBrand } from "@/lib/research/brand";
 import type { CatalogSummary } from "@/lib/research/kit-draft";
@@ -114,7 +116,7 @@ export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolConte
         const result = run.outcome as NonNullable<typeof run.outcome>; // the loop only exits once it is set
         if (!result.ok) {
           const error = result.error;
-          yield { status: "failed", steps, error: error instanceof Error ? error.message : String(error) };
+          yield { status: "failed", steps, error: errorMessage(error) };
           return;
         }
         const fresh = await getBrand(brandId, { db });
@@ -157,6 +159,22 @@ export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolConte
       inputSchema: pickAngleInputSchema,
       outputSchema: pickAngleOutputSchema,
       // No execute: the agent stops here until the user picks.
+    }),
+
+    reviseAd: tool({
+      description:
+        "Make a new version of one ad from the user's feedback. mode 'regenerate' renders a new picture (background, " +
+        "scene, lighting, props, framing); mode 'edit_copy' keeps the picture and redraws the text with a new headline " +
+        "and/or cta. Pass the user's own words as feedback: lasting preferences in it are saved to brand memory " +
+        "automatically and applied to future ads. Renders in the background (about 20 seconds).",
+      inputSchema: z.object({
+        adId: z.string().describe("The ad's id from the recent ads list."),
+        mode: z.enum(["regenerate", "edit_copy"]),
+        feedback: z.string().max(1000).describe("The user's feedback, in their own words."),
+        headline: z.string().max(70).optional().describe("edit_copy only: the new headline (aim for 20 to 36 characters)."),
+        cta: z.string().max(30).optional().describe("edit_copy only: the new button text (2 or 3 words)."),
+      }),
+      execute: (input) => reviseAd({ ...input, brandId, source: "chat" }, { db, startRenders: startRendersAfterResponse }),
     }),
 
     createCampaign: tool({

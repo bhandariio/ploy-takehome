@@ -94,5 +94,29 @@ describe("confirmKit", () => {
     await expect(
       confirmKit({ brandId, baseKitId: base, values: { ...researched, logo_asset_id: foreign.id } }, { db }),
     ).rejects.toThrow("does not belong");
+    // Nothing half-written: no new version, no feedback.
+    const { count } = await db.from("brand_kits").select("*", { count: "exact", head: true }).eq("brand_id", brandId);
+    expect(count).toBe(2);
+    expect(await feedbackRows()).toHaveLength(2);
+  });
+
+  it("lets only one of two simultaneous edits of the same version win", async () => {
+    const base = (await brandRow()).current_kit_id!;
+    const results = await Promise.allSettled([
+      confirmKit({ brandId, baseKitId: base, values: { ...researched, voice: "Tab A voice." } }, { db }),
+      confirmKit({ brandId, baseKitId: base, values: { ...researched, voice: "Tab B voice." } }, { db }),
+    ]);
+
+    const won = results.filter((r) => r.status === "fulfilled");
+    const lost = results.filter((r) => r.status === "rejected");
+    expect(won).toHaveLength(1);
+    expect(lost).toHaveLength(1);
+    expect((lost[0] as PromiseRejectedResult).reason).toBeInstanceOf(KitConflictError);
+
+    const winner = (won[0] as PromiseFulfilledResult<Awaited<ReturnType<typeof confirmKit>>>).value.kit;
+    expect(winner.version).toBe(3);
+    expect((await brandRow()).current_kit_id).toBe(winner.id);
+    const { count } = await db.from("brand_kits").select("*", { count: "exact", head: true }).eq("brand_id", brandId);
+    expect(count).toBe(3);
   });
 });

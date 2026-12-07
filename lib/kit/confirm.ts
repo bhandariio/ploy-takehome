@@ -31,9 +31,10 @@ export function kitValues(kit: BrandKit): KitValues {
 }
 
 /**
- * Confirms the brand kit the user reviewed. Unchanged: the current version is
- * confirmed as-is. Changed: a new version is saved with the edited fields
- * marked as the user's, and each change is recorded as feedback.
+ * Confirms the brand kit the user reviewed, atomically (confirm_brand_kit).
+ * Unchanged: the current version is confirmed as-is. Changed: a new version
+ * is saved with the edited fields marked as the user's, and each change is
+ * recorded as feedback. Either way the brand becomes ready.
  *
  * `baseKitId` is the version the user was editing; if the brand has moved on
  * since (another tab, a re-run of research), nothing is saved.
@@ -42,58 +43,34 @@ export async function confirmKit(
   input: { brandId: string; baseKitId: string; values: KitValues },
   { db = supabaseAdmin() }: { db?: Db } = {},
 ): Promise<ConfirmKitResult> {
-  const { data: brand, error: brandError } = await db
-    .from("brands")
-    .select("id, current_kit_id")
-    .eq("id", input.brandId)
-    .single();
-  if (brandError) throw brandError;
-  if (brand.current_kit_id !== input.baseKitId) throw new KitConflictError();
-
-  const { data: base, error: kitError } = await db.from("brand_kits").select("*").eq("id", input.baseKitId).single();
+  const { data: base, error: kitError } = await db
+    .from("brand_kits")
+    .select("*")
+    .eq("id", input.baseKitId)
+    .eq("brand_id", input.brandId)
+    .maybeSingle();
   if (kitError) throw kitError;
-
-  if (input.values.logo_asset_id && input.values.logo_asset_id !== base.logo_asset_id) {
-    const { data: logo, error } = await db
-      .from("assets")
-      .select("id")
-      .eq("id", input.values.logo_asset_id)
-      .eq("brand_id", input.brandId)
-      .maybeSingle();
-    if (error) throw error;
-    if (!logo) throw new Error("That logo does not belong to this brand.");
-  }
+  if (!base) throw new KitConflictError();
 
   const changes = diffKit(kitValues(base), input.values);
-  let kit = base;
-
-  if (changes.length > 0) {
-    const { data, error } = await db.rpc("create_brand_kit", {
-      p_brand_id: input.brandId,
-      p_kit: {
-        ...input.values,
-        field_meta: markUserFields(base.field_meta as KitFieldMeta, changes),
-        research_raw: base.research_raw,
-        created_by: "user",
-      } as Json,
-    });
-    if (error) throw error;
-    kit = data;
-
-    const { error: feedbackError } = await db.from("feedback").insert(
-      changes.map((c) => ({
-        brand_id: input.brandId,
-        source: "user",
-        kind: "comment",
-        body: `Brand kit v${kit.version}: ${c.summary}`,
-      })),
-    );
-    if (feedbackError) throw feedbackError;
+  const { data: kit, error } = await db.rpc("confirm_brand_kit", {
+    p_brand_id: input.brandId,
+    p_base_kit_id: input.baseKitId,
+    // null confirms the base version as-is.
+    p_kit: (changes.length > 0
+      ? {
+          ...input.values,
+          field_meta: markUserFields(base.field_meta as KitFieldMeta, changes),
+          research_raw: base.research_raw,
+          created_by: "user",
+        }
+      : null) as Json,
+    p_changes: changes.map((c) => c.summary),
+  });
+  if (error) {
+    if (error.code === "PT409") throw new KitConflictError();
+    throw error;
   }
-
-  const { error: statusError } = await db.from("brands").update({ status: "ready" }).eq("id", input.brandId);
-  if (statusError) throw statusError;
-
   return { kit, changes };
 }
 

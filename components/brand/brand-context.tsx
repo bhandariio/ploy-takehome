@@ -42,6 +42,8 @@ type BrandContextValue = {
   answerAngle: (toolCallId: string, output: PickAngleOutput) => void;
   /** Campaign shown in the Ads tab (?campaign=), defaulting to the newest. */
   campaignId: string | null;
+  /** Changes whenever a tool call settles; data views refetch on it. */
+  dataVersion: string;
   setCampaignId: (id: string) => void;
 };
 
@@ -65,12 +67,14 @@ function findPendingReview(messages: AgentUIMessage[]): PendingReview | null {
   return null;
 }
 
-/** Campaign ids created in this chat, oldest first. */
+/** Campaign ids created or revised in this chat, oldest first. */
 function createdCampaigns(messages: AgentUIMessage[]): string[] {
   const ids: string[] = [];
   for (const m of messages) {
     for (const p of m.parts) {
       if (p.type === "tool-createCampaign" && p.state === "output-available") ids.push(p.output.campaignId);
+      // A revised ad: show its campaign while the new version renders.
+      if (p.type === "tool-reviseAd" && p.state === "output-available") ids.push(p.output.campaignId);
     }
   }
   return ids;
@@ -216,13 +220,14 @@ export function BrandProvider({
   }, [settled, router]);
 
   // A campaign created in this session: show its ads as they render.
+  // Keyed by count as well as id: revising the same campaign again must still switch to it.
   const campaigns = createdCampaigns(messages);
-  const newestCreated = campaigns.at(-1) ?? null;
+  const newestCreated = campaigns.length ? `${campaigns.length}:${campaigns.at(-1)}` : null;
   const lastCreated = useRef(newestCreated);
   useEffect(() => {
     if (newestCreated && newestCreated !== lastCreated.current) {
       lastCreated.current = newestCreated;
-      writeUrl({ tab: "ads", campaign: newestCreated, focus: null });
+      writeUrl({ tab: "ads", campaign: newestCreated.slice(newestCreated.indexOf(":") + 1), focus: null });
     }
   }, [newestCreated, writeUrl]);
 
@@ -244,6 +249,7 @@ export function BrandProvider({
     answerAngle,
     campaignId,
     setCampaignId,
+    dataVersion: settled,
   };
 
   return <BrandContext value={value}>{children}</BrandContext>;

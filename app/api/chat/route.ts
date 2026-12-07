@@ -15,6 +15,7 @@ import { PAUSE_TOOLS } from "@/lib/agent/schemas";
 import { type AgentUIMessage, createTools } from "@/lib/agent/tools";
 import { models } from "@/lib/ai/models";
 import { getBrandView, toAgentState } from "@/lib/brands/view";
+import { listRecentAds } from "@/lib/campaigns/view";
 import { closeOpenPauses, mergeIncomingMessage } from "@/lib/chat/merge";
 import { getChat, loadMessages, saveMessages } from "@/lib/chat/store";
 
@@ -60,7 +61,11 @@ export async function POST(req: Request) {
   const chat = await getChat(chatId);
   if (!chat) return Response.json({ error: "Chat not found" }, { status: 404 });
 
-  const [view, history] = await Promise.all([getBrandView(chat.brand_id), loadMessages<AgentUIMessage>(chatId)]);
+  const [view, history, ads] = await Promise.all([
+    getBrandView(chat.brand_id),
+    loadMessages<AgentUIMessage>(chatId),
+    listRecentAds(chat.brand_id),
+  ]);
   if (!view) return Response.json({ error: "Brand not found" }, { status: 404 });
 
   const storedIndex = history.findIndex((m) => m.id === incoming.id);
@@ -95,7 +100,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: models.chat,
-    system: buildSystemPrompt(toAgentState(view)),
+    system: buildSystemPrompt(toAgentState(view, ads)),
     messages: await convertToModelMessages(validated),
     tools,
     stopWhen: isStepCount(8),

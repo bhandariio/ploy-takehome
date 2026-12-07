@@ -2,7 +2,8 @@ import "server-only";
 import { publicAssetUrl } from "@/lib/adapters/storage";
 import type { AgentState } from "@/lib/agent/prompt";
 import type { ProductImage, ProductVariant } from "@/lib/catalog";
-import { type CampaignSummary, listCampaigns } from "@/lib/campaigns/view";
+import { type AgentAd, type CampaignSummary, listCampaigns } from "@/lib/campaigns/view";
+import { listRules } from "@/lib/memory/rules";
 import { kitValues } from "@/lib/kit/confirm";
 import type { KitFieldMeta, KitValues } from "@/lib/kit/model";
 import type { CatalogSummary } from "@/lib/research/kit-draft";
@@ -43,6 +44,31 @@ export type ProductCard = {
   currency: string | null;
 };
 
+export type MemoryRuleView = {
+  id: string;
+  rule: string;
+  active: boolean;
+  /** The feedback the rule was learned from; null when the user added it directly. */
+  sourceFeedback: string | null;
+  createdAt: string;
+};
+
+async function memoryView(db: Db, brandId: string): Promise<MemoryRuleView[]> {
+  const rules = await listRules(brandId, { db });
+  const feedbackIds = rules.map((r) => r.sourceFeedbackId).filter((id): id is string => !!id);
+  const { data: feedback, error } = feedbackIds.length
+    ? await db.from("feedback").select("id, body").in("id", feedbackIds)
+    : { data: [], error: null };
+  if (error) throw error;
+  return rules.map((r) => ({
+    id: r.id,
+    rule: r.rule,
+    active: r.active,
+    sourceFeedback: feedback.find((f) => f.id === r.sourceFeedbackId)?.body ?? null,
+    createdAt: r.createdAt,
+  }));
+}
+
 export type BrandView = {
   brand: { id: string; name: string | null; domain: string; storeUrl: string; status: BrandStatus };
   kit: KitView | null;
@@ -50,6 +76,7 @@ export type BrandView = {
   currency: string | null;
   products: ProductCard[];
   campaigns: CampaignSummary[];
+  memory: MemoryRuleView[];
 };
 
 const PRODUCT_STRIP = 12;
@@ -120,7 +147,7 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
   if (error) throw error;
   if (!brand) return null;
 
-  const [kitRow, products, campaigns] = await Promise.all([
+  const [kitRow, products, campaigns, memory] = await Promise.all([
     brand.current_kit_id
       ? db
           .from("brand_kits")
@@ -134,6 +161,7 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
       : Promise.resolve(null),
     newestProducts(db, brandId, PRODUCT_STRIP),
     listCampaigns(brandId, { db }),
+    memoryView(db, brandId),
   ]);
 
   let kit: KitView | null = null;
@@ -167,10 +195,11 @@ export async function getBrandView(brandId: string, { db = supabaseAdmin() }: { 
     currency,
     products: products.map(toProductCard),
     campaigns,
+    memory,
   };
 }
 
-export function toAgentState(view: BrandView): AgentState {
+export function toAgentState(view: BrandView, ads: AgentAd[] = []): AgentState {
   return {
     brand: {
       name: view.brand.name,
@@ -188,6 +217,8 @@ export function toAgentState(view: BrandView): AgentState {
     catalog: view.catalog,
     campaigns: view.campaigns.map((c) => ({ name: c.name, angle: c.angle, status: c.status })),
     today: new Date().toISOString().slice(0, 10),
+    ads,
+    memory: view.memory.filter((m) => m.active).map((m) => m.rule),
   };
 }
 

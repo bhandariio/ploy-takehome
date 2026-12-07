@@ -1,4 +1,5 @@
 import "server-only";
+import { errorMessage } from "@/lib/errors";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 
@@ -9,7 +10,14 @@ import type { Json } from "@/lib/supabase/database.types";
  * unrecorded.
  */
 
-export type JobKind = "crawl" | "product_sync" | "brand_research" | "ad_copy" | "ad_image" | "ad_render";
+export type JobKind =
+  | "crawl"
+  | "product_sync"
+  | "brand_research"
+  | "ad_copy"
+  | "ad_image"
+  | "ad_render"
+  | "feedback_classify";
 
 export type JobSpec = {
   brandId: string;
@@ -30,12 +38,6 @@ export type JobOutcome<T> = {
   /** The model that actually served the call, if it differs from spec.model. */
   model?: string | null;
 };
-
-function errorMessage(e: unknown): string {
-  if (e instanceof Error) return e.message;
-  if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
-  return String(e);
-}
 
 export async function runJob<T>(
   spec: JobSpec,

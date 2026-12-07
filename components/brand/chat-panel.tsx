@@ -1,7 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { ArrowRightIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
+import { ArrowRightIcon, BrainIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
@@ -69,10 +69,58 @@ function AssistantParts({ message, domain, isLatest }: { message: AgentUIMessage
         return null;
       case "tool-createCampaign":
         return <CampaignCard key={key} part={part} />;
+      case "tool-reviseAd":
+        return <RevisionCard key={key} part={part} />;
       default:
         return null;
     }
   });
+}
+
+/** A reviseAd call: which ad is changing, and any rule saved to brand memory. */
+function RevisionCard({ part }: { part: Extract<AgentUIMessage["parts"][number], { type: "tool-reviseAd" }> }) {
+  const { setTab, setCampaignId } = useBrand();
+  if (part.state === "output-error") {
+    return (
+      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+        Couldn&apos;t change the ad: {part.errorText}
+      </p>
+    );
+  }
+  if (part.state !== "output-available") {
+    return (
+      <Shimmer as="p" className="text-[13px]" duration={1.6}>
+        {part.input?.mode === "edit_copy" ? "Rewriting the ad" : "Starting a new picture"}
+      </Shimmer>
+    );
+  }
+  const { output } = part;
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+      <button
+        type="button"
+        onClick={() => {
+          setCampaignId(output.campaignId);
+          setTab("ads");
+        }}
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[13px] transition-colors hover:bg-muted/50"
+      >
+        <span>
+          <span className="font-medium">Making v{output.version}</span>
+          <span className="text-muted-foreground">{output.mode === "edit_copy" ? " · new text, same picture" : " · new picture"}</span>
+        </span>
+        <ArrowRightIcon className="size-3.5 text-muted-foreground" />
+      </button>
+      {output.savedRule && (
+        <p className="flex items-start gap-2 border-t border-border bg-muted/40 px-4 py-2.5 text-[12px] leading-relaxed">
+          <BrainIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <span>
+            Saved to brand memory: <span className="font-medium">{output.savedRule}</span>
+          </span>
+        </p>
+      )}
+    </div>
+  );
 }
 
 function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number], { type: "tool-createCampaign" }> }) {

@@ -29,6 +29,8 @@ const researched: AgentState = {
   },
   campaigns: [],
   today: "2026-12-07",
+  ads: [],
+  memory: [],
 };
 
 describe("buildSystemPrompt", () => {

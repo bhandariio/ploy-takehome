@@ -1,4 +1,5 @@
 import "server-only";
+import { errorMessage } from "@/lib/errors";
 import { Output, generateText } from "ai";
 import { type SiteBrand, scrapeSiteBrand } from "@/lib/adapters/firecrawl";
 import { type ShopifyStore, detectShopifyStore } from "@/lib/adapters/shopify";
@@ -43,13 +44,6 @@ export async function scrapeBrandSite(brand: Pick<Brand, "id" | "store_url">, de
     },
     { db: deps.db },
   );
-}
-
-/** Error text for warnings: Supabase errors are plain objects, not Error instances. */
-function describeError(e: unknown): string {
-  if (e instanceof Error) return e.message;
-  if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
-  return String(e);
 }
 
 async function storeLogo(brandId: string, logoUrl: string, deps: ResearchDeps): Promise<Asset> {
@@ -127,7 +121,7 @@ export async function extractBrandKit(
     ),
     siteBrand.logo_url
       ? storeLogo(brandId, siteBrand.logo_url, { ...deps, db }).catch((e: unknown) => {
-          warnings.push(`logo not stored: ${describeError(e)}`);
+          warnings.push(`logo not stored: ${errorMessage(e)}`);
           return null;
         })
       : (warnings.push("no logo found on the site"), Promise.resolve(null)),

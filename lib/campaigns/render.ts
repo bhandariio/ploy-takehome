@@ -1,4 +1,5 @@
 import "server-only";
+import { errorMessage } from "@/lib/errors";
 import type { ImageModel, LanguageModel } from "ai";
 import { after } from "next/server";
 import { extendPhoto, generateAdImage } from "@/lib/adapters/image";
@@ -22,12 +23,6 @@ type VersionCopy = {
   currency: string | null;
 };
 type VersionLayout = { approach: "scene" | "photo"; buttonColor: string; fontFamily: string | null };
-
-function message(e: unknown): string {
-  if (e instanceof Error) return e.message;
-  if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
-  return String(e);
-}
 
 async function logoForAd(db: Db, kitId: string) {
   const { data: kit, error } = await db.from("brand_kits").select("logo_asset_id").eq("id", kitId).single();
@@ -67,7 +62,13 @@ async function settleCampaign(db: Db, campaignId: string) {
 /**
  * Renders one ad version: generate the image from its saved prompt and
  * references, fit it to 9:16, draw the copy, store both files, mark it ready.
- * Safe to call twice: only a queued or failed version is claimed.
+ * A version created with a background already set (a copy edit) skips image
+ * generation and only redraws the text.
+ *
+ * Safe to call twice: only a queued or failed version is claimed. The claim
+ * is identified by the updated_at it set; if the version was touched since
+ * (timed out by sweepStale, then claimed again by a retry), this render no
+ * longer owns it and its result is discarded instead of overwriting.
  */
 export async function runRender(versionId: string, { db = supabaseAdmin(), imageModel, extendModel }: RenderDeps = {}) {
   const { data: claimed, error: claimError } = await db
@@ -101,7 +102,12 @@ export async function runRender(versionId: string, { db = supabaseAdmin(), image
       version.input_asset_ids.map((id) => readAsset(refs.find((r) => r.id === id)!.storage_path, { db })),
     );
 
-    const background = await runJob(
+    const reused = version.background_asset_id
+      ? await db.from("assets").select("id, storage_path").eq("id", version.background_asset_id).single()
+      : null;
+    if (reused?.error) throw reused.error;
+
+    const background = reused?.data ?? await runJob(
       { brandId, campaignId: campaign.id, adVersionId: version.id, kind: "ad_image", model: version.model },
       async () => {
         const generated =
@@ -140,14 +146,24 @@ export async function runRender(versionId: string, { db = supabaseAdmin(), image
       { db },
     );
 
-    const { error: doneError } = await db
+    const { data: done, error: doneError } = await db
       .from("ad_versions")
       .update({ background_asset_id: background.id, final_asset_id: final.id, status: "ready" })
-      .eq("id", version.id);
+      .eq("id", version.id)
+      .eq("status", "generating")
+      .eq("updated_at", version.updated_at)
+      .select("id");
     if (doneError) throw doneError;
+    if (done.length === 0) console.warn(`[render] version ${version.id} was reclaimed while rendering; result discarded`);
   } catch (e) {
     console.error(`[render] version ${version.id} failed:`, e);
-    await db.from("ad_versions").update({ status: "failed", error: message(e).slice(0, 500) }).eq("id", version.id);
+    const { error: failError } = await db
+      .from("ad_versions")
+      .update({ status: "failed", error: errorMessage(e).slice(0, 500) })
+      .eq("id", version.id)
+      .eq("status", "generating")
+      .eq("updated_at", version.updated_at);
+    if (failError) console.error(`[render] could not mark ${version.id} failed:`, failError);
   } finally {
     await settleCampaign(db, campaign.id).catch((e: unknown) => console.error("[render] settle failed:", e));
   }

@@ -6,6 +6,9 @@ import { publicAssetUrl } from "@/lib/adapters/storage";
 import { detectShopifyStore, storeOrigin } from "@/lib/adapters/shopify";
 import { type ProductCardView, productCards } from "@/lib/campaigns/products";
 import { startRendersAfterResponse } from "@/lib/campaigns/render";
+import { AdReviewError, type ReviseResult, approveAdVersion, reviseAd } from "@/lib/campaigns/revise";
+import { errorMessage } from "@/lib/errors";
+import { addRule, deleteRule, updateRule } from "@/lib/memory/rules";
 import { getOrCreateBrandChat } from "@/lib/chat/store";
 import { HttpError } from "@/lib/http";
 import { KitConflictError, confirmKit, uploadLogo } from "@/lib/kit/confirm";
@@ -89,5 +92,69 @@ export async function uploadBrandLogo(formData: FormData): Promise<UploadLogoRes
     console.error("[uploadBrandLogo]", error);
     const message = error instanceof Error ? error.message : "";
     return { ok: false, error: /5 MB|PNG|supported image/.test(message) ? message : "Couldn't upload that image." };
+  }
+}
+
+export type ReviseAdResponse = { ok: true; result: ReviseResult } | { ok: false; error: string };
+
+const reviseSchema = z.object({
+  adId: z.uuid(),
+  mode: z.enum(["regenerate", "edit_copy"]),
+  feedback: z.string().max(1000).optional(),
+  headline: z.string().max(70).optional(),
+  cta: z.string().max(30).optional(),
+});
+
+/** Ads tab: a new version from feedback (regenerate) or new text (edit_copy). */
+export async function reviseAdAction(input: unknown): Promise<ReviseAdResponse> {
+  const parsed = reviseSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Some fields are invalid." };
+  try {
+    const result = await reviseAd({ ...parsed.data, source: "user" }, { startRenders: startRendersAfterResponse });
+    return { ok: true, result };
+  } catch (error) {
+    if (error instanceof AdReviewError || error instanceof z.ZodError) {
+      return { ok: false, error: error instanceof z.ZodError ? (error.issues[0]?.message ?? "Invalid text.") : error.message };
+    }
+    console.error("[reviseAdAction]", error);
+    return { ok: false, error: "Couldn't start the new version. Try again." };
+  }
+}
+
+export async function approveAdAction(versionId: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!z.uuid().safeParse(versionId).success) return { ok: false, error: "Invalid ad." };
+  try {
+    await approveAdVersion(versionId);
+    return { ok: true };
+  } catch (error) {
+    if (error instanceof AdReviewError) return { ok: false, error: error.message };
+    console.error("[approveAdAction]", error);
+    return { ok: false, error: "Couldn't approve the ad. Try again." };
+  }
+}
+
+export type MemoryActionResponse = { ok: true } | { ok: false; error: string };
+
+const memorySchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("add"), brandId: z.uuid(), rule: z.string() }),
+  z.object({ action: z.literal("update"), brandId: z.uuid(), ruleId: z.uuid(), rule: z.string().optional(), active: z.boolean().optional() }),
+  z.object({ action: z.literal("delete"), brandId: z.uuid(), ruleId: z.uuid() }),
+]);
+
+/** Memory tab: add, edit, switch on/off and delete brand rules. */
+export async function memoryAction(input: unknown): Promise<MemoryActionResponse> {
+  const parsed = memorySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Invalid request." };
+  const m = parsed.data;
+  try {
+    if (m.action === "add") await addRule(m.brandId, m.rule);
+    else if (m.action === "update") await updateRule(m.brandId, m.ruleId, { rule: m.rule, active: m.active });
+    else await deleteRule(m.brandId, m.ruleId);
+    return { ok: true };
+  } catch (error) {
+    const message = errorMessage(error);
+    if (/empty|200 characters|not found/.test(message)) return { ok: false, error: message };
+    console.error("[memoryAction]", error);
+    return { ok: false, error: "Couldn't save that. Try again." };
   }
 }

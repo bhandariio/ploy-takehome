@@ -8,6 +8,7 @@ import { type Tab, useBrand } from "@/components/brand/brand-context";
 import { AdsPanel } from "@/components/brand/ads-panel";
 import { ChatPanel } from "@/components/brand/chat-panel";
 import { KitEditor } from "@/components/brand/kit-editor";
+import { MemoryPanel } from "@/components/brand/memory-panel";
 import { StatusPill } from "@/components/brand/status-pill";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -105,20 +106,6 @@ function WorkspaceTabs() {
   );
 }
 
-function EmptyTab({ icon: Icon, title, body }: { icon: typeof PaletteIcon; title: string; body: string }) {
-  return (
-    <div className="flex h-full items-center justify-center px-8">
-      <div className="max-w-sm space-y-3 text-center">
-        <span className="mx-auto flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground">
-          <Icon className="size-4.5" />
-        </span>
-        <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
-        <p className="text-[13px] leading-relaxed text-muted-foreground">{body}</p>
-      </div>
-    </div>
-  );
-}
-
 function Workspace() {
   const { tab } = useBrand();
   return (
@@ -128,13 +115,7 @@ function Workspace() {
       <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]">
         {tab === "kit" && <KitEditor />}
         {tab === "ads" && <AdsPanel />}
-        {tab === "memory" && (
-          <EmptyTab
-            icon={BrainIcon}
-            title="Nothing learned yet"
-            body="When you give feedback on ads, Ploy keeps the lasting preferences here and uses them in every new generation."
-          />
-        )}
+        {tab === "memory" && <MemoryPanel />}
       </div>
     </div>
   );

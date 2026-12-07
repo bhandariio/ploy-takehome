@@ -1,4 +1,5 @@
 import "server-only";
+import { errorMessage } from "@/lib/errors";
 import type { ShopifyStore } from "@/lib/adapters/shopify";
 import { createBrand, setBrandStatus } from "@/lib/research/brand";
 import { type IngestSummary, ingestStore } from "@/lib/research/ingest";
@@ -25,10 +26,6 @@ export type RunResearchOptions = ResearchDeps & {
   store?: ShopifyStore;
   onProgress?: (event: ResearchProgress) => void;
 };
-
-function message(e: unknown): string {
-  return e instanceof Error ? e.message : String(e);
-}
 
 /**
  * Researches an existing brand: catalog sync and homepage scrape in parallel,
@@ -58,7 +55,7 @@ export async function runResearch(
           return summary;
         },
         (e: unknown) => {
-          progress({ step: "catalog", status: "failed", detail: message(e) });
+          progress({ step: "catalog", status: "failed", detail: errorMessage(e) });
           throw e;
         },
       ),
@@ -68,7 +65,7 @@ export async function runResearch(
           return result;
         },
         (e: unknown) => {
-          progress({ step: "site", status: "failed", detail: message(e) });
+          progress({ step: "site", status: "failed", detail: errorMessage(e) });
           throw e;
         },
       ),
@@ -79,7 +76,7 @@ export async function runResearch(
     await setBrandStatus(brand.id, "researching", deps);
     progress({ step: "kit", status: "running" });
     const { kit, warnings } = await extractBrandKit(brand.id, { ...deps, site: site.value, store }).catch((e: unknown) => {
-      progress({ step: "kit", status: "failed", detail: message(e) });
+      progress({ step: "kit", status: "failed", detail: errorMessage(e) });
       throw e;
     });
     progress({ step: "kit", status: "done", detail: `v${kit.version}` });

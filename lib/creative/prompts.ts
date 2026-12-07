@@ -19,6 +19,8 @@ export type ScenePromptInput = {
   /** Lasting preferences from the user's feedback, applied to every image. */
   rules: string[];
   hasLifestyleReference: boolean;
+  /** For a regenerated version: what to change from the previous image (from the user's feedback). */
+  revision?: string | null;
 };
 
 export function scenePrompt(p: ScenePromptInput): string {
@@ -29,6 +31,7 @@ export function scenePrompt(p: ScenePromptInput): string {
     `Create a photorealistic vertical social media ad photo for ${p.brandName}.`,
     `Image 1 is the exact product: ${product}.${p.hasLifestyleReference ? " Image 2 shows how customers use it." : ""}`,
     `Scene: ${p.scene}`,
+    ...(p.revision ? [`Change from the previous version: ${p.revision}`] : []),
     "Reproduce the product EXACTLY as in image 1: same print, colors, pattern scale, materials, shape and every attached detail. Do not redesign, simplify or recolor it.",
     // Sized and placed so the code-drawn headline (top) and button (bottom) never cover it.
     "The product is sharp and in focus, at a natural arm's length so it occupies roughly the middle third of the frame height, centered slightly below the middle of the frame. The photo fills the entire frame edge to edge: no borders, bands, frames, split panels or letterboxing. Natural soft out-of-focus scene above and below the product.",
@@ -38,12 +41,25 @@ export function scenePrompt(p: ScenePromptInput): string {
   ].join("\n");
 }
 
-export function extendPrompt(rules: string[]): string {
+export function extendPrompt(rules: string[], revision?: string | null): string {
   return [
     "Extend this photo to a vertical 9:16 frame by adding more of the same scene above and below.",
     "Keep every part of the original photo exactly unchanged: people, hands, the product, lighting and colors.",
     "The added areas are calm, natural continuations of the background.",
+    ...(revision ? [`For the added areas: ${revision}`] : []),
     ...(rules.length ? [`The brand asked for: ${rules.join("; ")}.`] : []),
     NO_TEXT,
   ].join("\n");
+}
+
+export type AdImagePromptInput = ScenePromptInput & { approach: "scene" | "photo" };
+
+/** The prompt an ad version is rendered from, for either approach. */
+export function adImagePrompt(p: AdImagePromptInput): string {
+  return p.approach === "scene" ? scenePrompt(p) : extendPrompt(p.rules, p.revision);
+}
+
+/** Short style cues from the brand kit for image prompts: tone tags, then audience. */
+export function brandCues(kit: { tone_tags: string[]; audience: string | null }): string {
+  return [kit.tone_tags.slice(0, 4).join(", "), kit.audience].filter(Boolean).join("; for ");
 }

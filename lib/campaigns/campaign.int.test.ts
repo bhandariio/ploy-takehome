@@ -1,130 +1,34 @@
-import { readFileSync } from "node:fs";
-import { MockImageModelV4, MockLanguageModelV4 } from "ai/test";
+import { MockImageModelV4 } from "ai/test";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { normalizeShopifyProduct } from "@/lib/adapters/shopify";
 import { createCampaign } from "@/lib/campaigns/create";
 import { runRender, sweepStale } from "@/lib/campaigns/render";
 import { getCampaignView } from "@/lib/campaigns/view";
-import type { Json } from "@/lib/supabase/database.types";
+import {
+  copyModel,
+  extendModel,
+  imageModel,
+  realFetch,
+  seedKitAndProduct,
+  storePhotos,
+  stubGoogleFonts,
+} from "@/test/campaign-fixtures";
 import { createTestBrand, localDb } from "@/test/db";
-import { fakeFetch } from "@/test/fake-fetch";
-import { LOOPY_ORIGIN, loopyProductImage, loopyProductsPage } from "@/test/fixtures/loopy";
 
 const db = localDb();
 let brandId: string;
 let cleanup: () => Promise<void>;
 let productId: string;
 
-// Fonts come from Google at render time; tests serve a local TTF instead.
-const ttf = readFileSync(new URL("../../node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf", import.meta.url));
-const realFetch = globalThis.fetch;
-beforeAll(() => {
-  vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = String(input);
-    if (url.startsWith("https://fonts.googleapis.com/")) {
-      return new Response("src: url(https://fonts.gstatic.com/test.ttf) format('truetype');", { headers: { "content-type": "text/css" } });
-    }
-    if (url === "https://fonts.gstatic.com/test.ttf") return new Response(ttf);
-    return realFetch(input, init);
-  });
-});
-
 beforeAll(async () => {
+  stubGoogleFonts();
   ({ brand: { id: brandId }, cleanup } = await createTestBrand(db));
-  const { error: kitError } = await db.rpc("create_brand_kit", {
-    p_brand_id: brandId,
-    p_kit: {
-      colors: [{ role: "primary", hex: "#8FE8B3" }],
-      fonts: [{ family: "Exo2", role: "heading" }],
-      voice: "Chatty and upbeat.",
-      value_prop: "A grip case that stops drops.",
-      audience: "Women 22 to 40.",
-      tone_tags: ["playful"],
-      created_by: "research",
-    } as Json,
-  });
-  if (kitError) throw kitError;
-
-  const raw = loopyProductsPage().products.find((p) => p.handle === "lace-floral")!;
-  const lace = normalizeShopifyProduct(raw, { origin: LOOPY_ORIGIN, currency: "USD" });
-  const { data, error } = await db
-    .from("products")
-    .insert({
-      ...lace,
-      brand_id: brandId,
-      images: lace.images as unknown as NonNullable<Json>,
-      variants: lace.variants as unknown as NonNullable<Json>,
-      raw: null,
-      synced_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single();
-  if (error) throw error;
-  productId = data.id;
+  productId = await seedKitAndProduct(db, brandId);
 });
 afterAll(async () => {
   vi.unstubAllGlobals();
   await cleanup();
 });
-
-const storePhotos = () => fakeFetch(() => new Response(loopyProductImage(), { headers: { "content-type": "image/jpeg" } }));
-
-const concept = (n: number) => ({
-  hook: `Hook ${n}`,
-  headline: `Headline ${n}`,
-  cta: "Shop now",
-  scene: `Scene ${n}`,
-  variantId: null,
-});
-
-const copyModel = () =>
-  new MockLanguageModelV4({
-    modelId: "anthropic/claude-opus-5.5",
-    doGenerate: async () => ({
-      content: [{ type: "text", text: JSON.stringify({ ads: [concept(1), concept(2), concept(3)] }) }],
-      finishReason: { unified: "stop", raw: "end_turn" },
-      usage: {
-        inputTokens: { total: 2000, noCache: 2000, cacheRead: 0, cacheWrite: 0 },
-        outputTokens: { total: 400, text: 400, reasoning: 0 },
-      },
-      providerMetadata: { gateway: { cost: "0.05" } },
-      warnings: [],
-    }),
-  });
-
-const pngOf = async (width: number, height: number) =>
-  new Uint8Array(await sharp({ create: { width, height, channels: 3, background: "#8899aa" } }).png().toBuffer());
-
-const imageModel = async () => {
-  const png = await pngOf(1024, 1536);
-  return new MockImageModelV4({
-    modelId: "openai/gpt-image-2",
-    doGenerate: async () => ({
-      images: [png],
-      warnings: [],
-      response: { timestamp: new Date(), modelId: "openai/gpt-image-2", headers: {} },
-      providerMetadata: { gateway: { marketCost: "0.024" } } as never,
-    }),
-  });
-};
-
-const extendModel = async () => {
-  const png = Buffer.from(await pngOf(768, 1376)).toString("base64");
-  return new MockLanguageModelV4({
-    modelId: "google/gemini-3-pro-image",
-    doGenerate: async () => ({
-      content: [{ type: "file", mediaType: "image/png", data: { type: "data", data: png } }],
-      finishReason: { unified: "stop", raw: "STOP" },
-      usage: {
-        inputTokens: { total: 500, noCache: 500, cacheRead: 0, cacheWrite: 0 },
-        outputTokens: { total: 1300, text: 0, reasoning: 0 },
-      },
-      providerMetadata: { gateway: { cost: "0.14" } },
-      warnings: [],
-    }),
-  });
-};
 
 describe("campaign generation", () => {
   let campaignId: string;

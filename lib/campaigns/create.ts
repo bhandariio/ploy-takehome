@@ -16,10 +16,11 @@ import type { ProductImage, ProductVariant } from "@/lib/catalog";
 import { pickButtonColor, pickHeadlineFont } from "@/lib/creative/brand-style";
 import { TEMPLATE_ID, TEMPLATE_VERSION } from "@/lib/creative/compose";
 import { AD_HEIGHT, AD_WIDTH } from "@/lib/creative/frame";
-import { extendPrompt, scenePrompt } from "@/lib/creative/prompts";
+import { adImagePrompt, brandCues } from "@/lib/creative/prompts";
 import { pickVariant, realPhoto, sceneReferences } from "@/lib/creative/references";
 import type { FetchLike } from "@/lib/http";
 import { runJob } from "@/lib/jobs";
+import { activeRules } from "@/lib/memory/rules";
 import type { KitColor, KitFont } from "@/lib/kit/model";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -53,12 +54,6 @@ type Deps = {
   /** Starts the renders once the campaign is saved; the chat tool schedules them with after(). */
   startRenders: (versionIds: string[]) => void;
 };
-
-async function activeRules(db: Db, brandId: string) {
-  const { data, error } = await db.from("brand_memory").select("id, rule").eq("brand_id", brandId).eq("active", true);
-  if (error) throw error;
-  return data;
-}
 
 /**
  * Creates a campaign and its 3 ads: plans concepts and copy (copy model),
@@ -121,7 +116,7 @@ export async function createCampaign(input: CreateCampaignInput, { db = supabase
       .insert(products.map((p, position) => ({ campaign_id: campaign.id, product_id: p.id, position })));
     if (linkError) throw linkError;
 
-    const rules = await activeRules(db, input.brandId);
+    const rules = await activeRules(input.brandId, { db });
     const slots = planSlots(products);
     const copyModel = model ?? models.copy;
     const brandName = brand.name ?? brand.domain;
@@ -167,7 +162,7 @@ export async function createCampaign(input: CreateCampaignInput, { db = supabase
     const colors = kit.colors as KitColor[];
     const fonts = kit.fonts as KitFont[];
     const layout = { buttonColor: pickButtonColor(colors), fontFamily: pickHeadlineFont(fonts) };
-    const brandCues = [kit.tone_tags.slice(0, 4).join(", "), kit.audience].filter(Boolean).join("; for ");
+    const cues = brandCues(kit);
 
     const ads: CreatedAd[] = [];
     for (const [position, slot] of slots.entries()) {
@@ -182,19 +177,17 @@ export async function createCampaign(input: CreateCampaignInput, { db = supabase
         ),
       );
 
-      const prompt =
-        slot.approach === "scene"
-          ? scenePrompt({
-              brandName,
-              productTitle: product.title,
-              variantTitle: variant?.title ?? null,
-              productType: product.productType,
-              scene: concept.scene,
-              brandCues,
-              rules: rules.map((r) => r.rule),
-              hasLifestyleReference: refAssets.length > 1,
-            })
-          : extendPrompt(rules.map((r) => r.rule));
+      const prompt = adImagePrompt({
+        approach: slot.approach,
+        brandName,
+        productTitle: product.title,
+        variantTitle: variant?.title ?? null,
+        productType: product.productType,
+        scene: concept.scene,
+        brandCues: cues,
+        rules: rules.map((r) => r.rule),
+        hasLifestyleReference: refAssets.length > 1,
+      });
 
       const { data: ad, error: adError } = await db
         .from("ads")

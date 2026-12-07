@@ -860,9 +860,60 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_ad_version: {
+        Args: { p_version_id: string }
+        Returns: {
+          approved_version_id: string | null
+          campaign_id: string
+          concept: Json | null
+          created_at: string
+          id: string
+          position: number
+          product_id: string
+          status: string
+          updated_at: string
+          variant_external_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "ads"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       assert_known_keys: {
         Args: { allowed: string[]; payload: Json }
         Returns: undefined
+      }
+      confirm_brand_kit: {
+        Args: {
+          p_base_kit_id: string
+          p_brand_id: string
+          p_changes: string[]
+          p_kit: Json
+        }
+        Returns: {
+          audience: string | null
+          brand_id: string
+          colors: NonNullable<Json>
+          created_at: string
+          created_by: string
+          field_meta: NonNullable<Json>
+          fonts: NonNullable<Json>
+          id: string
+          logo_asset_id: string | null
+          research_raw: Json | null
+          tone_tags: string[]
+          value_prop: string | null
+          version: number
+          voice: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "brand_kits"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       create_ad_version: {
         Args: { p_ad_id: string; p_version: Json }
