@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { memoryAction } from "@/app/actions";
 import { useBrand } from "@/components/brand/brand-context";
+import { LocalDate } from "@/components/local-date";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
@@ -98,7 +99,7 @@ function RuleRow({ rule }: { rule: MemoryRuleView }) {
           <p className="text-[13px] leading-relaxed text-pretty text-muted-foreground">
             {rule.sourceFeedback ? <>Learned from &ldquo;{rule.sourceFeedback}&rdquo;</> : "Added by you"}
             {" · "}
-            {new Date(rule.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            <LocalDate iso={rule.createdAt} />
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">

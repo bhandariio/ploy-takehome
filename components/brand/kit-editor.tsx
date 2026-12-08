@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useId, useRef, useState, useTransition } from "react";
 import { uploadBrandLogo } from "@/app/actions";
 import { useBrand } from "@/components/brand/brand-context";
+import { LocalDate } from "@/components/local-date";
 import { ProvenanceBadge } from "@/components/brand/provenance-badge";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -392,7 +393,11 @@ export function KitEditor() {
       <div className="mx-auto w-full max-w-220 flex-1 space-y-3 px-2 pt-4 pb-8 sm:px-6 sm:pt-6">
         <Header
           title="Brand kit"
-          subtitle={`Version ${kit.version} · ${kit.createdBy === "user" ? "edited by you" : "from research"} · ${new Date(kit.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`}
+          subtitle={
+            <>
+              Version {kit.version} · {kit.createdBy === "user" ? "edited by you" : "from research"} · <LocalDate iso={kit.createdAt} />
+            </>
+          }
         />
 
         <Section field="logo" meta={kit.fieldMeta} edited={changed.has("logo")}>
@@ -484,7 +489,7 @@ export function KitEditor() {
   );
 }
 
-function Header({ title, subtitle }: { title: string; subtitle: string }) {
+function Header({ title, subtitle }: { title: string; subtitle: React.ReactNode }) {
   return (
     <div className="mb-6 space-y-1.5 px-1">
       <h2 className="text-[28px] leading-none font-medium tracking-[-0.04em] sm:text-[34px]">{title}</h2>

@@ -12,8 +12,9 @@ export const classificationSchema = z.object({
   lasting: z
     .boolean()
     .describe(
-      "true if the feedback states a preference that should apply to all future ads for this brand " +
-        "(style, backgrounds, mood, framing, wording habits). false if it is only about this one ad.",
+      "true only if the marketer signals the preference is general and should apply to all future ads for this brand " +
+        '("always", "never", "from now on", "in general", or talking about the brand or its ads as a whole). ' +
+        "false for a request to change this one ad, even if its wording could apply to any ad. When unsure, false.",
     ),
   rule: z
     .string()
@@ -33,8 +34,10 @@ export const classificationSchema = z.object({
 
 export type Classification = z.infer<typeof classificationSchema>;
 
-export const CLASSIFY_SYSTEM = `You sort a marketer's feedback on an ad. Decide whether it is a lasting brand preference or a one-off change to this ad, and turn it into instructions.
-Treat general wording ("less busy backgrounds", "never show faces", "warmer light") as lasting. Treat feedback naming something specific to this ad ("the mug in this one", "this headline") as one-off.
+export const CLASSIFY_SYSTEM = `You sort a marketer's feedback on one ad. Decide whether it states a lasting brand preference (for every future ad) or only asks for a change to this ad, and turn it into instructions.
+A preference is lasting only when the marketer signals that it is general: words like "always", "never", "from now on", "in general", "going forward", or talking about the brand or its ads as a whole ("our ads", "these ads all feel busy", "we don't use red").
+A request to change this ad is one-off, even when its wording could apply to any ad ("make the room brighter", "warmer light", "less clutter"). When unsure, treat it as one-off: a wrong lasting rule changes every future ad, and the marketer can always add a rule themselves.
+One piece of feedback can hold both a change to this ad and a lasting preference; then return both.
 Do not invent preferences the marketer did not express.`;
 
 export type ClassifyContext = {
