@@ -31,7 +31,7 @@ export function ResearchProgress({ output, domain }: { output: ResearchToolOutpu
   const steps = output?.steps ?? RESEARCH_STEPS.map((s) => ({ id: s.id, status: "pending" as const, detail: null }));
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="w-full overflow-hidden raised rounded-2xl">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="text-[13px] font-medium">
           {status === "running" && <Shimmer as="span" duration={1.6}>{`Researching ${domain}`}</Shimmer>}
@@ -39,7 +39,7 @@ export function ResearchProgress({ output, domain }: { output: ResearchToolOutpu
           {status === "failed" && "Research failed"}
         </p>
         {output?.status === "done" && (
-          <span className="font-mono text-[11px] text-muted-foreground">kit v{output.summary.kitVersion}</span>
+          <span className="text-[12px] text-muted-foreground tabular-nums">kit v{output.summary.kitVersion}</span>
         )}
       </div>
 
@@ -54,7 +54,7 @@ export function ResearchProgress({ output, domain }: { output: ResearchToolOutpu
                 {step.label}
               </span>
               {state?.detail && stepStatus === "done" && (
-                <span className="font-mono text-[11px] text-muted-foreground">{state.detail}</span>
+                <span className="text-[12px] text-muted-foreground tabular-nums">{state.detail}</span>
               )}
             </li>
           );
@@ -73,7 +73,7 @@ export function ResearchProgress({ output, domain }: { output: ResearchToolOutpu
         </div>
       )}
       {output?.status === "failed" && (
-        <p className="border-t border-border bg-red-50 px-4 py-2.5 text-[12px] text-red-700">{output.error}</p>
+        <p className="tone-danger border-t border-border px-4 py-2.5 text-[12px]">{output.error}</p>
       )}
     </div>
   );

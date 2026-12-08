@@ -15,7 +15,7 @@ export function StatusPill({ status, className }: { status: BrandStatus; classNa
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground",
+        "raised inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-medium whitespace-nowrap text-foreground/75",
         className,
       )}
     >

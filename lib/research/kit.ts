@@ -23,6 +23,7 @@ import {
   verifyProvenance,
 } from "@/lib/research/kit-draft";
 import type { Brand, BrandKit, ResearchDeps } from "@/lib/research/types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 /** Firecrawl homepage scrape, recorded as a crawl job. */
 export async function scrapeBrandSite(brand: Pick<Brand, "id" | "store_url">, deps: ResearchDeps = {}): Promise<SiteBrand> {
@@ -76,16 +77,16 @@ export async function extractBrandKit(
   const [siteBrand, shop, products] = await Promise.all([
     site ?? scrapeBrandSite(brand, { ...deps, db }),
     store ?? detectShopifyStore(brand.store_url, deps),
-    db
-      .from("products")
-      .select("title, product_type, tags, price_min_cents, available, variants")
-      .eq("brand_id", brandId)
-      .is("archived_at", null)
-      .order("title")
-      .then(({ data, error }) => {
-        if (error) throw error;
-        return data;
-      }),
+    fetchAll((from, to) =>
+      db
+        .from("products")
+        .select("title, product_type, tags, price_min_cents, available, variants")
+        .eq("brand_id", brandId)
+        .is("archived_at", null)
+        .order("title")
+        .order("id")
+        .range(from, to),
+    ),
   ]);
 
   const material: ResearchMaterial = {

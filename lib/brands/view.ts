@@ -1,14 +1,17 @@
 import "server-only";
-import { publicAssetUrl } from "@/lib/adapters/storage";
+import { cacheLife } from "next/cache";
+import { publicAssetUrl, readAsset } from "@/lib/adapters/storage";
 import type { AgentState } from "@/lib/agent/prompt";
 import type { ProductImage, ProductVariant } from "@/lib/catalog";
 import { type AgentAd, type CampaignSummary, listCampaigns } from "@/lib/campaigns/view";
+import { type LogoTone, logoTone } from "@/lib/creative/logo-tone";
 import { listRules } from "@/lib/memory/rules";
 import { kitValues } from "@/lib/kit/confirm";
 import type { KitFieldMeta, KitValues } from "@/lib/kit/model";
 import type { CatalogSummary } from "@/lib/research/kit-draft";
 import type { BrandStatus } from "@/lib/research/types";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 /**
  * Read models for pages and the agent. Plain, serializable objects: they are
@@ -21,6 +24,7 @@ export type BrandSummary = {
   domain: string;
   status: BrandStatus;
   logoUrl: string | null;
+  logoTone: LogoTone;
   updatedAt: string;
 };
 
@@ -32,6 +36,7 @@ export type KitView = {
   values: KitValues;
   fieldMeta: KitFieldMeta;
   logoUrl: string | null;
+  logoTone: LogoTone;
   logoSource: string | null;
 };
 
@@ -81,13 +86,28 @@ export type BrandView = {
 
 const PRODUCT_STRIP = 12;
 
+/**
+ * Light or dark ink for a stored logo, so it gets a backdrop it shows on.
+ * Assets never change at a storage path, so the answer is cached for good.
+ */
+export async function storedLogoTone(storagePath: string): Promise<LogoTone> {
+  "use cache";
+  cacheLife("max");
+  try {
+    return await logoTone(await readAsset(storagePath));
+  } catch {
+    return "opaque";
+  }
+}
+
 async function logoInfo(db: Db, assetId: string | null) {
-  if (!assetId) return { logoUrl: null, logoSource: null };
+  const none = { logoUrl: null, logoTone: "dark" as const, logoSource: null };
+  if (!assetId) return none;
   const { data, error } = await db.from("assets").select("storage_path, source_url").eq("id", assetId).maybeSingle();
   if (error) throw error;
   return data
-    ? { logoUrl: publicAssetUrl(data.storage_path, { db }), logoSource: data.source_url }
-    : { logoUrl: null, logoSource: null };
+    ? { logoUrl: publicAssetUrl(data.storage_path, { db }), logoTone: await storedLogoTone(data.storage_path), logoSource: data.source_url }
+    : none;
 }
 
 function toProductCard(p: {
@@ -117,13 +137,16 @@ function toProductCard(p: {
  * on a light id-only query before the full rows are fetched.
  */
 async function newestProducts(db: Db, brandId: string, limit: number) {
-  const { data: ids, error } = await db
-    .from("products")
-    .select("id, external_id")
-    .eq("brand_id", brandId)
-    .is("archived_at", null)
-    .eq("available", true);
-  if (error) throw error;
+  const ids = await fetchAll((from, to) =>
+    db
+      .from("products")
+      .select("id, external_id")
+      .eq("brand_id", brandId)
+      .is("archived_at", null)
+      .eq("available", true)
+      .order("id")
+      .range(from, to),
+  );
   const newest = ids
     .sort((a, b) => Number(b.external_id) - Number(a.external_id) || b.external_id.localeCompare(a.external_id))
     .slice(0, limit)
@@ -244,10 +267,13 @@ export async function listBrands({ db = supabaseAdmin(), limit = 8 }: { db?: Db;
   if (assetError) throw assetError;
 
   const logoByKit = new Map(
-    (kits ?? []).map((k) => {
-      const asset = (assets ?? []).find((a) => a.id === k.logo_asset_id);
-      return [k.id, asset ? publicAssetUrl(asset.storage_path, { db }) : null] as const;
-    }),
+    await Promise.all(
+      (kits ?? []).map(async (k) => {
+        const asset = (assets ?? []).find((a) => a.id === k.logo_asset_id);
+        const logo = asset ? { url: publicAssetUrl(asset.storage_path, { db }), tone: await storedLogoTone(asset.storage_path) } : null;
+        return [k.id, logo] as const;
+      }),
+    ),
   );
 
   return brands.map((b) => ({
@@ -255,7 +281,8 @@ export async function listBrands({ db = supabaseAdmin(), limit = 8 }: { db?: Db;
     name: b.name,
     domain: b.domain,
     status: b.status as BrandStatus,
-    logoUrl: b.current_kit_id ? (logoByKit.get(b.current_kit_id) ?? null) : null,
+    logoUrl: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.url) || null,
+    logoTone: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.tone) || "dark",
     updatedAt: b.updated_at,
   }));
 }

@@ -42,7 +42,7 @@ function useProductCards(brandId: string, ids: string[]) {
 
 function ProductThumb({ card }: { card: ProductCardView | undefined }) {
   return (
-    <div className="relative size-14 shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-black/5">
+    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/5">
       {card?.imageUrl && <Image src={card.imageUrl} alt={card.title} fill sizes="56px" loader={shopifyImageLoader} className="object-cover" />}
     </div>
   );
@@ -63,7 +63,7 @@ export function AnglePicker(props: Props) {
 
   if (props.state === "output-available") {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background px-4 py-3 text-[13px]">
+      <div className="flex items-center gap-2.5 raised rounded-2xl px-4 py-3 text-[13px]">
         <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
           <CheckIcon className="size-2.5" strokeWidth={3} />
         </span>
@@ -76,7 +76,7 @@ export function AnglePicker(props: Props) {
   }
   if (props.state === "output-error" || props.superseded) {
     return (
-      <p className="rounded-xl border border-dashed border-border px-4 py-2.5 text-[12px] text-muted-foreground">
+      <p className="rounded-2xl border border-dashed border-border px-4 py-2.5 text-[12px] text-muted-foreground">
         {props.state === "output-error" && props.errorText !== UNANSWERED_PAUSE ? props.errorText : "Angle choice set aside while you chatted."}
       </p>
     );
@@ -96,7 +96,7 @@ export function AnglePicker(props: Props) {
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="w-full overflow-hidden raised rounded-2xl">
       <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
         <SparklesIcon className="size-3.5 text-muted-foreground" />
         <p className="text-[13px] font-medium">Pick an angle for your next campaign</p>
@@ -115,7 +115,7 @@ export function AnglePicker(props: Props) {
               disabled={!ready}
               onClick={() => setSelected(i)}
               className={cn(
-                "flex w-full items-start gap-3 rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "flex w-full items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 active ? "border-foreground bg-muted/40" : "border-border hover:bg-muted/40",
               )}
             >
@@ -152,7 +152,7 @@ export function AnglePicker(props: Props) {
             disabled={!chosen}
             rows={2}
             aria-label="Adjust the brief"
-            className="field-sizing-content min-h-[2lh] w-full resize-none rounded-lg border border-border bg-background px-3 py-2 text-[13px] outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-60"
+            className="field-sizing-content min-h-[2lh] w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-[13px] outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:opacity-60"
           />
           <div className="flex justify-end">
             <Button size="sm" onClick={submit} disabled={!chosen}>

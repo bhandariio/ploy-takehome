@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { AD_HEIGHT, AD_WIDTH } from "@/lib/creative/frame";
 import { loadAdFont } from "@/lib/creative/fonts";
+import type { LogoTone } from "@/lib/creative/logo-tone";
 import { formatPrice } from "@/lib/images";
 import { readableOn } from "@/lib/kit/model";
 
@@ -30,7 +31,8 @@ export type AdBrand = {
   /** Kit font for the headline (heading role first); falls back to Inter. */
   fontFamily: string | null;
   buttonColor: string;
-  logo: { dataUrl: string; width: number; height: number } | null;
+  /** A light-ink logo sits straight on the dark top gradient; others get a white pill. */
+  logo: { dataUrl: string; width: number; height: number; tone: LogoTone } | null;
 };
 
 const SAFE_TOP = 250;
@@ -95,7 +97,7 @@ function AdLayout({ background, copy, brand, fontFamily }: { background: string;
               display: "flex",
               padding: "14px 28px",
               borderRadius: 999,
-              backgroundColor: "rgba(255,255,255,0.94)",
+              backgroundColor: brand.logo.tone === "light" ? "transparent" : "rgba(255,255,255,0.94)",
               marginBottom: 28,
             }}
           >

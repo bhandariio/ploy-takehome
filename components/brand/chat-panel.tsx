@@ -30,7 +30,7 @@ function AssistantParts({ message, domain, isLatest }: { message: AgentUIMessage
       case "tool-researchStore":
         if (part.state === "output-error") {
           return (
-            <p key={key} className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+            <p key={key} className="tone-danger rounded-2xl px-4 py-3 text-[13px]">
               Research stopped: {part.errorText}
             </p>
           );
@@ -79,10 +79,10 @@ function AssistantParts({ message, domain, isLatest }: { message: AgentUIMessage
 
 /** A reviseAd call: which ad is changing, and any rule saved to brand memory. */
 function RevisionCard({ part }: { part: Extract<AgentUIMessage["parts"][number], { type: "tool-reviseAd" }> }) {
-  const { setTab, setCampaignId } = useBrand();
+  const { openTab, setCampaignId } = useBrand();
   if (part.state === "output-error") {
     return (
-      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+      <p className="tone-danger rounded-2xl px-4 py-3 text-[13px]">
         Couldn&apos;t change the ad: {part.errorText}
       </p>
     );
@@ -96,12 +96,12 @@ function RevisionCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
   }
   const { output } = part;
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="w-full overflow-hidden raised rounded-2xl">
       <button
         type="button"
         onClick={() => {
           setCampaignId(output.campaignId);
-          setTab("ads");
+          openTab("ads");
         }}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[13px] transition-colors hover:bg-muted/50"
       >
@@ -124,17 +124,17 @@ function RevisionCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
 }
 
 function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number], { type: "tool-createCampaign" }> }) {
-  const { setTab, setCampaignId } = useBrand();
+  const { openTab, setCampaignId } = useBrand();
   if (part.state === "output-error") {
     return (
-      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+      <p className="tone-danger rounded-2xl px-4 py-3 text-[13px]">
         Couldn&apos;t create the campaign: {part.errorText}
       </p>
     );
   }
   if (part.state !== "output-available") {
     return (
-      <div className="rounded-xl border border-border bg-background px-4 py-3">
+      <div className="raised rounded-2xl px-4 py-3">
         <Shimmer as="span" className="text-[13px]" duration={1.6}>
           Planning 3 ads
         </Shimmer>
@@ -143,7 +143,7 @@ function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
   }
   const { output } = part;
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="w-full overflow-hidden raised rounded-2xl">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <p className="truncate text-[13px] font-medium">{output.name}</p>
         <Button
@@ -151,7 +151,7 @@ function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
           size="sm"
           onClick={() => {
             setCampaignId(output.campaignId);
-            setTab("ads");
+            openTab("ads");
           }}
         >
           View ads
@@ -161,7 +161,7 @@ function CampaignCard({ part }: { part: Extract<AgentUIMessage["parts"][number],
       <ol className="space-y-2 px-4 py-3">
         {output.ads.map((ad, i) => (
           <li key={ad.adId} className="flex gap-3 text-[13px]">
-            <span className="w-4 shrink-0 font-mono text-[11px] leading-5 text-muted-foreground">{i + 1}</span>
+            <span className="w-4 shrink-0 text-[12px] leading-5 text-muted-foreground tabular-nums">{i + 1}</span>
             <span className="min-w-0">
               <span className="block font-medium">{ad.headline}</span>
               <span className="block text-[12px] text-muted-foreground">
@@ -242,18 +242,19 @@ export function ChatPanel() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <Conversation className="min-h-0">
-        <ConversationContent className={cn("gap-6 px-5 py-6", chatFocused && "mx-auto w-full max-w-180")}>
+      {/* Messages fade out under the card's rounded top edge instead of being cut. */}
+      <Conversation className="min-h-0 mask-[linear-gradient(to_bottom,transparent,black_28px)]">
+        <ConversationContent className={cn("gap-6 px-5 pt-6 pb-8", chatFocused && "mx-auto w-full max-w-180")}>
           {messages.map((message) =>
             message.role === "user" ? (
               <Message key={message.id} from="user">
-                <MessageContent className="text-[14px]">
+                <MessageContent className="text-[14px] leading-relaxed group-[.is-user]:rounded-[1.25rem] group-[.is-user]:rounded-br-md group-[.is-user]:bg-muted group-[.is-user]:px-4 group-[.is-user]:py-2.5">
                   {message.parts.map((p, i) => (p.type === "text" ? <p key={i}>{p.text}</p> : null))}
                 </MessageContent>
               </Message>
             ) : (
               <Message key={message.id} from="assistant" className="max-w-full">
-                <MessageContent className="w-full gap-3 text-[14px] leading-relaxed">
+                <MessageContent className="w-full gap-3 overflow-visible text-[14px] leading-relaxed">
                   <AssistantParts message={message} domain={domain} isLatest={message.id === messages.at(-1)?.id} />
                 </MessageContent>
               </Message>
@@ -267,7 +268,7 @@ export function ChatPanel() {
           )}
 
           {replyLost && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-2.5 text-[13px] text-muted-foreground">
+            <div className="flex items-center justify-between gap-3 raised rounded-2xl px-4 py-2.5 text-[13px] text-muted-foreground">
               <span>That reply never arrived.</span>
               <Button variant="ghost" size="sm" onClick={() => void regenerate()}>
                 <RotateCcwIcon />
@@ -277,9 +278,9 @@ export function ChatPanel() {
           )}
 
           {error && !busy && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-red-700">
+            <div className="flex items-center justify-between gap-3 tone-danger rounded-2xl px-4 py-2.5 text-[13px]">
               <span>Ploy couldn&apos;t finish that reply.</span>
-              <Button variant="ghost" size="sm" className="text-red-700 hover:bg-red-100" onClick={() => void regenerate()}>
+              <Button variant="ghost" size="sm" className="text-inherit hover:bg-red-500/10" onClick={() => void regenerate()}>
                 <RotateCcwIcon />
                 Try again
               </Button>
@@ -289,13 +290,13 @@ export function ChatPanel() {
         <ConversationScrollButton />
       </Conversation>
 
-      <div className={cn("shrink-0 px-4 pb-4", chatFocused && "mx-auto w-full max-w-180")}>
+      <div className={cn("shrink-0 px-3 pb-3", chatFocused && "mx-auto w-full max-w-180")}>
         <PromptInput
           onSubmit={({ text }) => {
             if (!text.trim() || busy) return;
             void sendMessage({ text: text.trim() });
           }}
-          className="rounded-xl bg-background shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+          className="**:data-[slot=input-group]:rounded-[1.25rem] **:data-[slot=input-group]:border-transparent **:data-[slot=input-group]:bg-muted/70 **:data-[slot=input-group]:transition-[background-color,box-shadow] **:data-[slot=input-group]:has-[[data-slot=input-group-control]:focus-visible]:bg-background **:data-[slot=input-group]:has-[[data-slot=input-group-control]:focus-visible]:shadow-[0_0_0_1px_var(--hairline-strong),0_8px_24px_-12px_rgb(0_0_0/0.18)] **:data-[slot=input-group]:has-[[data-slot=input-group-control]:focus-visible]:ring-0"
         >
           <PromptInputBody>
             <PromptInputTextarea
@@ -304,7 +305,7 @@ export function ChatPanel() {
             />
           </PromptInputBody>
           <PromptInputFooter className="justify-end">
-            <PromptInputSubmit status={status} onStop={() => void stop()} />
+            <PromptInputSubmit status={status} onStop={() => void stop()} className="size-8 rounded-full" />
           </PromptInputFooter>
         </PromptInput>
       </div>

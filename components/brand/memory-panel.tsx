@@ -43,13 +43,13 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
       disabled={disabled}
       onClick={onChange}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50",
-        checked ? "bg-foreground" : "bg-muted-foreground/30",
+        "relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40 disabled:opacity-50",
+        checked ? "bg-emerald-500" : "bg-foreground/15",
       )}
     >
       <span
         className={cn(
-          "inline-block size-4 rounded-full bg-background shadow-sm transition-transform",
+          "inline-block size-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-200",
           checked ? "translate-x-4.5" : "translate-x-0.5",
         )}
       />
@@ -63,7 +63,7 @@ function RuleRow({ rule }: { rule: MemoryRuleView }) {
   const [text, setText] = useState(rule.rule);
 
   return (
-    <li className={cn("space-y-2 px-4 py-3.5", !rule.active && "bg-muted/40")}>
+    <li className={cn("space-y-2 rounded-2xl px-4 py-4 transition-colors", !rule.active && "bg-muted/60")}>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 space-y-1">
           {editing ? (
@@ -74,14 +74,13 @@ function RuleRow({ rule }: { rule: MemoryRuleView }) {
                 run({ action: "update", ruleId: rule.id, rule: text }, () => setEditing(false));
               }}
             >
-              <Input value={text} onChange={(e) => setText(e.target.value)} maxLength={200} autoFocus disabled={pending} className="text-[14px]" />
-              <Button type="submit" size="sm" disabled={pending || !text.trim() || text.trim() === rule.rule}>
+              <Input value={text} onChange={(e) => setText(e.target.value)} maxLength={200} autoFocus disabled={pending} className="h-9 text-[14px]" />
+              <Button type="submit" disabled={pending || !text.trim() || text.trim() === rule.rule}>
                 Save
               </Button>
               <Button
                 type="button"
                 variant="ghost"
-                size="sm"
                 disabled={pending}
                 onClick={() => {
                   setText(rule.rule);
@@ -92,26 +91,27 @@ function RuleRow({ rule }: { rule: MemoryRuleView }) {
               </Button>
             </form>
           ) : (
-            <p className={cn("text-[14px] leading-snug", !rule.active && "text-muted-foreground line-through decoration-muted-foreground/40")}>
+            <p className={cn("text-[15px] leading-snug tracking-[-0.01em]", !rule.active && "text-muted-foreground line-through decoration-muted-foreground/40")}>
               {rule.rule}
             </p>
           )}
-          <p className="text-[12px] leading-relaxed text-muted-foreground">
+          <p className="text-[13px] leading-relaxed text-pretty text-muted-foreground">
             {rule.sourceFeedback ? <>Learned from &ldquo;{rule.sourceFeedback}&rdquo;</> : "Added by you"}
             {" · "}
             {new Date(rule.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5">
           {pending && <Spinner className="mr-1 size-3.5 text-muted-foreground" />}
           {!editing && (
-            <Button variant="ghost" size="icon-sm" aria-label="Edit rule" disabled={pending} onClick={() => setEditing(true)}>
+            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label="Edit rule" disabled={pending} onClick={() => setEditing(true)}>
               <PencilIcon />
             </Button>
           )}
           <Button
             variant="ghost"
             size="icon-sm"
+            className="text-muted-foreground hover:text-destructive"
             aria-label="Delete rule"
             disabled={pending}
             onClick={() => run({ action: "delete", ruleId: rule.id })}
@@ -126,7 +126,7 @@ function RuleRow({ rule }: { rule: MemoryRuleView }) {
           />
         </div>
       </div>
-      {error && <p className="text-[12px] text-red-600">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
     </li>
   );
 }
@@ -150,14 +150,14 @@ function AddRule() {
           aria-label="New rule"
           maxLength={200}
           disabled={pending}
-          className="h-9 bg-background text-[14px]"
+          className="h-11 rounded-full border-transparent px-5 text-[14px] shadow-[0_0_0_1px_var(--hairline),0_8px_24px_-14px_rgb(0_0_0/0.25)] focus-visible:border-transparent"
         />
-        <Button type="submit" variant="outline" className="h-9" disabled={pending || !text.trim()}>
+        <Button type="submit" size="lg" variant={text.trim() ? "default" : "outline"} className="h-11 max-sm:w-11 max-sm:px-0" disabled={pending || !text.trim()}>
           {pending ? <Spinner className="size-3.5" /> : <PlusIcon />}
-          Add
+          <span className="max-sm:sr-only">Add</span>
         </Button>
       </div>
-      {error && <p className="text-[12px] text-red-600">{error}</p>}
+      {error && <p className="px-5 text-[12px] text-destructive">{error}</p>}
     </form>
   );
 }
@@ -169,10 +169,10 @@ export function MemoryPanel() {
   const active = rules.filter((r) => r.active).length;
 
   return (
-    <div className="mx-auto w-full max-w-180 space-y-6 px-4 py-6 sm:px-8 sm:py-8">
-      <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">Brand memory</h2>
-        <p className="text-[13px] leading-relaxed text-muted-foreground">
+    <div className="mx-auto w-full max-w-180 space-y-6 px-3 pt-4 pb-10 sm:px-6 sm:pt-6">
+      <div className="space-y-1.5 px-1">
+        <h2 className="text-[28px] leading-tight font-medium tracking-[-0.04em] sm:text-[34px]">Brand memory</h2>
+        <p className="text-[14px] leading-relaxed text-pretty text-muted-foreground">
           Lasting preferences from your feedback. Every new ad and regenerated picture follows the rules that are on.
         </p>
       </div>
@@ -180,20 +180,20 @@ export function MemoryPanel() {
       <AddRule />
 
       {rules.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-10 text-center">
-          <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground">
-            <BrainIcon className="size-4.5" />
+        <div className="surface flex flex-col items-center gap-4 px-6 py-12 text-center">
+          <span className="raised flex size-14 items-center justify-center rounded-2xl text-muted-foreground">
+            <BrainIcon className="size-5" />
           </span>
-          <p className="max-w-sm text-[13px] leading-relaxed text-muted-foreground">
+          <p className="max-w-sm text-[14px] leading-relaxed text-pretty text-muted-foreground">
             Nothing learned yet. Give feedback on an ad, like &ldquo;less busy backgrounds&rdquo;, and Ploy keeps the lasting part here.
           </p>
         </div>
       ) : (
-        <section className="space-y-2">
-          <p className="px-1 text-[12px] font-medium tracking-wider text-muted-foreground uppercase">
-            {active} of {rules.length} on
+        <section className="space-y-3">
+          <p className="px-2 text-[13px] text-muted-foreground">
+            {active} of {rules.length} {rules.length === 1 ? "rule" : "rules"} on
           </p>
-          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-background">
+          <ul className="surface space-y-1 p-2">
             {rules.map((r) => (
               <RuleRow key={`${r.id}:${r.rule}`} rule={r} />
             ))}

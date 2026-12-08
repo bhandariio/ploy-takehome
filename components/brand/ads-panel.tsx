@@ -4,6 +4,7 @@ import {
   AlertCircleIcon,
   BrainIcon,
   CheckIcon,
+  ChevronDownIcon,
   ExternalLinkIcon,
   ImageIcon,
   ImagesIcon,
@@ -75,7 +76,7 @@ const lastReady = (ad: AdView) => ad.history.find((v) => v.status === "ready" &&
 
 function ApprovedBadge() {
   return (
-    <span className="inline-flex h-6 items-center gap-1 rounded-full bg-emerald-600 px-2 text-[11px] font-medium text-white shadow-sm">
+    <span className="inline-flex h-7 items-center gap-1 rounded-full bg-emerald-600 pr-3 pl-2.5 text-[12px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_4px_12px_-4px_rgb(5_150_105/0.6)]">
       <CheckIcon className="size-3" strokeWidth={3} />
       Approved
     </span>
@@ -97,25 +98,26 @@ function AdCard({ ad, onOpen, onRetried }: { ad: AdView; onOpen: () => void; onR
     });
 
   return (
-    <figure className="space-y-2.5">
-      <div className="relative aspect-9/16 overflow-hidden rounded-xl border border-border bg-muted">
+    <figure className="space-y-3">
+      <div className="relative aspect-9/16 overflow-hidden rounded-[1.25rem] bg-foreground/5 shadow-[0_0_0_1px_var(--hairline),0_16px_36px_-20px_rgb(0_0_0/0.35)]">
         {shown?.finalUrl ? (
-          <button type="button" onClick={onOpen} className="group block size-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+          <button type="button" onClick={onOpen} className="group relative block size-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
             <Image
               src={shown.finalUrl}
               alt={shown.headline}
               fill
               unoptimized
+              loading="eager"
               sizes="(min-width: 1024px) 260px, 45vw"
               className={cn(
-                "object-cover transition duration-300 group-hover:scale-[1.02]",
+                "object-cover transition duration-500 ease-out group-hover:scale-[1.03]",
                 isRendering(v) && "scale-[1.01] opacity-50 blur-[2px]",
               )}
             />
           </button>
         ) : status === "failed" ? (
           <div className="flex size-full flex-col items-center justify-center gap-3 p-5 text-center">
-            <AlertCircleIcon className="size-5 text-red-500" />
+            <AlertCircleIcon className="size-5 text-destructive" />
             <p className="text-[12px] leading-relaxed text-pretty text-muted-foreground">{v?.error ?? "This ad didn't render."}</p>
             <Button variant="outline" size="sm" disabled={retrying || !v} onClick={retry}>
               <RotateCcwIcon />
@@ -133,33 +135,38 @@ function AdCard({ ad, onOpen, onRetried }: { ad: AdView; onOpen: () => void; onR
 
         {shown && isRendering(v) && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="rounded-full bg-background/90 px-3 py-1.5 text-[12px] font-medium shadow-sm">
+            <span className="rounded-full bg-background/90 px-3.5 py-2 text-[12px] font-medium shadow-[0_0_0_1px_var(--hairline),0_8px_20px_-8px_rgb(0_0_0/0.3)] backdrop-blur">
               <Shimmer as="span" duration={1.6}>{`Making v${v!.number}`}</Shimmer>
             </span>
           </div>
         )}
         {shown && status === "failed" && (
-          <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-lg bg-background/95 px-3 py-2 text-[12px] shadow-sm">
-            <span className="truncate text-red-700">v{v!.number} didn&apos;t render</span>
-            <Button variant="ghost" size="sm" className="h-7 shrink-0" disabled={retrying} onClick={retry}>
+          <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-full bg-background/95 py-1 pr-1 pl-3.5 text-[12px] shadow-[0_0_0_1px_var(--hairline),0_8px_20px_-8px_rgb(0_0_0/0.3)] backdrop-blur">
+            <span className="truncate text-destructive">v{v!.number} didn&apos;t render</span>
+            <Button variant="ghost" size="sm" className="shrink-0" disabled={retrying} onClick={retry}>
               <RotateCcwIcon />
               Retry
             </Button>
           </div>
         )}
-        {approved && (
-          <div className="pointer-events-none absolute top-2 left-2">
-            <ApprovedBadge />
-          </div>
-        )}
       </div>
-      <figcaption className="space-y-0.5 px-0.5">
-        <p className="truncate text-[13px] font-medium">{v?.headline || ad.product.title}</p>
+      <figcaption className="space-y-0.5 px-1">
+        <p className="truncate text-[14px] font-medium tracking-[-0.01em]">{v?.headline || ad.product.title}</p>
         <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
           <span className="truncate">{ad.product.title}</span>
           <span aria-hidden>·</span>
           <span className="shrink-0">{ad.approach === "photo" ? "Real photo" : "Scene"}</span>
-          {v && <span className="ml-auto shrink-0 font-mono text-[11px]">v{v.number}</span>}
+          {v && (
+            <span
+              className={cn(
+                "ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-px text-[11px] font-medium tabular-nums",
+                approved ? "tone-success" : "bg-foreground/5",
+              )}
+              title={approved ? "Approved" : undefined}
+            >
+              {approved && <CheckIcon className="size-3" strokeWidth={3} aria-label="Approved" />}v{v.number}
+            </span>
+          )}
         </p>
       </figcaption>
     </figure>
@@ -169,7 +176,7 @@ function AdCard({ ad, onOpen, onRetried }: { ad: AdView; onOpen: () => void; onR
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <dt className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">{label}</dt>
+      <dt className="text-[12px] text-muted-foreground">{label}</dt>
       <dd className="leading-relaxed text-pretty">{children}</dd>
     </div>
   );
@@ -229,7 +236,7 @@ function ReviewActions({ ad, version, onChanged }: { ad: AdView; version: Versio
           <span className="text-[12px] font-medium">Button</span>
           <Input value={cta} onChange={(e) => setCta(e.target.value)} maxLength={30} disabled={pending} />
         </label>
-        {error && <p className="text-[12px] text-red-600">{error}</p>}
+        {error && <p className="text-[12px] text-destructive">{error}</p>}
         <div className="flex justify-end gap-2">
           <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={() => setMode("idle")}>
             Cancel
@@ -248,17 +255,17 @@ function ReviewActions({ ad, version, onChanged }: { ad: AdView; version: Versio
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
         {approved ? (
-          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-50 px-3 text-[13px] font-medium text-emerald-700">
+          <span className="inline-flex h-9 items-center gap-1.5 rounded-full tone-success px-4 text-[13px] font-medium">
             <CheckIcon className="size-3.5" strokeWidth={3} />
             Approved
           </span>
         ) : (
-          <Button size="sm" disabled={pending} onClick={() => run(() => approveAdAction(version.id))}>
+          <Button disabled={pending} onClick={() => run(() => approveAdAction(version.id))}>
             <CheckIcon />
             Approve
           </Button>
         )}
-        <Button variant="outline" size="sm" disabled={pending} onClick={() => setMode("text")}>
+        <Button variant="outline" disabled={pending} onClick={() => setMode("text")}>
           <PencilIcon />
           Edit text
         </Button>
@@ -295,9 +302,9 @@ function ReviewActions({ ad, version, onChanged }: { ad: AdView; version: Versio
         </div>
       </form>
 
-      {error && <p className="text-[12px] text-red-600">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
       {notice && (
-        <p className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-[12px] leading-relaxed">
+        <p className="flex items-start gap-2 rounded-2xl bg-muted px-3.5 py-2.5 text-[12px] leading-relaxed">
           <BrainIcon className="mt-0.5 size-3.5 shrink-0" />
           {notice}
         </p>
@@ -326,9 +333,10 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
     >
       <DialogContent className="max-h-[92dvh] max-w-[min(94vw,880px)] gap-0 overflow-hidden p-0 sm:max-w-220">
         {ad && shown?.finalUrl && (
-          <div className="grid max-h-[92dvh] md:grid-cols-[minmax(0,360px)_1fr]">
+          <div className="grid max-h-[92dvh] max-md:overflow-y-auto md:grid-cols-[minmax(0,360px)_1fr]">
             <div className="flex flex-col bg-muted">
-              <div className="relative aspect-9/16 w-full">
+              {/* On phones the ad is shown whole but shorter, so the details are a short scroll away. */}
+              <div className="relative aspect-9/16 w-full max-md:h-[58dvh] max-md:w-auto max-md:self-center">
                 <Image src={shown.finalUrl} alt={shown.headline} fill unoptimized sizes="360px" className="object-cover" />
                 {ad.approvedVersionId === shown.id && (
                   <div className="absolute top-3 left-3">
@@ -337,7 +345,7 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
                 )}
               </div>
               {readyVersions.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto border-t border-border bg-background px-3 py-2.5" role="tablist" aria-label="Versions">
+                <div className="flex gap-2 overflow-x-auto bg-muted px-3 py-3" role="tablist" aria-label="Versions">
                   {[...readyVersions].reverse().map((v) => (
                     <button
                       key={v.id}
@@ -346,8 +354,8 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
                       aria-selected={v.id === shown.id}
                       onClick={() => setPickedId(v.id)}
                       className={cn(
-                        "relative h-16 w-9 shrink-0 overflow-hidden rounded-md border-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                        v.id === shown.id ? "border-foreground" : "border-transparent opacity-70 hover:opacity-100",
+                        "relative h-16 w-9 shrink-0 overflow-hidden rounded-lg outline-none transition focus-visible:ring-2 focus-visible:ring-ring/50",
+                        v.id === shown.id ? "ring-2 ring-foreground ring-offset-2 ring-offset-muted" : "opacity-60 hover:opacity-100",
                       )}
                     >
                       <Image src={v.finalUrl!} alt={`Version ${v.number}`} fill unoptimized sizes="36px" className="object-cover" />
@@ -357,16 +365,21 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
                 </div>
               )}
             </div>
-            <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-6">
-              <div className="space-y-1 pr-6">
-                <DialogTitle className="text-[17px] leading-snug font-semibold tracking-tight">{shown.headline}</DialogTitle>
-                <DialogDescription className="text-[13px]">
-                  {ad.product.title}
-                  {shown.variantTitle ? ` · ${shown.variantTitle}` : ""} · v{shown.number}, {ORIGIN_LABEL[shown.origin].toLowerCase()}
+            <div className="flex min-h-0 flex-col gap-6 p-6 sm:p-7 md:overflow-y-auto">
+              <div className="space-y-1.5 pr-10">
+                <DialogTitle className="text-[24px] leading-[1.15] font-medium tracking-[-0.03em] text-balance">{shown.headline}</DialogTitle>
+                <DialogDescription className="text-[13px] leading-relaxed">
+                  <span className="block">
+                    {ad.product.title}
+                    {shown.variantTitle ? ` · ${shown.variantTitle}` : ""}
+                  </span>
+                  <span className="block">
+                    Version {shown.number} · {ORIGIN_LABEL[shown.origin]}
+                  </span>
                 </DialogDescription>
               </div>
 
-              <dl className="space-y-3 text-[13px]">
+              <dl className="space-y-4 text-[14px]">
                 {shown.feedback && <Field label="Made from your feedback">&ldquo;{shown.feedback}&rdquo;</Field>}
                 {ad.hook && shown.origin === "generate" && <Field label="Idea">{ad.hook}</Field>}
                 <Field label="Button">{shown.cta}</Field>
@@ -390,7 +403,7 @@ function AdDetail({ ad, onClose, onChanged }: { ad: AdView | null; onClose: () =
                 </Field>
               </dl>
 
-              <div className="mt-auto space-y-4 border-t border-border pt-4">
+              <div className="mt-auto space-y-4 border-t border-border pt-5">
                 {isRendering(latest) ? (
                   <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
                     <Spinner className="size-3.5" />
@@ -428,13 +441,13 @@ export function AdsPanel() {
 
   if (!campaignId) {
     return (
-      <div className="flex h-full items-center justify-center px-8">
+      <div className="flex h-full items-center justify-center px-8 pb-16">
         <div className="max-w-sm space-y-3 text-center">
-          <span className="mx-auto flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground">
-            <ImagesIcon className="size-4.5" />
+          <span className="raised mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl text-muted-foreground">
+            <ImagesIcon className="size-5" />
           </span>
-          <h2 className="text-[15px] font-semibold tracking-tight">No ads yet</h2>
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
+          <h2 className="text-[22px] font-medium tracking-[-0.03em]">No ads yet</h2>
+          <p className="text-[14px] leading-relaxed text-pretty text-muted-foreground">
             Once the brand kit is confirmed, Ploy proposes campaign angles. Pick one and your 9:16 ads appear here.
           </p>
         </div>
@@ -447,11 +460,11 @@ export function AdsPanel() {
   const approved = data ? data.ads.filter((a) => a.version && a.approvedVersionId === a.version.id).length : 0;
 
   return (
-    <div className="mx-auto w-full max-w-220 px-4 py-6 sm:px-8 sm:py-8">
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1">
-          <h2 className="truncate text-xl font-semibold tracking-tight">{data?.name ?? view.campaigns.find((c) => c.id === campaignId)?.name ?? "Campaign"}</h2>
-          <p className="text-[13px] text-muted-foreground">
+    <div className="mx-auto w-full max-w-220 px-3 pt-4 pb-10 sm:px-6 sm:pt-6">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4 px-1">
+        <div className="min-w-0 space-y-1.5">
+          <h2 className="text-[28px] leading-[1.1] font-medium tracking-[-0.04em] text-balance sm:text-[34px]">{data?.name ?? view.campaigns.find((c) => c.id === campaignId)?.name ?? "Campaign"}</h2>
+          <p className="text-[14px] text-muted-foreground">
             {data?.status === "planning"
               ? "Planning the ads"
               : rendering > 0
@@ -468,34 +481,37 @@ export function AdsPanel() {
           </p>
         </div>
         {view.campaigns.length > 1 && (
-          <select
-            value={campaignId}
-            onChange={(e) => setCampaignId(e.target.value)}
-            aria-label="Campaign"
-            className="h-8 max-w-56 rounded-lg border border-border bg-background px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-          >
-            {view.campaigns.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={campaignId}
+              onChange={(e) => setCampaignId(e.target.value)}
+              aria-label="Campaign"
+              className="raised h-9 max-w-60 cursor-pointer appearance-none truncate rounded-full pr-9 pl-4 text-[13px] font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+            >
+              {view.campaigns.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          </div>
         )}
       </div>
 
       {error ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">{error}</p>
+        <p className="tone-danger rounded-2xl px-4 py-3 text-[13px]">{error}</p>
       ) : data?.status === "failed" && data.ads.length === 0 ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+        <p className="tone-danger rounded-2xl px-4 py-3 text-[13px]">
           Planning this campaign failed. Ask Ploy to try again in the chat.
         </p>
       ) : (
-        <div className={cn("grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3", !data && "opacity-60")}>
+        <div className={cn("grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-5 lg:grid-cols-3", !data && "opacity-60")}>
           {(data?.ads ?? []).map((ad) => (
             <AdCard key={ad.id} ad={ad} onOpen={() => setOpenAdId(ad.id)} onRetried={refresh} />
           ))}
           {!data &&
-            [0, 1, 2].map((i) => <div key={i} className="aspect-9/16 animate-pulse rounded-xl border border-border bg-muted" />)}
+            [0, 1, 2].map((i) => <div key={i} className="aspect-9/16 animate-pulse rounded-[1.25rem] bg-foreground/5" />)}
         </div>
       )}
 

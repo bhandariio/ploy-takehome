@@ -6,6 +6,7 @@ import { extendPhoto, generateAdImage } from "@/lib/adapters/image";
 import { readAsset, storeImageBytes } from "@/lib/adapters/storage";
 import { type AdCopy, composeAd } from "@/lib/creative/compose";
 import { toPortrait } from "@/lib/creative/frame";
+import { logoTone } from "@/lib/creative/logo-tone";
 import { runJob } from "@/lib/jobs";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -40,6 +41,7 @@ async function logoForAd(db: Db, kitId: string) {
     dataUrl: `data:${asset.mime};base64,${Buffer.from(bytes).toString("base64")}`,
     width: asset.width,
     height: asset.height,
+    tone: await logoTone(bytes),
   };
 }
 

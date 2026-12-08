@@ -6,9 +6,9 @@ import type { FieldMeta } from "@/lib/kit/model";
 import { cn } from "@/lib/utils";
 
 const STYLES = {
-  scraped: { label: "From site", icon: GlobeIcon, className: "border-border bg-background text-muted-foreground" },
-  inferred: { label: "Inferred", icon: SparklesIcon, className: "border-amber-200 bg-amber-50 text-amber-800" },
-  user: { label: "Edited", icon: PencilIcon, className: "border-emerald-200 bg-emerald-50 text-emerald-800" },
+  scraped: { label: "From site", icon: GlobeIcon, className: "raised text-foreground/65" },
+  inferred: { label: "Inferred", icon: SparklesIcon, className: "tone-warning" },
+  user: { label: "Edited", icon: PencilIcon, className: "tone-success" },
 } as const;
 
 /** Where a brand kit field came from; hover for the evidence behind it. */
@@ -22,7 +22,7 @@ export function ProvenanceBadge({ meta, edited }: { meta: FieldMeta | undefined;
   const badge = (
     <span
       className={cn(
-        "inline-flex h-5 items-center gap-1 rounded-full border px-2 text-[11px] font-medium leading-none",
+        "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-[11.5px] leading-none font-medium whitespace-nowrap",
         style.className,
       )}
     >

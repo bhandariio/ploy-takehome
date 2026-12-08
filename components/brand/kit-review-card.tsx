@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
-import Image from "next/image";
+import { BrandLogoTile } from "@/components/brand/brand-logo";
 import { useBrand } from "@/components/brand/brand-context";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -31,13 +31,13 @@ function Check() {
 
 /** The agent's first pause, shown in the chat: review the brand kit. */
 export function KitReviewCard(props: Props) {
-  const { view, setTab, pendingReview, draft, draftChanges, confirmKit, confirming, confirmError } = useBrand();
+  const { view, openTab, pendingReview, draft, draftChanges, confirmKit, confirming, confirmError } = useBrand();
 
   if (props.state === "output-available") {
     const { output } = props;
     const n = output.changes.length;
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background px-4 py-3 text-[13px]">
+      <div className="flex items-center gap-2.5 raised rounded-2xl px-4 py-3 text-[13px]">
         <Check />
         <span className="font-medium">Brand kit confirmed</span>
         <span className="text-muted-foreground">
@@ -50,12 +50,12 @@ export function KitReviewCard(props: Props) {
   if (props.state === "output-error" || (props.state === "input-available" && props.superseded)) {
     if (props.state !== "output-error" || props.errorText === UNANSWERED_PAUSE) {
       return (
-        <p className="rounded-xl border border-dashed border-border px-4 py-2.5 text-[12px] text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-border px-4 py-2.5 text-[12px] text-muted-foreground">
           Kit review set aside while you chatted.
         </p>
       );
     }
-    return <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">{props.errorText}</p>;
+    return <p className="tone-danger rounded-2xl px-4 py-3 text-[13px]">{props.errorText}</p>;
   }
 
   const kit = view.kit;
@@ -65,11 +65,11 @@ export function KitReviewCard(props: Props) {
   const unsaved = draftChanges.length;
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-background">
+    <div className="w-full overflow-hidden raised rounded-2xl">
       <div className="space-y-3.5 px-4 pt-3.5 pb-4">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[13px] font-medium">Your brand kit is ready for review</p>
-          {kit && <span className="font-mono text-[11px] text-muted-foreground">v{kit.version}</span>}
+          {kit && <span className="text-[12px] text-muted-foreground tabular-nums">v{kit.version}</span>}
         </div>
 
         {summary && <p className="text-[13px] leading-relaxed text-pretty text-foreground/90">{summary}</p>}
@@ -77,23 +77,17 @@ export function KitReviewCard(props: Props) {
         {kit && draft && (
           <button
             type="button"
-            onClick={() => setTab("kit")}
-            className="flex w-full items-center gap-4 rounded-lg bg-muted/60 px-3 py-2.5 text-left transition-colors hover:bg-muted"
+            onClick={() => openTab("kit")}
+            className="flex w-full items-center gap-4 rounded-xl bg-muted/70 px-3 py-2.5 text-left transition-colors hover:bg-muted"
           >
-            <span className="flex h-7 w-24 shrink-0 items-center">
-              {draft.logoUrl ? (
-                <Image src={draft.logoUrl} alt="Logo" width={96} height={28} unoptimized className="max-h-7 w-auto object-contain" />
-              ) : (
-                <span className="text-xs text-muted-foreground">No logo</span>
-              )}
-            </span>
+            <BrandLogoTile url={draft.logoUrl} tone={draft.logoTone} name={view.brand.name ?? view.brand.domain} on="canvas" className="h-10 w-24 rounded-lg" />
             <span className="flex -space-x-1">
               {groupColors(draft.values.colors)
                 .slice(0, 5)
                 .map((c) => (
                   <span
                     key={c.hex}
-                    className="size-5 rounded-full border-2 border-muted ring-1 ring-black/5"
+                    className="size-5 rounded-full border-2 border-muted ring-1 ring-foreground/5"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
@@ -118,12 +112,12 @@ export function KitReviewCard(props: Props) {
           </div>
         )}
 
-        {isOpen && confirmError && <p className="text-[12px] text-red-600">{confirmError}</p>}
+        {isOpen && confirmError && <p className="text-[12px] text-destructive">{confirmError}</p>}
       </div>
 
       {isOpen && (
-        <div className="flex items-center justify-end gap-2 border-t border-border bg-muted/30 px-3 py-2.5">
-          <Button variant="ghost" size="sm" onClick={() => setTab("kit")} disabled={!kit}>
+        <div className="flex items-center justify-end gap-2 border-t border-border bg-muted/50 px-3 py-2.5">
+          <Button variant="ghost" size="sm" onClick={() => openTab("kit")} disabled={!kit}>
             Review and edit
             <ArrowRightIcon />
           </Button>

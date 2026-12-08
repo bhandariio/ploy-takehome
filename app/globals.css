@@ -6,6 +6,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-canvas: var(--canvas);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -49,6 +50,8 @@
 }
 
 :root {
+  /* The page behind every card: a soft, neutral grey. */
+  --canvas: oklch(0.962 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -59,20 +62,20 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --muted: oklch(0.962 0 0);
+  --muted-foreground: oklch(0.54 0 0);
+  --accent: oklch(0.962 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: oklch(0.925 0 0);
+  --input: oklch(0.91 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -81,27 +84,38 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Hairline edges and lifted surfaces; dark mode swaps these for light edges on glass. */
+  --hairline: rgb(0 0 0 / 0.06);
+  --hairline-strong: rgb(0 0 0 / 0.12);
+  --surface-bg: var(--background);
+  --surface-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.045), 0 1px 2px rgb(0 0 0 / 0.03), 0 12px 32px -18px rgb(0 0 0 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --raised-bg: var(--background);
+  --raised-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -6px rgb(0 0 0 / 0.1);
 }
 
+/* Night sky: deep blue-black, cool greys, soft white ink. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --canvas: oklch(0.13 0.02 270);
+  --background: oklch(0.185 0.018 270);
+  --foreground: oklch(0.96 0.006 270);
+  --card: oklch(0.185 0.018 270);
+  --card-foreground: oklch(0.96 0.006 270);
+  --popover: oklch(0.2 0.018 270);
+  --popover-foreground: oklch(0.96 0.006 270);
+  --primary: oklch(0.96 0.006 270);
+  --primary-foreground: oklch(0.17 0.02 270);
+  --secondary: oklch(0.25 0.018 270);
+  --secondary-foreground: oklch(0.96 0.006 270);
+  --muted: oklch(0.25 0.018 270);
+  --muted-foreground: oklch(0.72 0.018 270);
+  --accent: oklch(0.25 0.018 270);
+  --accent-foreground: oklch(0.96 0.006 270);
+  --destructive: oklch(0.72 0.17 22);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.65 0.03 270);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -115,6 +129,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --hairline: rgb(255 255 255 / 0.08);
+  --hairline-strong: rgb(255 255 255 / 0.16);
+  --surface-bg: oklch(0.185 0.018 270 / 0.72);
+  --surface-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 60px -24px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --raised-bg: oklch(0.24 0.018 270);
+  --raised-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 6px 16px -8px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
 @layer base {
@@ -122,9 +144,129 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-canvas text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply bg-canvas font-sans;
+  }
+}
+/*
+ * Cards: a surface lifted off the canvas by a hairline and a soft, wide
+ * shadow. In dark mode it is smoked glass over the night sky.
+ */
+@utility surface {
+  background-color: var(--surface-bg);
+  border-radius: 1.5rem;
+  box-shadow: var(--surface-shadow);
+  @variant dark {
+    backdrop-filter: blur(24px) saturate(140%);
+  }
+}
+
+/* Small raised elements: chips, pills, swatches, rows. */
+@utility raised {
+  background-color: var(--raised-bg);
+  box-shadow: var(--raised-shadow);
+}
+
+/* Status tones: a tinted chip in light mode, a soft glow in dark mode. */
+@utility tone-success {
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-700);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-emerald-200) 70%, transparent);
+  @variant dark {
+    background-color: color-mix(in oklab, var(--color-emerald-400) 12%, transparent);
+    color: var(--color-emerald-300);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-emerald-400) 22%, transparent);
+  }
+}
+@utility tone-warning {
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-800);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-amber-200) 70%, transparent);
+  @variant dark {
+    background-color: color-mix(in oklab, var(--color-amber-400) 12%, transparent);
+    color: var(--color-amber-200);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-amber-400) 22%, transparent);
+  }
+}
+@utility tone-danger {
+  background-color: var(--color-red-50);
+  color: var(--color-red-700);
+  box-shadow: 0 0 0 1px var(--color-red-100);
+  @variant dark {
+    background-color: color-mix(in oklab, var(--color-red-500) 12%, transparent);
+    color: var(--color-red-300);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-red-400) 22%, transparent);
+  }
+}
+
+/*
+ * The night sky behind dark mode: four fixed layers of tiny stars on tiles
+ * of coprime sizes (so the pattern never visibly repeats), from faint dust
+ * to a few bright stars, a faint haze, and one layer that twinkles slowly.
+ * Pure CSS, nothing to load. Star positions were generated once and fixed.
+ */
+.dark body {
+  isolation: isolate;
+}
+.dark body::before,
+.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Quieter behind the content in the middle, fuller toward the edges. */
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, rgb(0 0 0 / 0.4), black 85%);
+}
+.dark body::before {
+  background-image:
+    radial-gradient(1.3px 1.3px at 82px 38px, rgb(255 255 255 / 0.22), transparent),
+    radial-gradient(1.3px 1.3px at 137px 24px, rgb(205 218 255 / 0.22), transparent),
+    radial-gradient(1.3px 1.3px at 54px 9px, rgb(255 255 255 / 0.3), transparent),
+    radial-gradient(1.3px 1.3px at 61px 23px, rgb(205 218 255 / 0.22), transparent),
+    radial-gradient(1.3px 1.3px at 31px 57px, rgb(255 255 255 / 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 56px 11px, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.7px 1.7px at 138px 30px, rgb(205 218 255 / 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 46px 26px, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 182px 16px, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1.7px 1.7px at 174px 136px, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.7px 1.7px at 116px 92px, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(2px 2px at 124px 41px, rgb(205 218 255 / 0.7), transparent),
+    radial-gradient(1.8px 1.8px at 229px 147px, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1.8px 1.8px at 84px 175px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(2px 2px at 342px 39px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(2px 2px at 304px 254px, rgb(205 218 255 / 0.55), transparent),
+    radial-gradient(2.2px 2.2px at 276px 485px, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(2.6px 2.6px at 317px 456px, rgb(255 255 255 / 1), transparent),
+    radial-gradient(2.6px 2.6px at 355px 23px, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(2.2px 2.2px at 119px 505px, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(2.6px 2.6px at 132px 253px, rgb(205 218 255 / 0.9), transparent),
+    radial-gradient(ellipse 60% 45% at 18% 0%, oklch(0.32 0.06 280 / 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 100%, oklch(0.3 0.05 240 / 0.28), transparent 70%);
+  background-size: 151px 151px, 151px 151px, 151px 151px, 151px 151px, 151px 151px, 233px 233px, 233px 233px, 233px 233px, 233px 233px, 233px 233px, 233px 233px, 349px 349px, 349px 349px, 349px 349px, 349px 349px, 349px 349px, 587px 587px, 587px 587px, 587px 587px, 587px 587px, 587px 587px, 100% 100%, 100% 100%;
+}
+.dark body::after {
+  background-image:
+    radial-gradient(2.4px 2.4px at 97px 59px, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(2px 2px at 263px 347px, rgb(210 220 255 / 0.9), transparent),
+    radial-gradient(2.6px 2.6px at 541px 197px, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(2px 2px at 389px 563px, rgb(255 255 255 / 0.85), transparent);
+  background-size: 613px 613px, 613px 613px, 701px 701px, 701px 701px;
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dark body::after {
+    animation: none;
+    opacity: 0.6;
   }
 }

@@ -38,13 +38,15 @@ async function BrandLoader({ params }: Pick<PageProps<"/brands/[brandId]">, "par
 function BrandSkeleton() {
   return (
     <div className="flex h-dvh flex-col">
-      <div className="flex h-12 items-center gap-3 border-b border-border px-4">
-        <Logo className="size-5" />
-        <div className="h-4 w-28 animate-pulse rounded bg-muted" />
+      <div className="flex h-16 items-center gap-3 px-4 lg:px-5">
+        <span className="raised flex size-9 items-center justify-center rounded-full">
+          <Logo className="size-4.5" />
+        </span>
+        <div className="h-9 w-24 animate-pulse rounded-full bg-foreground/5" />
       </div>
-      <div className="flex flex-1">
-        <div className="hidden w-105 border-r border-border lg:block" />
-        <div className="flex-1 bg-zinc-50/70" />
+      <div className="flex flex-1 gap-3 px-2 pb-2 sm:px-3 sm:pb-3">
+        <div className="surface flex-1 lg:w-105 lg:flex-none" />
+        <div className="hidden flex-1 lg:block" />
       </div>
     </div>
   );

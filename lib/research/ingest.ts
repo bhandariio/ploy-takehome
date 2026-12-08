@@ -5,6 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 import { getBrand } from "@/lib/research/brand";
 import { type ResearchDeps, UnsupportedStoreError } from "@/lib/research/types";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 export type IngestSummary = {
   fetched: number;
@@ -43,12 +44,9 @@ export async function ingestStore(
       // storefront problem than a real empty store; never archive on it.
       if (products.length === 0) throw new Error(`${shop.origin} returned no products`);
 
-      const { data: existing, error: existingError } = await db
-        .from("products")
-        .select("external_id")
-        .eq("brand_id", brandId)
-        .eq("source", "shopify");
-      if (existingError) throw existingError;
+      const existing = await fetchAll((from, to) =>
+        db.from("products").select("external_id").eq("brand_id", brandId).eq("source", "shopify").order("id").range(from, to),
+      );
       const known = new Set(existing.map((p) => p.external_id));
 
       const syncedAt = new Date().toISOString();
@@ -69,14 +67,14 @@ export async function ingestStore(
       }
 
       // Runs only after every chunk succeeded, so a failed sync never archives.
-      const { data: archived, error: archiveError } = await db
+      // An exact count: returned rows would stop at the API's row cap.
+      const { count: archived, error: archiveError } = await db
         .from("products")
-        .update({ archived_at: syncedAt })
+        .update({ archived_at: syncedAt }, { count: "exact" })
         .eq("brand_id", brandId)
         .eq("source", "shopify")
         .is("archived_at", null)
-        .lt("synced_at", syncedAt)
-        .select("id");
+        .lt("synced_at", syncedAt);
       if (archiveError) throw archiveError;
 
       const created = products.filter((p) => !known.has(p.external_id)).length;
@@ -84,7 +82,7 @@ export async function ingestStore(
         fetched: products.length,
         created,
         updated: products.length - created,
-        archived: archived.length,
+        archived: archived ?? 0,
         skipped: skipped.length,
       };
       return { result: summary, output: { ...summary, skipped_products: skipped.slice(0, 20) } };

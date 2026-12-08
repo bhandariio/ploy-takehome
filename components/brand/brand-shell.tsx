@@ -1,68 +1,147 @@
 "use client";
 
-import { BrainIcon, ImagesIcon, Maximize2Icon, Minimize2Icon, PaletteIcon } from "lucide-react";
-import Image from "next/image";
+import { Maximize2Icon, Minimize2Icon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import { type Tab, useBrand } from "@/components/brand/brand-context";
+import { type Pane, type Tab, useBrand } from "@/components/brand/brand-context";
 import { AdsPanel } from "@/components/brand/ads-panel";
+import { BrandLogoTile } from "@/components/brand/brand-logo";
 import { ChatPanel } from "@/components/brand/chat-panel";
 import { KitEditor } from "@/components/brand/kit-editor";
 import { MemoryPanel } from "@/components/brand/memory-panel";
 import { StatusPill } from "@/components/brand/status-pill";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-const TAB_META: Record<Tab, { label: string; icon: typeof PaletteIcon }> = {
-  kit: { label: "Brand kit", icon: PaletteIcon },
-  ads: { label: "Ads", icon: ImagesIcon },
-  memory: { label: "Memory", icon: BrainIcon },
+const TAB_LABELS: Record<Tab, string> = {
+  kit: "Brand kit",
+  ads: "Ads",
+  memory: "Memory",
 };
 
-function TopBar({ mobilePane, setMobilePane }: { mobilePane: "chat" | "workspace"; setMobilePane: (p: "chat" | "workspace") => void }) {
-  const { view, chatFocused, setChatFocused } = useBrand();
+/** A row of pills where the active one is solid black, like a segmented control. */
+function PillGroup<T extends string>({
+  items,
+  value,
+  onChange,
+  label,
+  role = "tablist",
+  className,
+  badge,
+}: {
+  items: { id: T; label: string }[];
+  value: T | null;
+  onChange: (id: T) => void;
+  label: string;
+  role?: "tablist" | "group";
+  className?: string;
+  badge?: (id: T) => React.ReactNode;
+}) {
+  return (
+    <div role={role} aria-label={label} className={cn("raised flex items-center gap-0.5 rounded-full p-1", className)}>
+      {items.map(({ id, label: text }) => {
+        const active = value === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            role={role === "tablist" ? "tab" : undefined}
+            aria-selected={role === "tablist" ? active : undefined}
+            aria-pressed={role === "group" ? active : undefined}
+            onClick={() => onChange(id)}
+            className={cn(
+              "flex h-8 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium whitespace-nowrap transition-[background-color,color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+              active
+                ? "bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.2),0_4px_10px_-4px_rgb(0_0_0/0.35)]"
+                : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground",
+            )}
+          >
+            {text}
+            {badge?.(id)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function WorkspaceTabs({ className }: { className?: string }) {
+  const { tab, setTab, view, chatFocused, setChatFocused } = useBrand();
+  return (
+    <PillGroup
+      label="Workspace"
+      items={(Object.keys(TAB_LABELS) as Tab[]).map((id) => ({ id, label: TAB_LABELS[id] }))}
+      value={chatFocused ? null : tab}
+      onChange={(t) => {
+        setTab(t);
+        setChatFocused(false);
+      }}
+      className={className}
+      badge={(t) =>
+        t === "kit" && view.brand.status === "needs_review" ? (
+          <span className="size-1.5 rounded-full bg-amber-500" aria-label="Needs review" />
+        ) : null
+      }
+    />
+  );
+}
+
+function TopBar() {
+  const { view, chatFocused, setChatFocused, pane, setPane } = useBrand();
   const name = view.brand.name ?? view.brand.domain;
   return (
-    <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border px-4">
-      <Link href="/" aria-label="All brands" className="rounded-md p-1 -m-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-        <Logo className="size-5" />
-      </Link>
-      <span className="text-border" aria-hidden>
-        /
-      </span>
-      <div className="flex min-w-0 items-center gap-2.5">
-        {view.kit?.logoUrl ? (
-          <Image src={view.kit.logoUrl} alt={name} width={120} height={20} unoptimized className="h-5 w-auto max-w-30 object-contain" />
-        ) : (
-          <span className="truncate text-[13px] font-medium">{name}</span>
-        )}
-        <StatusPill status={view.brand.status} className="hidden sm:inline-flex" />
+    <header className="grid h-16 shrink-0 grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[1fr_auto_1fr] lg:px-5">
+      <div className="flex min-w-0 items-center gap-3">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Link
+              href="/"
+              aria-label="All brands"
+              className="raised flex size-9 shrink-0 items-center justify-center rounded-full outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/40"
+            >
+              <Logo className="size-4.5" />
+            </Link>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">All brands</TooltipContent>
+        </Tooltip>
+        <BrandLogoTile
+          url={view.kit?.logoUrl ?? null}
+          tone={view.kit?.logoTone ?? "dark"}
+          name={name}
+          on="canvas"
+          className="h-9 w-24 rounded-full"
+          imageClassName="max-h-[50%] max-w-[72%]"
+        />
+        <div className="hidden min-w-0 flex-col sm:flex">
+          <span className="truncate text-[14px] leading-tight font-medium tracking-[-0.01em]">{name}</span>
+          <span className="truncate text-[12px] leading-tight text-muted-foreground">{view.brand.domain.replace(/^www\./, "")}</span>
+        </div>
+        <StatusPill status={view.brand.status} className="hidden md:inline-flex" />
       </div>
 
-      <div className="ml-auto flex items-center gap-1">
-        <div className="flex rounded-lg bg-muted p-0.5 lg:hidden">
-          {(["chat", "workspace"] as const).map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => setMobilePane(p)}
-              className={cn(
-                "h-7 rounded-md px-3 text-[12px] font-medium capitalize transition-colors",
-                mobilePane === p ? "bg-background text-foreground shadow-sm" : "text-muted-foreground",
-              )}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
+      <WorkspaceTabs className="hidden lg:flex" />
+
+      <div className="flex items-center justify-end gap-2">
+        <ThemeToggle className="max-sm:hidden" />
+        <PillGroup
+          role="group"
+          label="Show"
+          items={[
+            { id: "chat", label: "Chat" },
+            { id: "workspace", label: "Workspace" },
+          ]}
+          value={pane}
+          onChange={(p: Pane) => setPane(p)}
+          className="lg:hidden"
+        />
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              variant="ghost"
-              size="icon-sm"
-              className="hidden text-muted-foreground lg:inline-flex"
+              variant="outline"
+              size="icon"
+              className="hidden text-foreground/70 lg:inline-flex"
               onClick={() => setChatFocused(!chatFocused)}
               aria-label={chatFocused ? "Show workspace" : "Focus chat"}
             >
@@ -76,41 +155,13 @@ function TopBar({ mobilePane, setMobilePane }: { mobilePane: "chat" | "workspace
   );
 }
 
-function WorkspaceTabs() {
-  const { tab, setTab, view } = useBrand();
-  return (
-    <div role="tablist" aria-label="Workspace" className="flex h-11 shrink-0 items-center gap-1 border-b border-border bg-background px-4">
-      {(Object.keys(TAB_META) as Tab[]).map((t) => {
-        const { label, icon: Icon } = TAB_META[t];
-        const active = tab === t;
-        return (
-          <button
-            key={t}
-            role="tab"
-            type="button"
-            aria-selected={active}
-            onClick={() => setTab(t)}
-            className={cn(
-              "relative flex h-11 items-center gap-1.5 px-2.5 text-[13px] font-medium transition-colors outline-none focus-visible:text-foreground",
-              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Icon className="size-3.5" />
-            {label}
-            {t === "kit" && view.brand.status === "needs_review" && <span className="size-1.5 rounded-full bg-amber-500" aria-label="Needs review" />}
-            {active && <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-foreground" />}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 function Workspace() {
   const { tab } = useBrand();
   return (
-    <div className="flex h-full min-h-0 flex-col bg-zinc-50/70">
-      <WorkspaceTabs />
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 justify-center pt-1 pb-2 lg:hidden">
+        <WorkspaceTabs />
+      </div>
       {/* No scroll anchoring: when the kit replaces its placeholder, stay at the top. */}
       <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]">
         {tab === "kit" && <KitEditor />}
@@ -122,18 +173,17 @@ function Workspace() {
 }
 
 export function BrandShell() {
-  const { chatFocused } = useBrand();
-  const [mobilePane, setMobilePane] = useState<"chat" | "workspace">("chat");
+  const { chatFocused, pane } = useBrand();
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
-      <TopBar mobilePane={mobilePane} setMobilePane={setMobilePane} />
-      <div className="flex min-h-0 flex-1">
+      <TopBar />
+      <div className="flex min-h-0 flex-1 gap-3 px-2 pb-2 sm:px-3 sm:pb-3">
         <aside
           className={cn(
-            "min-h-0 min-w-0 flex-col border-border bg-background",
-            chatFocused ? "flex flex-1" : "lg:flex lg:w-105 lg:shrink-0 lg:border-r",
-            !chatFocused && (mobilePane === "chat" ? "flex flex-1 lg:flex-none" : "hidden"),
+            "surface min-h-0 min-w-0 flex-col overflow-hidden",
+            chatFocused ? "flex flex-1" : "lg:flex lg:w-105 lg:shrink-0",
+            !chatFocused && (pane === "chat" ? "flex flex-1 lg:flex-none" : "hidden"),
           )}
         >
           <ChatPanel />
@@ -141,7 +191,7 @@ export function BrandShell() {
         <main
           className={cn(
             "min-h-0 min-w-0 flex-1",
-            chatFocused ? "hidden" : mobilePane === "workspace" ? "block" : "hidden lg:block",
+            chatFocused ? "hidden" : pane === "workspace" ? "block" : "hidden lg:block",
           )}
         >
           <Workspace />

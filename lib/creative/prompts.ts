@@ -35,6 +35,8 @@ export function scenePrompt(p: ScenePromptInput): string {
     "Reproduce the product EXACTLY as in image 1: same print, colors, pattern scale, materials, shape and every attached detail. Do not redesign, simplify or recolor it.",
     // Sized and placed so the code-drawn headline (top) and button (bottom) never cover it.
     "The product is sharp and in focus, at a natural arm's length so it occupies roughly the middle third of the frame height, centered slightly below the middle of the frame. The photo fills the entire frame edge to edge: no borders, bands, frames, split panels or letterboxing. Natural soft out-of-focus scene above and below the product.",
+    // The headline covers the top third: keep faces out of it.
+    "If a person is in the shot, their head sits at or below the middle of the frame with generous headroom of ceiling, sky or wall above it; when the whole figure can't be framed that way, crop the person at the shoulders and show them from the neck down.",
     `Brand feel: ${p.brandCues}.`,
     ...(p.rules.length ? [`The brand asked for: ${p.rules.join("; ")}.`] : []),
     `Natural light, shallow depth of field, editorial lifestyle photography. ${NO_TEXT}`,
@@ -43,7 +45,8 @@ export function scenePrompt(p: ScenePromptInput): string {
 
 export function extendPrompt(rules: string[], revision?: string | null): string {
   return [
-    "Extend this photo to a vertical 9:16 frame by adding more of the same scene above and below.",
+    // The headline covers the top third: placing the photo low keeps faces out of it.
+    "Extend this photo to a vertical 9:16 frame. The original photo sits in the lower part of the new frame, full width; add most of the new scene above it (more ceiling, sky or wall) and only a little below, so any person's head sits below the top third of the frame.",
     "Keep every part of the original photo exactly unchanged: people, hands, the product, lighting and colors.",
     "The added areas are calm, natural continuations of the background.",
     ...(revision ? [`For the added areas: ${revision}`] : []),

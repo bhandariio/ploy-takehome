@@ -7,6 +7,8 @@ import { detectShopifyStore, storeOrigin } from "@/lib/adapters/shopify";
 import { type ProductCardView, productCards } from "@/lib/campaigns/products";
 import { startRendersAfterResponse } from "@/lib/campaigns/render";
 import { AdReviewError, type ReviseResult, approveAdVersion, reviseAd } from "@/lib/campaigns/revise";
+import { type LogoTone } from "@/lib/creative/logo-tone";
+import { storedLogoTone } from "@/lib/brands/view";
 import { errorMessage } from "@/lib/errors";
 import { addRule, deleteRule, updateRule } from "@/lib/memory/rules";
 import { getOrCreateBrandChat } from "@/lib/chat/store";
@@ -39,7 +41,14 @@ export async function startBrand(_prev: StartBrandState, formData: FormData): Pr
   } catch (error) {
     console.error("[startBrand]", error);
     if (error instanceof HttpError) {
-      return { error: "We couldn't reach that store. Check the address and try again.", url };
+      // 403 and 429 here are bot protection: the store is up but won't let Ploy read it.
+      const blocked = error.status === 403 || error.status === 429;
+      return {
+        error: blocked
+          ? "That store blocks automated visitors, so Ploy can't read it. Try another store."
+          : "We couldn't reach that store. Check the address and try again.",
+        url,
+      };
     }
     return { error: "Something went wrong on our side. Try again in a moment.", url };
   }
@@ -79,7 +88,7 @@ export async function retryAdVersion(versionId: string): Promise<{ ok: boolean }
   return { ok: true };
 }
 
-export type UploadLogoResponse = { ok: true; assetId: string; url: string } | { ok: false; error: string };
+export type UploadLogoResponse = { ok: true; assetId: string; url: string; tone: LogoTone } | { ok: false; error: string };
 
 export async function uploadBrandLogo(formData: FormData): Promise<UploadLogoResponse> {
   const brandId = z.uuid().safeParse(formData.get("brandId"));
@@ -87,7 +96,7 @@ export async function uploadBrandLogo(formData: FormData): Promise<UploadLogoRes
   if (!brandId.success || !(file instanceof File)) return { ok: false, error: "Choose an image to upload." };
   try {
     const asset = await uploadLogo({ brand: { id: brandId.data }, file });
-    return { ok: true, assetId: asset.id, url: publicAssetUrl(asset.storage_path) };
+    return { ok: true, assetId: asset.id, url: publicAssetUrl(asset.storage_path), tone: await storedLogoTone(asset.storage_path) };
   } catch (error) {
     console.error("[uploadBrandLogo]", error);
     const message = error instanceof Error ? error.message : "";

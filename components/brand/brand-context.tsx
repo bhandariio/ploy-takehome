@@ -8,28 +8,37 @@ import { type ConfirmKitResponse, confirmBrandKit } from "@/app/actions";
 import type { PickAngleOutput, ReviewBrandKitInput } from "@/lib/agent/schemas";
 import type { AgentUIMessage } from "@/lib/agent/tools";
 import type { BrandView } from "@/lib/brands/view";
+import type { LogoTone } from "@/lib/creative/logo-tone";
 import { type KitChange, type KitValues, diffKit } from "@/lib/kit/model";
 
 export const TABS = ["kit", "ads", "memory"] as const;
 export type Tab = (typeof TABS)[number];
+export type Pane = "chat" | "workspace";
 
 type PendingReview = { toolCallId: string; input: ReviewBrandKitInput };
 
 /** The kit as the user is editing it, tied to the version it started from. */
-type KitDraft = { kitId: string; values: KitValues; logoUrl: string | null };
+type KitDraft = { kitId: string; values: KitValues; logoUrl: string | null; logoTone: LogoTone };
+/** A newly uploaded logo for the draft. */
+type DraftLogo = { url: string; tone: LogoTone };
 
 type BrandContextValue = {
   view: BrandView;
   chat: Chat<AgentUIMessage>;
   tab: Tab;
   setTab: (tab: Tab) => void;
+  /** Shows a workspace tab because the user asked to see it: on phones this also leaves the chat pane. */
+  openTab: (tab: Tab) => void;
+  /** Which pane a phone shows; on wide screens both are visible. */
+  pane: Pane;
+  setPane: (pane: Pane) => void;
   chatFocused: boolean;
   setChatFocused: (focused: boolean) => void;
   /** The agent is paused on reviewBrandKit until the kit is confirmed. */
   pendingReview: PendingReview | null;
 
   draft: KitDraft | null;
-  updateDraft: (values: KitValues, logoUrl?: string | null) => void;
+  updateDraft: (values: KitValues, logo?: DraftLogo) => void;
   discardDraft: () => void;
   /** Unsaved changes against the saved kit. */
   draftChanges: KitChange[];
@@ -139,6 +148,14 @@ export function BrandProvider({
   }, []);
   const setTab = useCallback((next: Tab) => writeUrl({ tab: next === "kit" ? null : next, focus: null }), [writeUrl]);
   const setChatFocused = useCallback((focused: boolean) => writeUrl({ focus: focused ? "chat" : null }), [writeUrl]);
+  const [pane, setPane] = useState<Pane>("chat");
+  const openTab = useCallback(
+    (next: Tab) => {
+      setTab(next);
+      setPane("workspace");
+    },
+    [setTab],
+  );
   const campaignParam = searchParams.get("campaign");
   // The URL wins even before the refreshed campaign list includes a brand-new campaign.
   const campaignId = campaignParam ?? view.campaigns[0]?.id ?? null;
@@ -153,18 +170,22 @@ export function BrandProvider({
   const draft = useMemo<KitDraft | null>(() => {
     if (!savedKit) return null;
     if (edited && edited.kitId === savedKit.id) return edited;
-    return { kitId: savedKit.id, values: savedKit.values, logoUrl: savedKit.logoUrl };
+    return { kitId: savedKit.id, values: savedKit.values, logoUrl: savedKit.logoUrl, logoTone: savedKit.logoTone };
   }, [savedKit, edited]);
   const draftChanges = useMemo(() => (savedKit && draft ? diffKit(savedKit.values, draft.values) : []), [savedKit, draft]);
 
   const updateDraft = useCallback(
-    (values: KitValues, logoUrl?: string | null) => {
+    (values: KitValues, logo?: DraftLogo) => {
       if (!savedKit) return;
-      setEdited((prev) => ({
-        kitId: savedKit.id,
-        values,
-        logoUrl: logoUrl !== undefined ? logoUrl : prev?.kitId === savedKit.id ? prev.logoUrl : savedKit.logoUrl,
-      }));
+      setEdited((prev) => {
+        const base = prev?.kitId === savedKit.id ? prev : { logoUrl: savedKit.logoUrl, logoTone: savedKit.logoTone };
+        return {
+          kitId: savedKit.id,
+          values,
+          logoUrl: logo ? logo.url : base.logoUrl,
+          logoTone: logo ? logo.tone : base.logoTone,
+        };
+      });
     },
     [savedKit],
   );
@@ -236,6 +257,9 @@ export function BrandProvider({
     chat,
     tab,
     setTab,
+    openTab,
+    pane,
+    setPane,
     chatFocused,
     setChatFocused,
     pendingReview,

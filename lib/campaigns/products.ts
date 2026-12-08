@@ -3,6 +3,7 @@ import type { ProductImage, ProductVariant } from "@/lib/catalog";
 import { lifestylePhotos } from "@/lib/creative/references";
 import { formatPrice } from "@/lib/images";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
+import { fetchAll } from "@/lib/supabase/fetch-all";
 
 /** Compact product listing for the agent (listProducts) and product cards for the UI. */
 
@@ -48,16 +49,17 @@ export async function searchProducts(
   filters: { query?: string; productType?: string; onSale?: boolean; limit?: number },
   { db = supabaseAdmin() }: { db?: Db } = {},
 ): Promise<{ total: number; products: ProductListing[] }> {
-  let q = db
-    .from("products")
-    .select("id, title, product_type, price_min_cents, currency, images, variants")
-    .eq("brand_id", brandId)
-    .is("archived_at", null)
-    .eq("available", true);
-  if (filters.query) q = q.ilike("title", `%${filters.query.replace(/[%_]/g, "")}%`);
-  if (filters.productType) q = q.ilike("product_type", filters.productType.replace(/[%_]/g, ""));
-  const { data, error } = await q.order("title");
-  if (error) throw error;
+  const data = await fetchAll((from, to) => {
+    let q = db
+      .from("products")
+      .select("id, title, product_type, price_min_cents, currency, images, variants")
+      .eq("brand_id", brandId)
+      .is("archived_at", null)
+      .eq("available", true);
+    if (filters.query) q = q.ilike("title", `%${filters.query.replace(/[%_]/g, "")}%`);
+    if (filters.productType) q = q.ilike("product_type", filters.productType.replace(/[%_]/g, ""));
+    return q.order("title").order("id").range(from, to);
+  });
 
   const listed = data.map(toListing).filter((p) => (filters.onSale === undefined ? true : p.onSale === filters.onSale));
   return { total: listed.length, products: listed.slice(0, Math.min(filters.limit ?? 20, 40)) };
