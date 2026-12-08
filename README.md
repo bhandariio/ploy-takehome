@@ -58,7 +58,7 @@ After a schema change is pushed, regenerate `lib/supabase/database.types.ts` wit
 
 Production: https://ploy-takehome-opal.vercel.app (health: `/api/health`). Vercel deploys every push to `main` from the GitHub integration.
 
-The repo is private on a Vercel Hobby project, so Vercel only builds commits whose author is the project owner's GitHub account. Commits by any other author are blocked ("commit author did not have contributing access"). This repo's local git config sets the owner as author.
+The repo is public, so Vercel's Hobby-plan commit-author check (which applies to private repos) does not block deploys. Pull requests from forks need approval before Vercel deploys them.
 
 ## Research
 
