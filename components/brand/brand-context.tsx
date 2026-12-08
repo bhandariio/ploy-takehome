@@ -4,7 +4,7 @@ import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, isToolUIPart, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { type ConfirmKitResponse, confirmBrandKit } from "@/app/actions";
+import { type ConfirmKitResponse, confirmBrandKit, markBrandOpened } from "@/app/actions";
 import type { PickAngleOutput, ReviewBrandKitInput } from "@/lib/agent/schemas";
 import type { AgentUIMessage } from "@/lib/agent/tools";
 import type { BrandView } from "@/lib/brands/view";
@@ -112,6 +112,12 @@ export function BrandProvider({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+
+  // Recent brands on the landing page are ordered by when they were last opened.
+  const brandId = view.brand.id;
+  useEffect(() => {
+    void markBrandOpened(brandId);
+  }, [brandId]);
 
   const [chat] = useState(
     () =>

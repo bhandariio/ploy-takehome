@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { publicAssetUrl, readAsset } from "@/lib/adapters/storage";
 import type { AgentState } from "@/lib/agent/prompt";
 import type { ProductImage, ProductVariant } from "@/lib/catalog";
@@ -25,7 +25,7 @@ export type BrandSummary = {
   status: BrandStatus;
   logoUrl: string | null;
   logoTone: LogoTone;
-  updatedAt: string;
+  lastOpenedAt: string;
 };
 
 export type KitView = {
@@ -245,14 +245,41 @@ export function toAgentState(view: BrandView, ads: AgentAd[] = []): AgentState {
   };
 }
 
-/** Brands for the landing page, most recently touched first. */
-export async function listBrands({ db = supabaseAdmin(), limit = 8 }: { db?: Db; limit?: number } = {}): Promise<BrandSummary[]> {
-  const { data: brands, error } = await db
+/** Cache tag for the landing page's brand list: opening a brand or writing to its row expires it. */
+export const BRAND_LIST_TAG = "brand-list";
+
+/**
+ * The landing page's brand list, cached so returning home renders instantly
+ * (it is part of the prerender and of link prefetches). Writes in the app
+ * expire the tag; the timer only catches writes from outside it, like the
+ * research script.
+ */
+export async function cachedBrandList(): Promise<BrandPage> {
+  "use cache";
+  cacheTag(BRAND_LIST_TAG);
+  cacheLife({ stale: 30, revalidate: 300, expire: 3600 });
+  return listBrands();
+}
+
+export const BRAND_PAGE_SIZE = 8;
+
+export type BrandPage = { brands: BrandSummary[]; hasMore: boolean };
+
+/** Brands for the landing page, most recently opened first, one page at a time. */
+export async function listBrands({
+  db = supabaseAdmin(),
+  offset = 0,
+  limit = BRAND_PAGE_SIZE,
+}: { db?: Db; offset?: number; limit?: number } = {}): Promise<BrandPage> {
+  // One extra row tells whether there is another page.
+  const { data: rows, error } = await db
     .from("brands")
-    .select("id, name, domain, status, current_kit_id, updated_at")
-    .order("updated_at", { ascending: false })
-    .limit(limit);
+    .select("id, name, domain, status, current_kit_id, last_opened_at")
+    .order("last_opened_at", { ascending: false })
+    .order("id")
+    .range(offset, offset + limit);
   if (error) throw error;
+  const brands = rows.slice(0, limit);
 
   const kitIds = brands.map((b) => b.current_kit_id).filter((id): id is string => !!id);
   const { data: kits, error: kitError } = kitIds.length
@@ -276,13 +303,16 @@ export async function listBrands({ db = supabaseAdmin(), limit = 8 }: { db?: Db;
     ),
   );
 
-  return brands.map((b) => ({
-    id: b.id,
-    name: b.name,
-    domain: b.domain,
-    status: b.status as BrandStatus,
-    logoUrl: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.url) || null,
-    logoTone: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.tone) || "dark",
-    updatedAt: b.updated_at,
-  }));
+  return {
+    brands: brands.map((b) => ({
+      id: b.id,
+      name: b.name,
+      domain: b.domain,
+      status: b.status as BrandStatus,
+      logoUrl: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.url) || null,
+      logoTone: (b.current_kit_id && logoByKit.get(b.current_kit_id)?.tone) || "dark",
+      lastOpenedAt: b.last_opened_at,
+    })),
+    hasMore: rows.length > limit,
+  };
 }

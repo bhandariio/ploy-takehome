@@ -22,7 +22,13 @@ import type { CatalogSummary } from "@/lib/research/kit-draft";
 import type { BrandKit } from "@/lib/research/types";
 import { type Db, supabaseAdmin } from "@/lib/supabase/admin";
 
-type ToolContext = { brandId: string; chatId?: string; db?: Db };
+type ToolContext = {
+  brandId: string;
+  chatId?: string;
+  db?: Db;
+  /** Called when a tool changed the brand row (status, kit, logo), so cached views of it expire. */
+  onBrandChanged?: () => void;
+};
 
 function formatMoney(cents: number, currency: string | null): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: currency ?? "USD" }).format(cents / 100);
@@ -55,7 +61,7 @@ function applyProgress(steps: ResearchStepState[], event: ResearchProgress): Res
   );
 }
 
-export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolContext) {
+export function createTools({ brandId, chatId, db = supabaseAdmin(), onBrandChanged = () => {} }: ToolContext) {
   return {
     researchStore: tool({
       description:
@@ -93,6 +99,7 @@ export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolConte
           db,
           onProgress: (event) => {
             events.push(event);
+            onBrandChanged(); // steps move the brand's status
             run.wake?.();
           },
         })
@@ -100,7 +107,10 @@ export function createTools({ brandId, chatId, db = supabaseAdmin() }: ToolConte
             ({ kit, warnings }) => (run.outcome = { ok: true, kit, warnings }),
             (error: unknown) => (run.outcome = { ok: false, error }),
           )
-          .finally(() => run.wake?.());
+          .finally(() => {
+            onBrandChanged(); // needs_review with a kit and logo, or failed
+            run.wake?.();
+          });
 
         yield { status: "running", steps };
         for (;;) {

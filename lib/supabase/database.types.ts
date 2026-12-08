@@ -399,6 +399,7 @@ export type Database = {
           current_kit_id: string | null
           domain: string
           id: string
+          last_opened_at: string
           name: string | null
           platform: string | null
           status: string
@@ -412,6 +413,7 @@ export type Database = {
           current_kit_id?: string | null
           domain: string
           id?: string
+          last_opened_at?: string
           name?: string | null
           platform?: string | null
           status?: string
@@ -424,6 +426,7 @@ export type Database = {
           current_kit_id?: string | null
           domain?: string
           id?: string
+          last_opened_at?: string
           name?: string | null
           platform?: string | null
           status?: string

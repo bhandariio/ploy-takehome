@@ -26,6 +26,14 @@ describe("fetchWithRetry", () => {
     expect(sleep.mock.calls.map((c) => c[0])).toEqual([2000, 1000]);
   });
 
+  it("caps the wait between attempts at maxDelayMs", async () => {
+    const responses = [new Response("", { status: 429, headers: { "retry-after": "60" } }), json({ ok: true })];
+    const fetch = fakeFetch(() => responses.shift());
+    const sleep = vi.fn(async (_ms: number) => {});
+    await fetchWithRetry("https://shop.test/x", { fetch, sleep, maxDelayMs: 2000 });
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([2000]);
+  });
+
   it("returns the last response once retries run out", async () => {
     const fetch = fakeFetch(() => new Response("", { status: 500 }));
     const res = await fetchWithRetry("https://shop.test/x", { fetch, sleep: noSleep, retries: 2 });

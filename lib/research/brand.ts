@@ -1,5 +1,5 @@
 import "server-only";
-import { type ShopifyStore, detectShopifyStore } from "@/lib/adapters/shopify";
+import { type ShopifyStore, detectShopifyStore, storeOrigin } from "@/lib/adapters/shopify";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { DEMO_WORKSPACE_ID } from "@/lib/workspace";
 import { type Brand, type BrandStatus, type ResearchDeps, UnsupportedStoreError } from "@/lib/research/types";
@@ -59,6 +59,33 @@ export async function findBrandByStore(
     .maybeSingle();
   if (error) throw error;
   return data;
+}
+
+/**
+ * The brand saved for a typed store URL, without contacting the store: its
+ * hostname with or without "www.". Lets a known store open even while the
+ * store is slow or rate-limiting us. Null when unknown (detect it instead).
+ */
+export async function findBrandByUrl(
+  url: string,
+  { db = supabaseAdmin(), workspaceId = DEMO_WORKSPACE_ID }: ResearchDeps & { workspaceId?: string } = {},
+): Promise<Brand | null> {
+  const bare = new URL(storeOrigin(url)).hostname.toLowerCase().replace(/^www\./, "");
+  const { data, error } = await db
+    .from("brands")
+    .select("*")
+    .eq("workspace_id", workspaceId)
+    .in("domain", [bare, `www.${bare}`])
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+/** Moves the brand to the top of the landing page's recent brands. */
+export async function recordBrandOpened(brandId: string, { db = supabaseAdmin() }: ResearchDeps = {}): Promise<void> {
+  const { error } = await db.from("brands").update({ last_opened_at: new Date().toISOString() }).eq("id", brandId);
+  if (error) throw error;
 }
 
 export async function setBrandStatus(

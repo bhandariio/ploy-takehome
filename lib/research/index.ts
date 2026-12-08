@@ -6,7 +6,7 @@ import { type IngestSummary, ingestStore } from "@/lib/research/ingest";
 import { extractBrandKit, scrapeBrandSite } from "@/lib/research/kit";
 import type { Brand, BrandKit, ResearchDeps } from "@/lib/research/types";
 
-export { createBrand, findBrandByStore } from "@/lib/research/brand";
+export { createBrand, findBrandByStore, findBrandByUrl, recordBrandOpened } from "@/lib/research/brand";
 export { ingestStore } from "@/lib/research/ingest";
 export { extractBrandKit, scrapeBrandSite } from "@/lib/research/kit";
 export { UnsupportedStoreError } from "@/lib/research/types";

@@ -1,5 +1,6 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { publicAssetUrl } from "@/lib/adapters/storage";
@@ -8,14 +9,14 @@ import { type ProductCardView, productCards } from "@/lib/campaigns/products";
 import { startRendersAfterResponse } from "@/lib/campaigns/render";
 import { AdReviewError, type ReviseResult, approveAdVersion, reviseAd } from "@/lib/campaigns/revise";
 import { type LogoTone } from "@/lib/creative/logo-tone";
-import { storedLogoTone } from "@/lib/brands/view";
+import { BRAND_LIST_TAG, type BrandPage, listBrands, storedLogoTone } from "@/lib/brands/view";
 import { errorMessage } from "@/lib/errors";
 import { addRule, deleteRule, updateRule } from "@/lib/memory/rules";
 import { getOrCreateBrandChat } from "@/lib/chat/store";
 import { HttpError } from "@/lib/http";
 import { KitConflictError, confirmKit, uploadLogo } from "@/lib/kit/confirm";
 import { type KitChange, kitValuesSchema } from "@/lib/kit/model";
-import { createBrand, findBrandByStore } from "@/lib/research";
+import { createBrand, findBrandByStore, findBrandByUrl, recordBrandOpened } from "@/lib/research";
 
 export type StartBrandState = { error: string | null; url: string };
 
@@ -31,28 +32,62 @@ export async function startBrand(_prev: StartBrandState, formData: FormData): Pr
 
   let brandId: string;
   try {
-    const store = await detectShopifyStore(url);
-    if (!store) {
-      return { error: "That doesn't look like a Shopify store. Only Shopify stores are supported for now.", url };
+    // A store we already know opens without contacting it, even while the store is slow or rate-limiting us.
+    const known = await findBrandByUrl(url);
+    if (known) {
+      brandId = known.id;
+    } else {
+      // Someone is waiting on this: one quick retry, not the background jobs' long backoff.
+      const store = await detectShopifyStore(url, { retries: 1, maxDelayMs: 2_000 });
+      if (!store) {
+        return { error: "That doesn't look like a Shopify store. Only Shopify stores are supported for now.", url };
+      }
+      const existing = await findBrandByStore(store); // typed under another hostname
+      if (existing) {
+        brandId = existing.id;
+      } else {
+        brandId = (await createBrand(url, { store })).brand.id;
+        updateTag(BRAND_LIST_TAG);
+      }
     }
-    const existing = await findBrandByStore(store);
-    brandId = existing ? existing.id : (await createBrand(url, { store })).brand.id;
     await getOrCreateBrandChat(brandId);
   } catch (error) {
     console.error("[startBrand]", error);
     if (error instanceof HttpError) {
-      // 403 and 429 here are bot protection: the store is up but won't let Ploy read it.
-      const blocked = error.status === 403 || error.status === 429;
+      // A 429 page is bot protection; a 429 from the JSON API is a rate limit that passes.
+      const blocked = error.status === 403 || (error.status === 429 && error.message.includes("bot protection"));
       return {
         error: blocked
           ? "That store blocks automated visitors, so Ploy can't read it. Try another store."
-          : "We couldn't reach that store. Check the address and try again.",
+          : error.status === 429
+            ? "That store asked us to slow down. Try again in a minute."
+            : "We couldn't reach that store. Check the address and try again.",
         url,
       };
     }
     return { error: "Something went wrong on our side. Try again in a moment.", url };
   }
   redirect(`/brands/${brandId}`);
+}
+
+/**
+ * Called when a brand page opens. Expiring the tag (not stale-while-revalidate)
+ * also drops the home page the browser kept, so going back shows the new order.
+ */
+export async function markBrandOpened(brandId: string): Promise<void> {
+  if (!z.uuid().safeParse(brandId).success) return;
+  try {
+    await recordBrandOpened(brandId);
+    updateTag(BRAND_LIST_TAG);
+  } catch (error) {
+    console.error("[markBrandOpened]", error); // ordering only: never worth an error on screen
+  }
+}
+
+/** Landing page "Load more": the next page of recent brands. */
+export async function loadMoreBrands(offset: number): Promise<BrandPage> {
+  if (!Number.isInteger(offset) || offset < 0 || offset > 10_000) return { brands: [], hasMore: false };
+  return listBrands({ offset });
 }
 
 export type ConfirmKitResponse =
@@ -66,6 +101,7 @@ export async function confirmBrandKit(input: unknown): Promise<ConfirmKitRespons
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Some fields are invalid." };
   try {
     const { kit, changes } = await confirmKit(parsed.data);
+    updateTag(BRAND_LIST_TAG); // the brand is now ready and may have a new logo
     return { ok: true, kitId: kit.id, kitVersion: kit.version, changes };
   } catch (error) {
     if (error instanceof KitConflictError) return { ok: false, error: error.message, conflict: true };

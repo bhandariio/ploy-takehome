@@ -9,12 +9,13 @@ import {
   toUIMessageStream,
   validateUIMessages,
 } from "ai";
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { buildSystemPrompt } from "@/lib/agent/prompt";
 import { PAUSE_TOOLS } from "@/lib/agent/schemas";
 import { type AgentUIMessage, createTools } from "@/lib/agent/tools";
 import { models } from "@/lib/ai/models";
-import { getBrandView, toAgentState } from "@/lib/brands/view";
+import { BRAND_LIST_TAG, getBrandView, toAgentState } from "@/lib/brands/view";
 import { listRecentAds } from "@/lib/campaigns/view";
 import { closeOpenPauses, mergeIncomingMessage } from "@/lib/chat/merge";
 import { getChat, loadMessages, saveMessages } from "@/lib/chat/store";
@@ -86,7 +87,13 @@ export async function POST(req: Request) {
     }
   }
 
-  const tools = createTools({ brandId: chat.brand_id, chatId });
+  const tools = createTools({
+    brandId: chat.brand_id,
+    chatId,
+    // Expired at once (not stale-while-revalidate), so home never shows an old status.
+    // Next.js applies revalidations made while the response streams when it closes.
+    onBrandChanged: () => revalidateTag(BRAND_LIST_TAG, { expire: 0 }),
+  });
   let validated: AgentUIMessage[];
   try {
     validated = await validateUIMessages<AgentUIMessage>({ messages, tools });
